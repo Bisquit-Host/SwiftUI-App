@@ -138,12 +138,6 @@
       },
     }, {
       "kind": "remote",
-      "repository": "https://github.com/apple/swift-nio.git",
-      "version": {
-        "up-to-next-major-version": "2.81.0",
-      },
-    }, {
-      "kind": "remote",
       "repository": "https://github.com/apple/swift-nio-ssh",
       "version": {
         "up-to-next-major-version": "0.15.1",
