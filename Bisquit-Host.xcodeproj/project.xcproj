@@ -25,7 +25,7 @@
       "kind": "remote",
       "repository": "https://github.com/TopScrech/swift-update.git",
       "version": {
-        "up-to-next-major-version": "1.1.2",
+        "up-to-next-major-version": "1.1.3",
       },
     },
     {
@@ -38,7 +38,7 @@
       "kind": "remote",
       "repository": "https://github.com/onevcat/Kingfisher",
       "version": {
-        "up-to-next-major-version": "8.9.0",
+        "up-to-next-major-version": "8.16.0",
       },
     }, {
       "kind": "remote",
@@ -50,7 +50,7 @@
       "kind": "remote",
       "repository": "https://github.com/apple/swift-collections.git",
       "version": {
-        "up-to-next-major-version": "1.7.5",
+        "up-to-next-major-version": "1.7.6",
       },
     }, {
       "kind": "remote",
@@ -62,7 +62,7 @@
       "kind": "remote",
       "repository": "https://github.com/sparrowcode/AlertKit",
       "version": {
-        "version-range": "5.1.9..<999.0.0",
+        "version-range": "5.1.10..<6.0.0",
       },
     }, {
       "kind": "remote",
@@ -74,7 +74,7 @@
       "kind": "remote",
       "repository": "https://github.com/Bisquit-Host/Calagopus-Swift",
       "version": {
-        "revision": "7416760e05062871085059d07382a97556857b5e",
+        "revision": "9699bb9d403530d5433abf05d7fd4b2b9a4c1b89",
       },
     }, {
       "kind": "remote",
@@ -122,13 +122,19 @@
       "kind": "remote",
       "repository": "https://github.com/twostraws/Vortex",
       "version": {
-        "up-to-next-major-version": "1.0.4",
+        "up-to-next-major-version": "1.0.5",
       },
     }, {
       "kind": "remote",
       "repository": "https://github.com/hCaptcha/HCaptcha-ios-sdk",
       "version": {
-        "up-to-next-major-version": "3.2.1",
+        "up-to-next-major-version": "4.1.0",
+      },
+    }, {
+      "kind": "remote",
+      "repository": "https://github.com/apple/swift-nio.git",
+      "version": {
+        "up-to-next-major-version": "2.81.0",
       },
     }, {
       "kind": "remote",
@@ -146,7 +152,7 @@
       "kind": "remote",
       "repository": "https://github.com/migueldeicaza/SwiftTerm",
       "version": {
-        "up-to-next-major-version": "1.99.1",
+        "up-to-next-major-version": "1.99.3",
       },
     }, {
       "kind": "remote",
@@ -266,6 +272,7 @@
             "Utils/DismissButton.swift",
             "Utils/Networking/Endpoint.swift",
             "Utils/Networking/NetworkCalls.swift",
+            "Utils/Networking/PanelSession.swift",
             "Utils/Networking/Prefetcher.swift",
             "Utils/PreviewProp.swift",
             "Utils/System.swift",
@@ -402,6 +409,7 @@
             "Settings/Calagopus/Customization/ServerCardLayout.swift",
             "Settings/Calagopus/Customization/ServerCardLayoutButton.swift",
             "Settings/SettingsView.swift",
+            "Utils/AppearancePreferenceModifier.swift",
             "Utils/PushTokenService.swift",
             "Utils/slowSnow.swift",
             "iOS.plist",
@@ -857,6 +865,10 @@
         }, {
           "package": "AutoUpdate",
           "product-name": "AutoUpdate",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "BisquitoNet",
+          "product-name": "BisquitoNet",
           "build-phase": { "build-phase": "frameworks" },
         }, {
           "package": "Calagopus-Swift",
@@ -1497,7 +1509,7 @@
     "IPHONEOS_DEPLOYMENT_TARGET": "17.0",
     "LOCALIZATION_PREFERS_STRING_CATALOGS": "YES",
     "MACOSX_DEPLOYMENT_TARGET": "14.0",
-    "MARKETING_VERSION": "64.5.20",
+    "MARKETING_VERSION": "64.6",
     "MTL_ENABLE_DEBUG_INFO[config=Debug]": "INCLUDE_SOURCE",
     "MTL_ENABLE_DEBUG_INFO[config=Release]": "NO",
     "MTL_FAST_MATH": "YES",
@@ -1513,6 +1525,6 @@
     "WATCHOS_DEPLOYMENT_TARGET": "10.0",
     "XROS_DEPLOYMENT_TARGET": "1.0",
   },
-  "last-upgrade": "27.2",
+  "last-upgrade": "27.3",
   "last-swift-update": "26.2",
 }

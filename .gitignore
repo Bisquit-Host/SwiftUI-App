@@ -4,3 +4,5 @@ iOS/Config.plist
 
 **/xcschememanagement.plist
 .DS_Store
+
+*.profraw
