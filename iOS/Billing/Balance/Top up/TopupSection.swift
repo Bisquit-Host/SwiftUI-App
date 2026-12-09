@@ -62,6 +62,10 @@ struct TopupSection: View {
                             Image(systemName: "minus")
                                 .frame(amountFieldSide)
                                 .background(.primary.opacity(0.04), in: .rect(cornerRadius: 12))
+                                .overlay {
+                                    RoundedRectangle(cornerRadius: 12)
+                                        .stroke(.primary.opacity(0.05), lineWidth: 1)
+                                }
                                 .roundedHoverEffect()
                         }
                         .buttonStyle(.plain)
@@ -74,6 +78,10 @@ struct TopupSection: View {
                             Image(systemName: "plus")
                                 .frame(amountFieldSide)
                                 .background(.primary.opacity(0.04), in: .rect(cornerRadius: 12))
+                                .overlay {
+                                    RoundedRectangle(cornerRadius: 12)
+                                        .stroke(.primary.opacity(0.05), lineWidth: 1)
+                                }
                                 .roundedHoverEffect()
                         }
                         .buttonStyle(.plain)

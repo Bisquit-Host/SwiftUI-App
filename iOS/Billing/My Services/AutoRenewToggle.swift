@@ -1,6 +1,9 @@
 import ScrechKit
 
 struct AutoRenewToggle: View {
+    @Environment(DashboardVM.self) private var dashboardVM
+    @State private var paymentMethodsVM = PaymentMethodsVM()
+    
     @Binding var autorenewToggle: Bool
     @Binding var syncedAutorenew: Bool
     let autorenew: Bool
@@ -40,7 +43,19 @@ struct AutoRenewToggle: View {
         .alert("Auto-renew", isPresented: $alertRenewInfo) {
             
         } message: {
-            Text("Automatically charges the one-month amount from your billing balance, not from your bank account")
+            if paymentMethodsVM.isAvailable {
+                Text("Automatically charges the one-month amount from your billing balance first, then from your default payment method")
+            } else {
+                Text("Automatically charges the one-month amount from your billing balance, not from your bank account")
+            }
+        }
+        .task {
+            await paymentMethodsVM.fetchIfAvailable(currency: dashboardVM.user?.currency)
+        }
+        
+        if syncedAutorenew, paymentMethodsVM.isAvailable {
+            AutoRenewPaymentMethodButton()
+                .environment(paymentMethodsVM)
         }
     }
 }

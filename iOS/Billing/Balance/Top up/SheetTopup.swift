@@ -41,6 +41,12 @@ struct SheetTopup: View {
             }
             .listSectionMargins(.horizontal, 0)
             
+            if !vm.operations.isEmpty {
+                Section {
+                    PaymentMethodsLink()
+                }
+            }
+            
             BillingOperationList()
         }
         .navigationTitle("Finance stuff")
