@@ -28,7 +28,7 @@ final class PanelSignInVM {
         
         let scopes = authorization.scopes.joined(separator: ", ")
         let destination = URL(string: authorization.redirectURI)?.host ?? authorization.clientName
-        return "Bisquit Host will share \(scopes) and return you to \(destination)"
+        return "Bisquit.Host will share \(scopes) and return you to \(destination)"
     }
     
     @discardableResult
