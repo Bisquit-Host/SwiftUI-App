@@ -36,6 +36,7 @@ final class LoginVM {
     private var pendingOAuthProvider: BillingSessionAuthServiceName?
 
     private let passkeyAuth = PasskeyAuthorizationController()
+    private static let attestTimeout: Duration = .seconds(5)
 
     init() {
         let systemLanguage = Locale.current.identifier
@@ -260,13 +261,18 @@ final class LoginVM {
         isAttesting = true
         defer { isAttesting = false }
         
+        let action = payload.action
+        let data = payload.data
+
         do {
-            let assertion = try await AttestService.shared.assertion(
-                userID: userID,
-                action: payload.action,
-                payload: payload.data
-            )
-            
+            let assertion = try await withAttestTimeout(Self.attestTimeout) {
+                try await AttestService.shared.assertion(
+                    userID: userID,
+                    action: action,
+                    payload: data
+                )
+            }
+
             switch await request(assertion.requestPayload, nil) {
             case .success(let response):
                 return response
@@ -278,12 +284,18 @@ final class LoginVM {
                 reportBillingError(failure.title, failure.subtitle)
                 return nil
             }
+        } catch AttestError.timedOut {
+            Logger().error("App Attest assertion timed out, falling back to captcha")
+            shouldShowCaptcha = true
+            return nil
         } catch {
             Logger().info("App Attest assertion unavailable: \(error.localizedDescription)")
         }
-        
+
         do {
-            let attestation = try await AttestService.shared.attestDevice(userID: userID)
+            let attestation = try await withAttestTimeout(Self.attestTimeout) {
+                try await AttestService.shared.attestDevice(userID: userID)
+            }
             
             switch await request(nil, attestation.requestPayload) {
             case .success(let response):

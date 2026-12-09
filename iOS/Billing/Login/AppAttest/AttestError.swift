@@ -4,6 +4,7 @@ enum AttestError: LocalizedError {
     case notSupported,
          invalidResponse,
          missingKey,
+         timedOut,
          serverError(String),
          keychainFailed(OSStatus),
          keyGenerationFailed(Error),
@@ -23,6 +24,9 @@ enum AttestError: LocalizedError {
             
         case .missingKey:
             "App Attest key is missing"
+            
+        case .timedOut:
+            "App Attest timed out"
             
         case .keychainFailed(let status):
             "Keychain failed with status \(status)"
