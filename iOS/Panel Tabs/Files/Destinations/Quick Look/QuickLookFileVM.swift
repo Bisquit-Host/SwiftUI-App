@@ -13,15 +13,21 @@ final class QuickLookFileVM {
     var isSensitive = false
     var metadata: [URLResourceKey: Any]? = nil
     
+    @ObservationIgnored private var sharedFile: SharedFile?
+    
     func getFileURL(_ file: String, at root: String) async {
         do {
             let url = try await CalagopusNet.client().fileDownloadURL(server: id, path: root + "/" + file)
-            guard let destinationURL = await FileShareCache.localFile(from: url, name: file) else {
+            guard let sharedFile = await FileShareCache.localFile(from: url, name: file) else {
                 return
             }
-
+            
+            let destinationURL = sharedFile.url
+            
             await loadAndCheckImage(destinationURL)
             await fetchMetadata(destinationURL)
+            
+            self.sharedFile = sharedFile
             fileURL = destinationURL
         } catch {
             SystemAlert.error(error)

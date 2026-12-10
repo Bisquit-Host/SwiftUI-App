@@ -149,7 +149,7 @@ struct FileContextMenu: ViewModifier {
     private func downloadAndShare() async {
 #if os(iOS)
         shareURL = await vm.localFileForSharing(path + "/" + name, name: name).map {
-            FileShareURL(url: $0)
+            FileShareURL(file: $0)
         }
 #else
         await vm.downloadFile(path + "/" + name)
@@ -163,10 +163,14 @@ struct FileContextMenu: ViewModifier {
 
 #if os(iOS)
 private struct FileShareURL: Identifiable {
-    let url: URL
+    let file: SharedFile
+    
+    var url: URL {
+        file.url
+    }
     
     var id: URL {
-        url
+        file.url
     }
 }
 
