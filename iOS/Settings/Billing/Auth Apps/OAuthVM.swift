@@ -1,13 +1,16 @@
 import SwiftUI
 import Calagopus
 import BisquitoNet
-import SafariCover
 import AuthenticationServices
 
 @Observable
 final class OAuthVM: NSObject {
     private static let lastOAuthProviderKey = "last_oauth_provider"
-    
+    private static let callbackHost = "my.bisquit.host"
+
+    /// Called after a sign-in stores a new session token, set by the app container
+    var onAuthTokenChanged: (() -> Void)?
+
     private var session: ASWebAuthenticationSession?
     private var pendingProvider: BillingAuthProvider?
     private var onLinked: (() async -> Void)?
@@ -176,7 +179,7 @@ final class OAuthVM: NSObject {
             
             twoFACode = ""
             onAuthComplete = onComplete
-            showTwoFASheet = true
+            presentTwoFASheet()
             finish(success: true, message: nil)
             return
         }
@@ -219,8 +222,73 @@ final class OAuthVM: NSObject {
         )
         
         guard let authURL else { return }
-        
-        openSafari(authURL)
+
+        startWebAuthSession(authURL, provider: provider)
+    }
+
+    /// Catches the provider redirect to my.bisquit.host in-process, so it works even when the system doesn't open the universal link
+    private func startWebAuthSession(_ url: URL, provider: BillingAuthProvider) {
+        let session = ASWebAuthenticationSession(
+            url: url,
+            callback: .https(host: Self.callbackHost, path: "/auth/providers/\(provider.rawValue)")
+        ) { [weak self] callbackURL, error in
+            Task { @MainActor in
+                self?.handleWebAuthResult(callbackURL, error: error)
+            }
+        }
+
+        session.presentationContextProvider = self
+        self.session = session
+
+        guard session.start() else {
+            finish(success: false, message: "Failed to start the authorization session")
+            return
+        }
+    }
+
+    private func handleWebAuthResult(_ callbackURL: URL?, error: Error?) {
+        if let error {
+            if let authError = error as? ASWebAuthenticationSessionError, authError.code == .canceledLogin {
+                finish(success: false, message: nil)
+            } else {
+                finish(success: false, message: error.localizedDescription)
+            }
+
+            return
+        }
+
+        guard let callbackURL else {
+            finish(success: false, message: "Missing authorization callback")
+            return
+        }
+
+        handleCallback(callbackURL) { [weak self] in
+            self?.onAuthTokenChanged?()
+        }
+    }
+    
+    /// The auth session's view controller can still be dismissing when a fast provider like Google returns,
+    /// and SwiftUI silently drops a sheet presented on top of it, so wait for it to go away first
+    private func presentTwoFASheet() {
+        Task {
+            var attempts = 0
+            
+            while isPresentingModal, attempts < 30 {
+                attempts += 1
+                try? await Task.sleep(for: .milliseconds(100))
+            }
+            
+            guard pendingTwoFAToken != nil else { return }
+            
+            showTwoFASheet = true
+        }
+    }
+    
+    private var isPresentingModal: Bool {
+        UIApplication.shared.connectedScenes
+            .compactMap { $0 as? UIWindowScene }
+            .flatMap(\.windows)
+            .contains { $0.isKeyWindow && $0.rootViewController?.presentedViewController != nil }
     }
     
     private func finish(
@@ -244,6 +312,7 @@ final class OAuthVM: NSObject {
         
         if let message {
             Logger().critical("\(message)")
+            SystemAlert.error("Authorization failed", subtitle: message)
         }
         
         Task {
@@ -412,7 +481,7 @@ final class OAuthVM: NSObject {
                 pendingTwoFAProvider = BillingSessionAuthServiceName(rawValue: provider.rawValue)
                 twoFACode = ""
                 onAuthComplete = onComplete
-                showTwoFASheet = true
+                presentTwoFASheet()
                 finish(success: true, message: nil)
                 return
             }
@@ -476,7 +545,6 @@ private extension String {
     }
 }
 
-#if !os(visionOS)
 extension OAuthVM: ASWebAuthenticationPresentationContextProviding {
     func presentationAnchor(for session: ASWebAuthenticationSession) -> ASPresentationAnchor {
         guard let scene = UIApplication.shared.connectedScenes
@@ -494,4 +562,3 @@ extension OAuthVM: ASWebAuthenticationPresentationContextProviding {
         return UIWindow(windowScene: scene)
     }
 }
-#endif

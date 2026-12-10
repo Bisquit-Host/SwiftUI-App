@@ -59,6 +59,13 @@ struct AppContainer: View {
         .onOpenURL {
             handleIncomingURL($0)
         }
+#if os(iOS) || os(visionOS)
+        .onAppear {
+            billingOAuth.onAuthTokenChanged = { [store] in
+                store.updateAccessToken()
+            }
+        }
+#endif
 #if os(iOS)
         .onChange(of: store.accessToken) { _, accessToken in
             panelSignIn.resume(accessToken: accessToken)
