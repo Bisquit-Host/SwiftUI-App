@@ -10,6 +10,7 @@ final class FileTabVM: ObservableObject {
 #if os(iOS)
         fileUploader.setProgressHandler { [weak self] progress in
             self?.uploadProgress = progress
+            self?.continuedUploadTask?.updateFileProgress(progress)
         }
 #endif
     }
@@ -17,6 +18,7 @@ final class FileTabVM: ObservableObject {
 #if os(iOS)
     private var fileUploader = CalagopusFileUploader()
     private var uploadBatchTask: Task<Void, Never>?
+    private var continuedUploadTask: UploadContinuedTask?
     @Published var uploadProgress: Float = 0
     @Published var isUploading = false
     @Published var uploadingCount: Int = 0
@@ -114,6 +116,8 @@ final class FileTabVM: ObservableObject {
     func cancelUpload() {
         uploadBatchTask?.cancel()
         fileUploader.cancelUpload()
+        continuedUploadTask?.finish(success: false)
+        continuedUploadTask = nil
         uploadingCount = 0
         uploadProgress = 0
         
@@ -161,25 +165,46 @@ final class FileTabVM: ObservableObject {
     func handleFileImport(_ urls: [URL], at root: String, onSuccess: @escaping () -> Void = {}) async {
         guard uploadBatchTask == nil, !Task.isCancelled else { return }
 
+        let fileSizes = urls.map(UploadContinuedTask.fileSize)
+        let totalBytes = fileSizes.reduce(0, +)
+        
+        let continuedTask = UploadContinuedTask(totalBytes: totalBytes, fileCount: urls.count)
+        continuedUploadTask = continuedTask
+        continuedTask.start { [weak self] in
+            self?.cancelUpload()
+        }
+        
         let task = Task {
             uploadingCount = urls.count
-            defer { uploadingCount = 0 }
+            var allUploaded = true
+            
+            defer {
+                uploadingCount = 0
+                continuedUploadTask?.finish(success: allUploaded && !Task.isCancelled)
+                continuedUploadTask = nil
+            }
 
-            for fileURL in urls {
+            for (fileURL, fileSize) in zip(urls, fileSizes) {
                 guard !Task.isCancelled else { return }
                 let fileName = fileURL.lastPathComponent
+                continuedUploadTask?.beginFile(bytes: fileSize)
 
                 guard let mimeType = getMimeType(fileURL) else {
                     Logger().error("Unable to determine MIME type for file: \(fileName)")
                     uploadingCount = max(0, uploadingCount - 1)
+                    allUploaded = false
+                    continuedUploadTask?.completeFile(uploaded: false)
                     continue
                 }
 
                 let uploaded = await uploadFile(name: fileName, at: root, mimeType: mimeType, fileURL: fileURL)
+                continuedUploadTask?.completeFile(uploaded: uploaded)
                 guard !Task.isCancelled else { return }
 
                 if uploaded {
                     onSuccess()
+                } else {
+                    allUploaded = false
                 }
             }
         }
@@ -213,12 +238,26 @@ final class FileTabVM: ObservableObject {
             return
         }
         
-        await uploadFile(
+        let continuedTask = UploadContinuedTask(totalBytes: Int64(imageData.count), fileCount: 1)
+        continuedUploadTask = continuedTask
+        continuedTask.start { [weak self] in
+            self?.cancelUpload()
+        }
+        continuedTask.beginFile(bytes: Int64(imageData.count))
+        
+        let uploaded = await uploadFile(
             name: "Image\(UUID().uuidString).heic",
             at: root,
             mimeType: mimeType,
             fileURL: fileURL
         )
+        
+        continuedTask.completeFile(uploaded: uploaded)
+        continuedTask.finish(success: uploaded)
+        
+        if continuedUploadTask === continuedTask {
+            continuedUploadTask = nil
+        }
         
         uploadingCount = 0
     }
