@@ -3037,6 +3037,296 @@
         }
       }
     },
+    "Aborted the \"**`%@`**\" backup" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Backup „**`%@`**“ abgebrochen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se canceló la copia de seguridad \"**`%@`**\""
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sauvegarde « **`%@`** » annulée"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बैकअप \"**`%@`**\" रद्द किया गया"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annullato il backup «**`%@`**»"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back-up \"**`%@`**\" afgebroken"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Бэкап \"**`%@`**\" отменен"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«**`%@`**» yedeği iptal edildi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Резервну копію \"**`%@`**\" скасовано"
+          }
+        }
+      }
+    },
+    "Aborted the \"**`%@`**\" schedule" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeitplan „**`%@`**“ abgebrochen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se canceló la programación \"**`%@`**\""
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planification « **`%@`** » annulée"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "शेड्यूल \"**`%@`**\" रद्द किया गया"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annullata la pianificazione «**`%@`**»"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schema \"**`%@`**\" afgebroken"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Расписание \"**`%@`**\" прервано"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«**`%@`**» zamanlaması iptal edildi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Розклад \"**`%@`**\" перервано"
+          }
+        }
+      }
+    },
+    "Aborted the backup restoration" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Backup-Wiederherstellung abgebrochen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se canceló la restauración de la copia de seguridad"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restauration de la sauvegarde annulée"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बैकअप बहाली रद्द की गई"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ripristino del backup annullato"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back-upherstel afgebroken"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Восстановление бэкапа отменено"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yedek geri yükleme iptal edildi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відновлення резервної копії скасовано"
+          }
+        }
+      }
+    },
+    "Aborted the server installation" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serverinstallation abgebrochen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se canceló la instalación del servidor"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installation du serveur annulée"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सर्वर इंस्टॉलेशन रद्द किया गया"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installazione del server annullata"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serverinstallatie afgebroken"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Установка сервера отменена"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sunucu kurulumu iptal edildi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Встановлення сервера скасовано"
+          }
+        }
+      }
+    },
+    "Aborted the server transfer" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Servertransfer abgebrochen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se canceló la transferencia del servidor"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transfert du serveur annulé"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सर्वर ट्रांसफ़र रद्द किया गया"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annullato il trasferimento del server"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serveroverdracht afgebroken"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перенос сервера отменен"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sunucu aktarımı iptal edildi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перенесення сервера скасовано"
+          }
+        }
+      }
+    },
     "Accept all documents" : {
       "comment" : "A button label that allows a user to accept all the legal documents required to create an account.",
       "isCommentAutoGenerated" : true,
@@ -3983,6 +4273,64 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Додано \"**`%@`**\" на сервер"
+          }
+        }
+      }
+    },
+    "Added a schedule step" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeitplanschritt hinzugefügt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se añadió un paso a la programación"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Étape de planification ajoutée"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "शेड्यूल में एक चरण जोड़ा गया"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiunto un passaggio alla pianificazione"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schemastap toegevoegd"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавлен шаг расписания"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir zamanlama adımı eklendi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Додано крок розкладу"
           }
         }
       }
@@ -9711,6 +10059,64 @@
         }
       }
     },
+    "Cancelled a file operation" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dateivorgang abgebrochen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se canceló una operación de archivo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opération sur fichier annulée"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़ाइल ऑपरेशन रद्द किया गया"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annullata un’operazione sui file"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bestandsbewerking geannuleerd"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Файловая операция отменена"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir dosya işlemi iptal edildi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Файлову операцію скасовано"
+          }
+        }
+      }
+    },
     "Captcha failed" : {
       "comment" : "The title of an alert that appears when the captcha fails.",
       "isCommentAutoGenerated" : true,
@@ -10429,130 +10835,292 @@
         }
       }
     },
-    "Changed the \"**`%@`**\" variable from \"**`%@`**\" to \"**`%@`**\"" : {
+    "Changed the auto-start behavior to \"**`%@`**\"" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die Variable „**`%@`**“ von „**`%@`**“ auf „**`%@`**“ geändert"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Changed the \"**`%1$@`**\" variable from \"**`%2$@`**\" to \"**`%3$@`**\""
+            "value" : "Autostart-Verhalten auf „**`%@`**“ geändert"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se cambió la variable \"**`%@`**\" de \"**`%@`**\" a \"**`%@`**\""
+            "value" : "Se cambió el comportamiento de inicio automático a \"**`%@`**\""
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Variable « **`%@`** » modifiée de « **`%@`** » à « **`%@`** »"
+            "value" : "Comportement de démarrage automatique changé en « **`%@`** »"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "वेरिएबल \"**`%@`**\" को \"**`%@`**\" से \"**`%@`**\" में बदला गया"
+            "value" : "ऑटो-स्टार्ट व्यवहार \"**`%@`**\" में बदला गया"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Variabile «**`%@`**» modificata da «**`%@`**» a «**`%@`**»"
+            "value" : "Comportamento di avvio automatico cambiato in «**`%@`**»"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "De variabele \"**`%@`**\" is gewijzigd van \"**`%@`**\" in \"**`%@`**\""
+            "value" : "Autostartgedrag gewijzigd naar \"**`%@`**\""
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Изменена переменная \"**`%1$@`**\" с \"**`%2$@`**\" на \"**`%3$@`**\""
+            "value" : "Поведение автозапуска изменено на \"**`%@`**\""
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "«**`%@`**» değişkeni «**`%@`**» değerinden «**`%@`**» değerine değiştirildi"
+            "value" : "Otomatik başlatma davranışı «**`%@`**» olarak değiştirildi"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Змінну \"**`%@`**\" змінено з \"**`%@`**\" на \"**`%@`**\""
+            "value" : "Поведінку автозапуску змінено на \"**`%@`**\""
           }
         }
       }
     },
-    "Changed the server description from \"**`%@`**\" to \"**`%@`**\"" : {
+    "Changed the Docker image to \"**`%@`**\"" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die Serverbeschreibung von „**`%@`**“ auf „**`%@`**“ geändert"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Changed the server description from \"**`%1$@`**\" to \"**`%2$@`**\""
+            "value" : "Docker-Image auf „**`%@`**“ geändert"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se cambió la descripción del servidor de \"**`%@`**\" a \"**`%@`**\""
+            "value" : "Se cambió la imagen de Docker a \"**`%@`**\""
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Description du serveur modifiée de « **`%@`** » à « **`%@`** »"
+            "value" : "Image Docker changée en « **`%@`** »"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "सर्वर का विवरण \"**`%@`**\" से \"**`%@`**\" में बदला गया"
+            "value" : "Docker इमेज \"**`%@`**\" में बदली गई"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Descrizione del server modificata da «**`%@`**» a «**`%@`**»"
+            "value" : "Immagine Docker cambiata in «**`%@`**»"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "De serverbeschrijving gewijzigd van \"**`%@`**\" in \"**`%@`**\""
+            "value" : "Docker-image gewijzigd naar \"**`%@`**\""
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Описание сервера изменено с “**`%1$@`**” на “**`%2$@`**”"
+            "value" : "Docker-образ изменен на \"**`%@`**\""
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sunucu açıklaması «**`%@`**» değerinden «**`%@`**» değerine değiştirildi"
+            "value" : "Docker imajı «**`%@`**» olarak değiştirildi"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Змінено опис сервера з \"**`%@`**\" на \"**`%@`**\""
+            "value" : "Docker-образ змінено на \"**`%@`**\""
+          }
+        }
+      }
+    },
+    "Changed the permissions of \"**`%@`**\"" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Berechtigungen von „**`%@`**“ geändert"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se cambiaron los permisos de \"**`%@`**\""
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permissions de « **`%@`** » modifiées"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\"**`%@`**\" की अनुमतियाँ बदली गईं"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modificati i permessi di «**`%@`**»"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechten van \"**`%@`**\" gewijzigd"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Изменены права доступа \"**`%@`**\""
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«**`%@`**» izinleri değiştirildi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Змінено права доступу \"**`%@`**\""
+          }
+        }
+      }
+    },
+    "Changed the server timezone to \"**`%@`**\"" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeitzone des Servers auf „**`%@`**“ geändert"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se cambió la zona horaria del servidor a \"**`%@`**\""
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fuseau horaire du serveur changé en « **`%@`** »"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सर्वर का समय क्षेत्र \"**`%@`**\" में बदला गया"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fuso orario del server cambiato in «**`%@`**»"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tijdzone van de server gewijzigd naar \"**`%@`**\""
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Часовой пояс сервера изменен на \"**`%@`**\""
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sunucu saat dilimi «**`%@`**» olarak değiştirildi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Часовий пояс сервера змінено на \"**`%@`**\""
+          }
+        }
+      }
+    },
+    "Changed the startup command to \"**`%@`**\"" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Startbefehl auf „**`%@`**“ geändert"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se cambió el comando de inicio a \"**`%@`**\""
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commande de démarrage changée en « **`%@`** »"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "स्टार्टअप कमांड \"**`%@`**\" में बदली गई"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comando di avvio cambiato in «**`%@`**»"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opstartcommando gewijzigd naar \"**`%@`**\""
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Команда запуска изменена на \"**`%@`**\""
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Başlatma komutu «**`%@`**» olarak değiştirildi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Команду запуску змінено на \"**`%@`**\""
           }
         }
       }
@@ -11451,6 +12019,64 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Очистити весь кеш"
+          }
+        }
+      }
+    },
+    "Cleared the server state" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serverstatus zurückgesetzt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se restableció el estado del servidor"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "État du serveur réinitialisé"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सर्वर की स्थिति साफ़ की गई"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stato del server ripristinato"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serverstatus gewist"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Состояние сервера сброшено"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sunucu durumu temizlendi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Стан сервера скинуто"
           }
         }
       }
@@ -12531,7 +13157,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Завершено відновлення резервної копії \"**`%@`**\"."
+            "value" : "Завершено відновлення резервної копії \"**`%@`**\""
           }
         }
       }
@@ -14148,6 +14774,128 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Скопійовано"
+          }
+        }
+      }
+    },
+    "Copied \"**`%@`**\" in \"**`%@`**\"" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copied \"**`%1$@`**\" in \"**`%2$@`**\""
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„**`%1$@`**“ in „**`%2$@`**“ kopiert"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se copió \"**`%1$@`**\" en \"**`%2$@`**\""
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« **`%1$@`** » copié dans « **`%2$@`** »"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\"**`%2$@`**\" में \"**`%1$@`**\" कॉपी किया गया"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiato «**`%1$@`**» in «**`%2$@`**»"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\"**`%1$@`**\" gekopieerd in \"**`%2$@`**\""
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скопирован \"**`%1$@`**\" в \"**`%2$@`**\""
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«**`%2$@`**» içinde «**`%1$@`**» kopyalandı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скопійовано \"**`%1$@`**\" у \"**`%2$@`**\""
+          }
+        }
+      }
+    },
+    "Copied \"**`%@`**\" to another server" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„**`%@`**“ auf einen anderen Server kopiert"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se copió \"**`%@`**\" a otro servidor"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« **`%@`** » copié vers un autre serveur"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\"**`%@`**\" को दूसरे सर्वर पर कॉपी किया गया"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiato «**`%@`**» su un altro server"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\"**`%@`**\" gekopieerd naar een andere server"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скопирован \"**`%@`**\" на другой сервер"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«**`%@`**» başka bir sunucuya kopyalandı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скопійовано \"**`%@`**\" на інший сервер"
           }
         }
       }
@@ -16010,7 +16758,65 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Створено розклад \"**`%@`**\"."
+            "value" : "Створено розклад \"**`%@`**\""
+          }
+        }
+      }
+    },
+    "Created \"**`%@`**\" via SFTP" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„**`%@`**“ über SFTP erstellt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se creó \"**`%@`**\" mediante SFTP"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« **`%@`** » créé via SFTP"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SFTP के ज़रिए \"**`%@`**\" बनाया गया"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Creato «**`%@`**» tramite SFTP"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\"**`%@`**\" aangemaakt via SFTP"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Создан \"**`%@`**\" через SFTP"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«**`%@`**» SFTP ile oluşturuldu"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Створено \"**`%@`**\" через SFTP"
           }
         }
       }
@@ -16073,66 +16879,66 @@
         }
       }
     },
-    "Created a new \"**`%@`**\" task in your \"**`%@`**\" schedule" : {
+    "Created a symlink \"**`%@`**\" to \"**`%@`**\"" : {
       "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Eine neue Aufgabe „**`%@`**“ im Zeitplan „**`%@`**“ erstellt"
-          }
-        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Created a new \"**`%1$@`**\" task in your \"**`%2$@`**\" schedule"
+            "value" : "Created a symlink \"**`%1$@`**\" to \"**`%2$@`**\""
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Symlink „**`%1$@`**“ zu „**`%2$@`**“ erstellt"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se creó una tarea \"**`%@`**\" en la programación \"**`%@`**\""
+            "value" : "Se creó un enlace simbólico \"**`%1$@`**\" a \"**`%2$@`**\""
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nouvelle tâche « **`%@`** » créée dans votre planification « **`%@`** »"
+            "value" : "Lien symbolique « **`%1$@`** » vers « **`%2$@`** » créé"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "आपके शेड्यूल \"**`%2$@`**\" में नया टास्क \"**`%1$@`**\" बनाया गया"
+            "value" : "\"**`%2$@`**\" के लिए सिमलिंक \"**`%1$@`**\" बनाया गया"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Creata una nuova attività «**`%@`**» nella pianificazione «**`%@`**»"
+            "value" : "Creato un collegamento simbolico «**`%1$@`**» a «**`%2$@`**»"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Er is een nieuwe taak \"**`%@`**\" gemaakt in uw planning \"**`%@`**\"."
+            "value" : "Symlink \"**`%1$@`**\" naar \"**`%2$@`**\" aangemaakt"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Создана новая задача “**`%1$@`**” для расписания “**`%2$@`**”"
+            "value" : "Создана символическая ссылка \"**`%1$@`**\" на \"**`%2$@`**\""
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "«**`%@`**» adlı yeni görev, «**`%@`**» zamanlamanızda oluşturuldu"
+            "value" : "«**`%2$@`**» hedefine «**`%1$@`**» sembolik bağlantısı oluşturuldu"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Створено нове завдання \"**`%@`**\" у вашому розкладі \"**`%@`**\""
+            "value" : "Створено символьне посилання \"**`%1$@`**\" на \"**`%2$@`**\""
           }
         }
       }
@@ -16195,60 +17001,182 @@
         }
       }
     },
-    "Created the \"**`%@`**\" subdomain" : {
+    "Created the \"**`%@`**\" directory in \"**`%@`**\"" : {
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Created the \"**`%1$@`**\" directory in \"**`%2$@`**\""
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die Subdomain „**`%@`**“ erstellt"
+            "value" : "Ordner „**`%1$@`**“ in „**`%2$@`**“ erstellt"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se creó el subdominio \"**`%@`**\""
+            "value" : "Se creó la carpeta \"**`%1$@`**\" en \"**`%2$@`**\""
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sous-domaine « **`%@`** » créé"
+            "value" : "Dossier « **`%1$@`** » créé dans « **`%2$@`** »"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "सबडोमेन \"**`%@`**\" बनाया गया"
+            "value" : "\"**`%2$@`**\" में फ़ोल्डर \"**`%1$@`**\" बनाया गया"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Creato il sottodominio «**`%@`**»"
+            "value" : "Creata la cartella «**`%1$@`**» in «**`%2$@`**»"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Het subdomein \"**`%@`**\" is gemaakt"
+            "value" : "Map \"**`%1$@`**\" aangemaakt in \"**`%2$@`**\""
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Создан поддомен \"**`%@`**\""
+            "value" : "Создана папка \"**`%1$@`**\" в \"**`%2$@`**\""
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "«**`%@`**» alt alan adı oluşturuldu"
+            "value" : "«**`%2$@`**» içinde «**`%1$@`**» klasörü oluşturuldu"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Створено субдомен \"**`%@`**\"."
+            "value" : "Створено теку \"**`%1$@`**\" у \"**`%2$@`**\""
+          }
+        }
+      }
+    },
+    "Created the \"**`%@`**\" directory via SFTP" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ordner „**`%@`**“ über SFTP erstellt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se creó la carpeta \"**`%@`**\" mediante SFTP"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dossier « **`%@`** » créé via SFTP"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SFTP के ज़रिए फ़ोल्डर \"**`%@`**\" बनाया गया"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Creata la cartella «**`%@`**» tramite SFTP"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Map \"**`%@`**\" aangemaakt via SFTP"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Создана папка \"**`%@`**\" через SFTP"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«**`%@`**» klasörü SFTP ile oluşturuldu"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Створено теку \"**`%@`**\" через SFTP"
+          }
+        }
+      }
+    },
+    "Created the server" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Server erstellt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se creó el servidor"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serveur créé"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सर्वर बनाया गया"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Server creato"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Server aangemaakt"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сервер создан"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sunucu oluşturuldu"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сервер створено"
           }
         }
       }
@@ -18528,60 +19456,176 @@
         }
       }
     },
-    "Deleted a task in your \"**`%@`**\" schedule" : {
+    "Deleted \"**`%@`**\" via SFTP" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eine Aufgabe im Zeitplan „**`%@`**“ gelöscht"
+            "value" : "„**`%@`**“ über SFTP gelöscht"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se eliminó una tarea de la programación \"**`%@`**\""
+            "value" : "Se eliminó \"**`%@`**\" mediante SFTP"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tâche supprimée de votre planification « **`%@`** »"
+            "value" : "« **`%@`** » supprimé via SFTP"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "आपके शेड्यूल \"**`%@`**\" से एक टास्क हटाया गया"
+            "value" : "SFTP के ज़रिए \"**`%@`**\" हटाया गया"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eliminata un’attività dalla pianificazione «**`%@`**»"
+            "value" : "Eliminato «**`%@`**» tramite SFTP"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Er is een taak verwijderd uit uw \"**`%@`**\" planning"
+            "value" : "\"**`%@`**\" verwijderd via SFTP"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Удалена задача для расписания \"**`%@`**\""
+            "value" : "Удален \"**`%@`**\" через SFTP"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "«**`%@`**» zamanlamanızdan bir görev silindi"
+            "value" : "«**`%@`**» SFTP ile silindi"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Видалено завдання у вашому розкладі \"**`%@`**\"."
+            "value" : "Видалено \"**`%@`**\" через SFTP"
+          }
+        }
+      }
+    },
+    "Deleted a crash report" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Absturzbericht gelöscht"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se eliminó un informe de fallo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rapport de plantage supprimé"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "क्रैश रिपोर्ट हटाई गई"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eliminato un rapporto di crash"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crashrapport verwijderd"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удален отчет о сбое"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir çökme raporu silindi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Видалено звіт про збій"
+          }
+        }
+      }
+    },
+    "Deleted a schedule step" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeitplanschritt gelöscht"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se eliminó un paso de la programación"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Étape de planification supprimée"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "शेड्यूल का एक चरण हटाया गया"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eliminato un passaggio della pianificazione"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schemastap verwijderd"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удален шаг расписания"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir zamanlama adımı silindi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Видалено крок розкладу"
           }
         }
       }
@@ -18697,7 +19741,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Видалено розподіл \"**`%@`**\"."
+            "value" : "Видалено розподіл \"**`%@`**\""
           }
         }
       }
@@ -18760,6 +19804,64 @@
         }
       }
     },
+    "Deleted the \"**`%@`**\" backup per the backup policy" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Backup „**`%@`**“ gemäß der Backup-Richtlinie gelöscht"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se eliminó la copia de seguridad \"**`%@`**\" según la política de copias de seguridad"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sauvegarde « **`%@`** » supprimée selon la politique de sauvegarde"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बैकअप नीति के अनुसार बैकअप \"**`%@`**\" हटाया गया"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eliminato il backup «**`%@`**» in base al criterio di backup"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back-up \"**`%@`**\" verwijderd volgens het back-upbeleid"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Бэкап \"**`%@`**\" удален согласно политике бэкапов"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«**`%@`**» yedeği yedekleme politikasına göre silindi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Резервну копію \"**`%@`**\" видалено згідно з політикою резервного копіювання"
+          }
+        }
+      }
+    },
     "Deleted the \"**`%@`**\" schedule" : {
       "localizations" : {
         "de" : {
@@ -18813,65 +19915,65 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Видалено розклад \"**`%@`**\"."
+            "value" : "Видалено розклад \"**`%@`**\""
           }
         }
       }
     },
-    "Deleted the \"**`%@`**\" subdomain" : {
+    "Deleted the server" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die Subdomain „**`%@`**“ gelöscht"
+            "value" : "Server gelöscht"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se eliminó el subdominio \"**`%@`**\""
+            "value" : "Se eliminó el servidor"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sous-domaine « **`%@`** » supprimé"
+            "value" : "Serveur supprimé"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "सबडोमेन \"**`%@`**\" हटाया गया"
+            "value" : "सर्वर हटाया गया"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eliminato il sottodominio «**`%@`**»"
+            "value" : "Server eliminato"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Het subdomein \"**`%@`**\" is verwijderd"
+            "value" : "Server verwijderd"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Удалён поддомен \"**`%@`**\""
+            "value" : "Сервер удален"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "«**`%@`**» alt alan adı silindi"
+            "value" : "Sunucu silindi"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Видалено субдомен \"**`%@`**\"."
+            "value" : "Сервер видалено"
           }
         }
       }
@@ -19790,6 +20892,64 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Вимкнено"
+          }
+        }
+      }
+    },
+    "Disabled auto-kill" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auto-Kill deaktiviert"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se desactivó el cierre forzado automático"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrêt forcé automatique désactivé"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ऑटो-किल बंद किया गया"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terminazione automatica disattivata"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatisch beëindigen uitgeschakeld"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Автозавершение отключено"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otomatik sonlandırma devre dışı bırakıldı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Автозавершення вимкнено"
           }
         }
       }
@@ -20890,6 +22050,70 @@
         }
       }
     },
+    "Downloaded a file from \"**`%@`**\" to \"**`%@`**\"" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Downloaded a file from \"**`%1$@`**\" to \"**`%2$@`**\""
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datei von „**`%1$@`**“ nach „**`%2$@`**“ heruntergeladen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se descargó un archivo de \"**`%1$@`**\" a \"**`%2$@`**\""
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fichier téléchargé depuis « **`%1$@`** » dans « **`%2$@`** »"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\"**`%1$@`**\" से \"**`%2$@`**\" में फ़ाइल डाउनलोड की गई"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scaricato un file da «**`%1$@`**» in «**`%2$@`**»"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bestand gedownload van \"**`%1$@`**\" naar \"**`%2$@`**\""
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скачан файл из \"**`%1$@`**\" в \"**`%2$@`**\""
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«**`%1$@`**» adresinden «**`%2$@`**» konumuna dosya indirildi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Завантажено файл з \"**`%1$@`**\" до \"**`%2$@`**\""
+          }
+        }
+      }
+    },
     "Downloaded the \"**`%@`**\" backup" : {
       "localizations" : {
         "de" : {
@@ -20943,7 +22167,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Завантажено \"**%@**\""
+            "value" : "Завантажено \"**`%@`**\""
           }
         }
       }
@@ -21064,6 +22288,122 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Дублікат"
+          }
+        }
+      }
+    },
+    "Duplicated a schedule step" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeitplanschritt dupliziert"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se duplicó un paso de la programación"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Étape de planification dupliquée"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "शेड्यूल के एक चरण की कॉपी बनाई गई"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duplicato un passaggio della pianificazione"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schemastap gedupliceerd"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дублирован шаг расписания"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir zamanlama adımı çoğaltıldı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дубльовано крок розкладу"
+          }
+        }
+      }
+    },
+    "Duplicated the \"**`%@`**\" schedule" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeitplan „**`%@`**“ dupliziert"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se duplicó la programación \"**`%@`**\""
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planification « **`%@`** » dupliquée"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "शेड्यूल \"**`%@`**\" की कॉपी बनाई गई"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duplicata la pianificazione «**`%@`**»"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schema \"**`%@`**\" gedupliceerd"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дублировано расписание \"**`%@`**\""
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«**`%@`**» zamanlaması çoğaltıldı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дубльовано розклад \"**`%@`**\""
           }
         }
       }
@@ -21488,6 +22828,64 @@
         }
       }
     },
+    "Edited \"**`%@`**\"" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„**`%@`**“ bearbeitet"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se editó \"**`%@`**\""
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« **`%@`** » modifié"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\"**`%@`**\" संपादित किया गया"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modificato «**`%@`**»"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\"**`%@`**\" bewerkt"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Изменен \"**`%@`**\""
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«**`%@`**» düzenlendi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Змінено \"**`%@`**\""
+          }
+        }
+      }
+    },
     "Effects" : {
       "comment" : "A section header that lists effects available in the debug settings.",
       "isCommentAutoGenerated" : true,
@@ -21634,6 +23032,64 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Електронна пошта"
+          }
+        }
+      }
+    },
+    "Emptied the trash" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Papierkorb geleert"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se vació la papelera"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Corbeille vidée"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ट्रैश खाली किया गया"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cestino svuotato"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prullenbak geleegd"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Корзина очищена"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çöp kutusu boşaltıldı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Кошик очищено"
           }
         }
       }
@@ -21814,6 +23270,64 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Увімкнено"
+          }
+        }
+      }
+    },
+    "Enabled auto-kill after \"**`%@`**\" seconds" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auto-Kill nach „**`%@`**“ Sekunden aktiviert"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se activó el cierre forzado automático tras \"**`%@`**\" segundos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrêt forcé automatique activé après « **`%@`** » secondes"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\"**`%@`**\" सेकंड बाद ऑटो-किल चालू किया गया"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terminazione automatica attivata dopo «**`%@`**» secondi"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatisch beëindigen na \"**`%@`**\" seconden ingeschakeld"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Включено автозавершение через \"**`%@`**\" сек."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«**`%@`**» saniye sonra otomatik sonlandırma etkinleştirildi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Увімкнено автозавершення через \"**`%@`**\" с"
           }
         }
       }
@@ -23546,6 +25060,70 @@
         }
       }
     },
+    "Exported the \"**`%@`**\" backup to \"**`%@`**\"" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exported the \"**`%1$@`**\" backup to \"**`%2$@`**\""
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Backup „**`%1$@`**“ nach „**`%2$@`**“ exportiert"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se exportó la copia de seguridad \"**`%1$@`**\" a \"**`%2$@`**\""
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sauvegarde « **`%1$@`** » exportée vers « **`%2$@`** »"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बैकअप \"**`%1$@`**\" को \"**`%2$@`**\" में एक्सपोर्ट किया गया"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esportato il backup «**`%1$@`**» in «**`%2$@`**»"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back-up \"**`%1$@`**\" geëxporteerd naar \"**`%2$@`**\""
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Бэкап \"**`%1$@`**\" экспортирован в \"**`%2$@`**\""
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«**`%1$@`**» yedeği «**`%2$@`**» konumuna dışa aktarıldı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Резервну копію \"**`%1$@`**\" експортовано до \"**`%2$@`**\""
+          }
+        }
+      }
+    },
     "Face ID" : {
       "comment" : "Name of the Face ID biometry type.",
       "isCommentAutoGenerated" : true,
@@ -23863,6 +25441,64 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Не вдалося завантажити платіжних провайдерів"
+          }
+        }
+      }
+    },
+    "Failed to restore the \"**`%@`**\" backup" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiederherstellung des Backups „**`%@`**“ fehlgeschlagen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo restaurar la copia de seguridad \"**`%@`**\""
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Échec de la restauration de la sauvegarde « **`%@`** »"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बैकअप \"**`%@`**\" की बहाली विफल रही"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ripristino del backup «**`%@`**» non riuscito"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Herstel van de back-up \"**`%@`**\" mislukt"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось восстановить бэкап \"**`%@`**\""
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«**`%@`**» yedeği geri yüklenemedi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не вдалося відновити резервну копію \"**`%@`**\""
           }
         }
       }
@@ -27245,6 +28881,64 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Зображення недоступне"
+          }
+        }
+      }
+    },
+    "Imported the \"**`%@`**\" schedule" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeitplan „**`%@`**“ importiert"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se importó la programación \"**`%@`**\""
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planification « **`%@`** » importée"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "शेड्यूल \"**`%@`**\" इम्पोर्ट किया गया"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importata la pianificazione «**`%@`**»"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schema \"**`%@`**\" geïmporteerd"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Импортировано расписание \"**`%@`**\""
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«**`%@`**» zamanlaması içe aktarıldı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Імпортовано розклад \"**`%@`**\""
           }
         }
       }
@@ -32378,64 +34072,6 @@
         }
       }
     },
-    "Locked the \"**`%@`**\" backup" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Das Backup „**`%@`**“ gesperrt"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Se bloqueó la copia de seguridad \"**`%@`**\""
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sauvegarde « **`%@`** » verrouillée"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "बैकअप \"**`%@`**\" लॉक किया गया"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bloccato il backup «**`%@`**»"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "De back-up \"**`%@`**\" is vergrendeld"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Бэкап \"**`%@`**\" заблокирован"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "«**`%@`**» yedeği kilitlendi"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Заблоковано резервну копію \"**`%@`**\"."
-          }
-        }
-      }
-    },
     "Log out" : {
       "comment" : "A button that logs out the user.",
       "isCommentAutoGenerated" : true,
@@ -32492,6 +34128,64 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Вийти"
+          }
+        }
+      }
+    },
+    "Logged in via SFTP" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Über SFTP angemeldet"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se inició sesión mediante SFTP"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connexion via SFTP"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SFTP के ज़रिए लॉग इन किया गया"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accesso effettuato tramite SFTP"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingelogd via SFTP"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вход через SFTP"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SFTP ile giriş yapıldı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вхід через SFTP"
           }
         }
       }
@@ -35025,6 +36719,64 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Перемістити вгору"
+          }
+        }
+      }
+    },
+    "Moved \"**`%@`**\" to the trash" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„**`%@`**“ in den Papierkorb verschoben"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se movió \"**`%@`**\" a la papelera"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« **`%@`** » placé dans la corbeille"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\"**`%@`**\" को ट्रैश में ले जाया गया"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spostato «**`%@`**» nel cestino"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\"**`%@`**\" naar de prullenbak verplaatst"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\"**`%@`**\" перемещен в корзину"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«**`%@`**» çöp kutusuna taşındı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\"**`%@`**\" переміщено до кошика"
           }
         }
       }
@@ -42968,6 +44720,64 @@
         }
       }
     },
+    "Permanently deleted files from the trash" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dateien endgültig aus dem Papierkorb gelöscht"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se eliminaron archivos de la papelera de forma permanente"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fichiers supprimés définitivement de la corbeille"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ट्रैश से फ़ाइलें स्थायी रूप से हटाई गईं"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eliminati definitivamente file dal cestino"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bestanden definitief verwijderd uit de prullenbak"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Файлы окончательно удалены из корзины"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dosyalar çöp kutusundan kalıcı olarak silindi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Файли остаточно видалено з кошика"
+          }
+        }
+      }
+    },
     "Permissions" : {
       "comment" : "The title of the view that lets a user change the permissions of a file.",
       "isCommentAutoGenerated" : true,
@@ -45592,6 +47402,64 @@
         }
       }
     },
+    "Purged \"**`%@`**\" expired items from the trash" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„**`%@`**“ abgelaufene Elemente aus dem Papierkorb entfernt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se purgaron \"**`%@`**\" elementos caducados de la papelera"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« **`%@`** » éléments expirés purgés de la corbeille"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ट्रैश से \"**`%@`**\" समाप्त आइटम हटाए गए"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eliminati «**`%@`**» elementi scaduti dal cestino"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\"**`%@`**\" verlopen items uit de prullenbak verwijderd"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Из корзины удалено устаревших элементов: \"**`%@`**\""
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çöp kutusundan süresi dolmuş «**`%@`**» öğe temizlendi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "З кошика видалено застарілих елементів: \"**`%@`**\""
+          }
+        }
+      }
+    },
     "Push token" : {
       "comment" : "A section that displays and allows copying of the user's push token.",
       "isCommentAutoGenerated" : true,
@@ -45770,6 +47638,64 @@
         }
       }
     },
+    "Ran an SQLite query on \"**`%@`**\"" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SQLite-Abfrage auf „**`%@`**“ ausgeführt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se ejecutó una consulta SQLite en \"**`%@`**\""
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Requête SQLite exécutée sur « **`%@`** »"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\"**`%@`**\" पर SQLite क्वेरी चलाई गई"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eseguita una query SQLite su «**`%@`**»"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SQLite-query uitgevoerd op \"**`%@`**\""
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выполнен SQLite-запрос к \"**`%@`**\""
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«**`%@`**» üzerinde SQLite sorgusu çalıştırıldı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Виконано SQLite-запит до \"**`%@`**\""
+          }
+        }
+      }
+    },
     "Read" : {
       "comment" : "A toggle that allows the user to grant or deny read permissions to the file",
       "isCommentAutoGenerated" : true,
@@ -45830,6 +47756,64 @@
         }
       }
     },
+    "Read \"**`%@`**\" via SFTP" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„**`%@`**“ über SFTP gelesen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se leyó \"**`%@`**\" mediante SFTP"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« **`%@`** » lu via SFTP"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SFTP के ज़रिए \"**`%@`**\" पढ़ा गया"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letto «**`%@`**» tramite SFTP"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\"**`%@`**\" gelezen via SFTP"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прочитан \"**`%@`**\" через SFTP"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«**`%@`**» SFTP ile okundu"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прочитано \"**`%@`**\" через SFTP"
+          }
+        }
+      }
+    },
     "Reasoning" : {
       "comment" : "A section for configuring the reasoning effort.",
       "isCommentAutoGenerated" : true,
@@ -45886,6 +47870,64 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Міркування"
+          }
+        }
+      }
+    },
+    "Reassigned the server allocations" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Portzuweisungen des Servers neu zugewiesen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se reasignaron las asignaciones del servidor"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allocations du serveur réattribuées"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सर्वर के आवंटन फिर से असाइन किए गए"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allocazioni del server riassegnate"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Servertoewijzingen opnieuw toegewezen"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Порты сервера переназначены"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sunucu tahsisleri yeniden atandı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Порти сервера перепризначено"
           }
         }
       }
@@ -46184,6 +48226,64 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Коди відновлення скопійовано"
+          }
+        }
+      }
+    },
+    "Recreated database \"**`%@`**\"" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datenbank „**`%@`**“ neu erstellt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se recreó la base de datos \"**`%@`**\""
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Base de données « **`%@`** » recréée"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "डेटाबेस \"**`%@`**\" फिर से बनाया गया"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ricreato il database «**`%@`**»"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Database \"**`%@`**\" opnieuw aangemaakt"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пересоздана база данных \"**`%@`**\""
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«**`%@`**» veritabanı yeniden oluşturuldu"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перестворено базу даних \"**`%@`**\""
           }
         }
       }
@@ -47559,66 +49659,176 @@
         }
       }
     },
-    "Renamed the server from \"**`%@`**\" to \"**`%@`**\"" : {
+    "Renamed files in \"**`%@`**\"" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Den Server von „**`%@`**“ in „**`%@`**“ umbenannt"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Renamed the server from \"**`%1$@`**\" to \"**`%2$@`**\""
+            "value" : "Dateien in „**`%@`**“ umbenannt"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se cambió el nombre del servidor de \"**`%@`**\" a \"**`%@`**\""
+            "value" : "Se cambiaron nombres de archivos en \"**`%@`**\""
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Serveur renommé de « **`%@`** » en « **`%@`** »"
+            "value" : "Fichiers renommés dans « **`%@`** »"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "सर्वर का नाम \"**`%@`**\" से \"**`%@`**\" किया गया"
+            "value" : "\"**`%@`**\" में फ़ाइलों के नाम बदले गए"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Server rinominato da «**`%@`**» a «**`%@`**»"
+            "value" : "Rinominati file in «**`%@`**»"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "De naam van de server is gewijzigd van \"**`%@`**\" naar \"**`%@`**\""
+            "value" : "Bestanden hernoemd in \"**`%@`**\""
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Сервер переименован с “**`%1$@`**” на “**`%2$@`**”"
+            "value" : "Переименованы файлы в \"**`%@`**\""
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sunucunun adı «**`%@`**» yerine «**`%@`**» olarak değiştirildi"
+            "value" : "«**`%@`**» içindeki dosyalar yeniden adlandırıldı"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Змінено назву сервера з \"**`%@`**\" на \"**`%@`**\""
+            "value" : "Перейменовано файли в \"**`%@`**\""
+          }
+        }
+      }
+    },
+    "Renamed files via SFTP" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dateien über SFTP umbenannt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se cambiaron nombres de archivos mediante SFTP"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fichiers renommés via SFTP"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SFTP के ज़रिए फ़ाइलों के नाम बदले गए"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rinominati file tramite SFTP"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bestanden hernoemd via SFTP"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Переименованы файлы через SFTP"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dosyalar SFTP ile yeniden adlandırıldı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перейменовано файли через SFTP"
+          }
+        }
+      }
+    },
+    "Renamed the server to \"**`%@`**\"" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Server in „**`%@`**“ umbenannt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se cambió el nombre del servidor a \"**`%@`**\""
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serveur renommé en « **`%@`** »"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सर्वर का नाम बदलकर \"**`%@`**\" किया गया"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Server rinominato in «**`%@`**»"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Server hernoemd naar \"**`%@`**\""
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сервер переименован в \"**`%@`**\""
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sunucunun adı «**`%@`**» olarak değiştirildi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сервер перейменовано на \"**`%@`**\""
           }
         }
       }
@@ -47935,6 +50145,64 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Подовжено на %lld міс"
+          }
+        }
+      }
+    },
+    "Reordered the schedule steps" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeitplanschritte neu angeordnet"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se reordenaron los pasos de la programación"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Étapes de planification réorganisées"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "शेड्यूल के चरणों का क्रम बदला गया"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riordinati i passaggi della pianificazione"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schemastappen opnieuw gerangschikt"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Изменен порядок шагов расписания"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zamanlama adımları yeniden sıralandı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Змінено порядок кроків розкладу"
           }
         }
       }
@@ -48714,66 +50982,60 @@
         }
       }
     },
-    "Restored the \"**`%@`**\" backup (truncate: \"**`%@`**\")" : {
+    "Restored files from the trash" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Das Backup „**`%@`**“ wiederhergestellt (Ordner leeren: „**`%@`**“)"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Restored the \"**`%1$@`**\" backup (truncate: \"**`%2$@`**\")"
+            "value" : "Dateien aus dem Papierkorb wiederhergestellt"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se restauró la copia de seguridad \"**`%@`**\" (vaciar: \"**`%@`**\")"
+            "value" : "Se restauraron archivos de la papelera"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sauvegarde « **`%@`** » restaurée (vider : « **`%@`** »)"
+            "value" : "Fichiers restaurés depuis la corbeille"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "बैकअप \"**`%@`**\" बहाल किया गया (खाली करें: \"**`%@`**\")"
+            "value" : "ट्रैश से फ़ाइलें पुनर्स्थापित की गईं"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ripristinato il backup «**`%@`**» (svuota: «**`%@`**»)"
+            "value" : "Ripristinati file dal cestino"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "De back-up \"**`%@`**\" hersteld (afgekapt: \"**`%@`**\")"
+            "value" : "Bestanden hersteld uit de prullenbak"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Восстановлен бэкап “**`%1$@`**” (удаление файлов: “**`%2$@`**”)"
+            "value" : "Файлы восстановлены из корзины"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "«**`%@`**» yedeği geri yüklendi (temizle: «**`%@`**»)"
+            "value" : "Dosyalar çöp kutusundan geri yüklendi"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Відновлено резервну копію \"**`%@`**\" (урізати: \"**`%@`**\")"
+            "value" : "Файли відновлено з кошика"
           }
         }
       }
@@ -48834,6 +51096,64 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Зберігання"
+          }
+        }
+      }
+    },
+    "Retried failed backup deletions" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fehlgeschlagene Backup-Löschungen erneut versucht"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se reintentaron las eliminaciones fallidas de copias de seguridad"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouvelle tentative des suppressions de sauvegardes échouées"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "विफल बैकअप हटाने का फिर से प्रयास किया गया"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ritentate le eliminazioni dei backup non riuscite"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mislukte back-upverwijderingen opnieuw geprobeerd"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повторено неудачное удаление бэкапов"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Başarısız yedek silme işlemleri yeniden denendi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повторено невдале видалення резервних копій"
           }
         }
       }
@@ -50280,6 +52600,70 @@
         }
       }
     },
+    "Searched for \"**`%@`**\" in \"**`%@`**\"" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Searched for \"**`%1$@`**\" in \"**`%2$@`**\""
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In „**`%2$@`**“ nach „**`%1$@`**“ gesucht"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se buscó \"**`%1$@`**\" en \"**`%2$@`**\""
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recherche de « **`%1$@`** » dans « **`%2$@`** »"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\"**`%2$@`**\" में \"**`%1$@`**\" खोजा गया"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cercato «**`%1$@`**» in «**`%2$@`**»"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gezocht naar \"**`%1$@`**\" in \"**`%2$@`**\""
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выполнен поиск \"**`%1$@`**\" в \"**`%2$@`**\""
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«**`%2$@`**» içinde «**`%1$@`**» arandı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Виконано пошук \"**`%1$@`**\" у \"**`%2$@`**\""
+          }
+        }
+      }
+    },
     "seconds" : {
       "comment" : "The unit of time for the auto-kill delay.",
       "isCommentAutoGenerated" : true,
@@ -51290,6 +53674,128 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Надсилає сигнал живлення на сервер"
+          }
+        }
+      }
+    },
+    "Sent a \"**`%@`**\" request to \"**`%@`**\"" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sent a \"**`%1$@`**\" request to \"**`%2$@`**\""
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„**`%1$@`**“-Anfrage an „**`%2$@`**“ gesendet"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se envió una solicitud \"**`%1$@`**\" a \"**`%2$@`**\""
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Requête « **`%1$@`** » envoyée à « **`%2$@`** »"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\"**`%2$@`**\" को \"**`%1$@`**\" अनुरोध भेजा गया"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inviata una richiesta «**`%1$@`**» a «**`%2$@`**»"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\"**`%1$@`**\"-verzoek verzonden naar \"**`%2$@`**\""
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправлен запрос \"**`%1$@`**\" к \"**`%2$@`**\""
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«**`%2$@`**» adresine «**`%1$@`**» isteği gönderildi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Надіслано запит \"**`%1$@`**\" до \"**`%2$@`**\""
+          }
+        }
+      }
+    },
+    "Sent the \"**`%@`**\" power action" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Energieaktion „**`%@`**“ gesendet"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se envió la acción de energía \"**`%@`**\""
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Action d’alimentation « **`%@`** » envoyée"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पावर एक्शन \"**`%@`**\" भेजा गया"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inviata l’azione di alimentazione «**`%@`**»"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Energieactie \"**`%@`**\" verzonden"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправлено действие питания \"**`%@`**\""
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«**`%@`**» güç eylemi gönderildi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Надіслано дію живлення \"**`%@`**\""
           }
         }
       }
@@ -54820,7 +57326,123 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Почати нову резервну копію \"**%@**\""
+            "value" : "Розпочато нову резервну копію \"**`%@`**\""
+          }
+        }
+      }
+    },
+    "Started a server transfer" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Servertransfer gestartet"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se inició una transferencia del servidor"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transfert du serveur démarré"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सर्वर ट्रांसफ़र शुरू किया गया"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avviato un trasferimento del server"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serveroverdracht gestart"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Начат перенос сервера"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sunucu aktarımı başlatıldı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Розпочато перенесення сервера"
+          }
+        }
+      }
+    },
+    "Started restoring the \"**`%@`**\" backup" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiederherstellung des Backups „**`%@`**“ gestartet"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se inició la restauración de la copia de seguridad \"**`%@`**\""
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restauration de la sauvegarde « **`%@`** » démarrée"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बैकअप \"**`%@`**\" की बहाली शुरू की गई"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avviato il ripristino del backup «**`%@`**»"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Herstel van de back-up \"**`%@`**\" gestart"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Начато восстановление бэкапа \"**`%@`**\""
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«**`%@`**» yedeğinin geri yüklenmesi başlatıldı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Розпочато відновлення резервної копії \"**`%@`**\""
           }
         }
       }
@@ -56911,6 +59533,64 @@
       },
       "shouldTranslate" : false
     },
+    "The \"**`%@`**\" backup failed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Backup „**`%@`**“ ist fehlgeschlagen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La copia de seguridad \"**`%@`**\" falló"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La sauvegarde « **`%@`** » a échoué"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बैकअप \"**`%@`**\" विफल रहा"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il backup «**`%@`**» non è riuscito"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De back-up \"**`%@`**\" is mislukt"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Бэкап \"**`%@`**\" не удался"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«**`%@`**» yedeği başarısız oldu"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Резервна копія \"**`%@`**\" не вдалася"
+          }
+        }
+      }
+    },
     "The agent follows these in every chat" : {
       "comment" : "The text that describes the content of the custom instructions.",
       "isCommentAutoGenerated" : true,
@@ -57496,6 +60176,122 @@
         }
       }
     },
+    "The server crashed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Server ist abgestürzt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El servidor se bloqueó"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le serveur a planté"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सर्वर क्रैश हो गया"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il server è andato in crash"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De server is gecrasht"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сервер упал"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sunucu çöktü"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сервер аварійно завершився"
+          }
+        }
+      }
+    },
+    "The server crashed with exit code \"**`%@`**\"" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Server ist mit Exit-Code „**`%@`**“ abgestürzt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El servidor se bloqueó con el código de salida \"**`%@`**\""
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le serveur a planté avec le code de sortie « **`%@`** »"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सर्वर एग्ज़िट कोड \"**`%@`**\" के साथ क्रैश हो गया"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il server è andato in crash con codice di uscita «**`%@`**»"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De server is gecrasht met exitcode \"**`%@`**\""
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сервер упал с кодом выхода \"**`%@`**\""
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sunucu «**`%@`**» çıkış koduyla çöktü"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сервер аварійно завершився з кодом виходу \"**`%@`**\""
+          }
+        }
+      }
+    },
     "The server has been reinstalled" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -57610,6 +60406,64 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Сервер відновлено"
+          }
+        }
+      }
+    },
+    "The server ran out of memory and crashed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Server hatte nicht genügend Arbeitsspeicher und ist abgestürzt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El servidor se quedó sin memoria y se bloqueó"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le serveur a manqué de mémoire et a planté"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सर्वर की मेमोरी खत्म हो गई और वह क्रैश हो गया"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il server ha esaurito la memoria ed è andato in crash"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De server had onvoldoende geheugen en is gecrasht"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Серверу не хватило памяти, и он упал"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sunucunun belleği tükendi ve çöktü"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Серверу забракло пам'яті, і він аварійно завершився"
           }
         }
       }
@@ -59375,6 +62229,64 @@
         }
       }
     },
+    "Triggered the \"**`%@`**\" schedule" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeitplan „**`%@`**“ ausgelöst"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se ejecutó la programación \"**`%@`**\""
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planification « **`%@`** » déclenchée"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "शेड्यूल \"**`%@`**\" चलाया गया"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avviata la pianificazione «**`%@`**»"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schema \"**`%@`**\" gestart"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запущено расписание \"**`%@`**\""
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«**`%@`**» zamanlaması tetiklendi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запущено розклад \"**`%@`**\""
+          }
+        }
+      }
+    },
     "Triggers" : {
       "comment" : "A section for configuring triggers for a new schedule.",
       "isCommentAutoGenerated" : true,
@@ -60567,60 +63479,118 @@
         }
       }
     },
-    "Unlocked \"**`%@`**\" backup" : {
+    "Unlocked the backup restoration" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Das Backup „**`%@`**“ entsperrt"
+            "value" : "Backup-Wiederherstellung entsperrt"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se desbloqueó la copia de seguridad \"**`%@`**\""
+            "value" : "Se desbloqueó la restauración de la copia de seguridad"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sauvegarde « **`%@`** » déverrouillée"
+            "value" : "Restauration de la sauvegarde déverrouillée"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "बैकअप \"**`%@`**\" अनलॉक किया गया"
+            "value" : "बैकअप बहाली अनलॉक की गई"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sbloccato il backup «**`%@`**»"
+            "value" : "Ripristino del backup sbloccato"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Back-up \"**`%@`**\" ontgrendeld"
+            "value" : "Back-upherstel ontgrendeld"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Бэкап \"**`%@`**\" разблокирован"
+            "value" : "Восстановление бэкапа разблокировано"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "«**`%@`**» yedeğinin kilidi açıldı"
+            "value" : "Yedek geri yüklemenin kilidi açıldı"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Розблоковано резервну копію \"**`%@`**\""
+            "value" : "Відновлення резервної копії розблоковано"
+          }
+        }
+      }
+    },
+    "Unlocked the server installation" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serverinstallation entsperrt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se desbloqueó la instalación del servidor"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installation du serveur déverrouillée"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सर्वर इंस्टॉलेशन अनलॉक किया गया"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installazione del server sbloccata"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serverinstallatie ontgrendeld"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Установка сервера разблокирована"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sunucu kurulumunun kilidi açıldı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Встановлення сервера розблоковано"
           }
         }
       }
@@ -61166,188 +64136,408 @@
         }
       }
     },
-    "Updated a task in your \"**`%@`**\" schedule" : {
+    "Updated a schedule step" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eine Aufgabe im Zeitplan „**`%@`**“ aktualisiert"
+            "value" : "Zeitplanschritt aktualisiert"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se actualizó una tarea de la programación \"**`%@`**\""
+            "value" : "Se actualizó un paso de la programación"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tâche mise à jour dans votre planification « **`%@`** »"
+            "value" : "Étape de planification mise à jour"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "आपके शेड्यूल \"**`%@`**\" में एक टास्क अपडेट हुआ"
+            "value" : "शेड्यूल का एक चरण अपडेट हुआ"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aggiornata un’attività nella pianificazione «**`%@`**»"
+            "value" : "Aggiornato un passaggio della pianificazione"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Een taak in uw \"**`%@`**\" planning bijgewerkt"
+            "value" : "Schemastap bijgewerkt"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Обновлена задача для расписания \"**`%@`**\""
+            "value" : "Обновлен шаг расписания"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "«**`%@`**» zamanlamanızdaki bir görev güncellendi"
+            "value" : "Bir zamanlama adımı güncellendi"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Оновлено завдання у вашому розкладі \"**`%@`**\"."
+            "value" : "Оновлено крок розкладу"
           }
         }
       }
     },
-    "Updated the Docker Image for the server from \"**`%@`**\" to \"**`%@`**\"" : {
+    "Updated database \"**`%@`**\"" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Das Docker-Image des Servers von „**`%@`**“ auf „**`%@`**“ aktualisiert"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Updated the Docker Image for the server from \"**`%1$@`**\" to \"**`%2$@`**\""
+            "value" : "Datenbank „**`%@`**“ aktualisiert"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se actualizó la imagen de Docker del servidor de \"**`%@`**\" a \"**`%@`**\""
+            "value" : "Se actualizó la base de datos \"**`%@`**\""
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Image Docker du serveur mise à jour de « **`%@`** » à « **`%@`** »"
+            "value" : "Base de données « **`%@`** » mise à jour"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "सर्वर की Docker इमेज \"**`%@`**\" से \"**`%@`**\" पर अपडेट हुई"
+            "value" : "डेटाबेस \"**`%@`**\" अपडेट हुआ"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Immagine Docker del server aggiornata da «**`%@`**» a «**`%@`**»"
+            "value" : "Aggiornato il database «**`%@`**»"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "De Docker-image voor de server bijgewerkt van \"**`%@`**\" naar \"**`%@`**\""
+            "value" : "Database \"**`%@`**\" bijgewerkt"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Обновлен образ Docker для сервера с \"**`%1$@`**\" на \"**`%2$@`**\""
+            "value" : "Обновлена база данных \"**`%@`**\""
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sunucunun Docker imajı «**`%@`**» yerine «**`%@`**» olarak güncellendi"
+            "value" : "«**`%@`**» veritabanı güncellendi"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Завантажено образ Докера для сервера з\"**`@%`**\" на \"**`@%`**\""
+            "value" : "Оновлено базу даних \"**`%@`**\""
           }
         }
       }
     },
-    "Updated the notes for \"**`%@`**\" from \"**`%@`**\" to \"**`%@`**\"" : {
+    "Updated the \"**`%@`**\" allocation" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die Notizen für „**`%@`**“ von „**`%@`**“ auf „**`%@`**“ aktualisiert"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Updated the notes for \"**`%1$@`**\" from \"**`%2$@`**\" to \"**`%3$@`**\""
+            "value" : "Portzuweisung „**`%@`**“ aktualisiert"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se actualizaron las notas de \"**`%@`**\" de \"**`%@`**\" a \"**`%@`**\""
+            "value" : "Se actualizó la asignación \"**`%@`**\""
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Notes de « **`%@`** » mises à jour de « **`%@`** » à « **`%@`** »"
+            "value" : "Allocation « **`%@`** » mise à jour"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "\"**`%@`**\" के नोट्स \"**`%@`**\" से \"**`%@`**\" में अपडेट हुए"
+            "value" : "आवंटन \"**`%@`**\" अपडेट हुआ"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Note di «**`%@`**» aggiornate da «**`%@`**» a «**`%@`**»"
+            "value" : "Aggiornata l’allocazione «**`%@`**»"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "De opmerkingen voor \"**`%@`**\" bijgewerkt van \"**`%@`**\" naar \"**`%@`**\""
+            "value" : "Toewijzing \"**`%@`**\" bijgewerkt"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Обновлены заметки для “**`%1$@`**” с “**`%2$@`**” на “**`%3$@`**”"
+            "value" : "Обновлен порт \"**`%@`**\""
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "«**`%@`**» notları «**`%@`**» yerine «**`%@`**» olarak güncellendi"
+            "value" : "«**`%@`**» tahsisi güncellendi"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Оновлено примітки для \"**`%@`**\" з \"**`%@`**\" на \"**`%@`**\""
+            "value" : "Оновлено порт \"**`%@`**\""
+          }
+        }
+      }
+    },
+    "Updated the \"**`%@`**\" backup" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Backup „**`%@`**“ aktualisiert"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se actualizó la copia de seguridad \"**`%@`**\""
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sauvegarde « **`%@`** » mise à jour"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बैकअप \"**`%@`**\" अपडेट हुआ"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiornato il backup «**`%@`**»"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back-up \"**`%@`**\" bijgewerkt"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обновлен бэкап \"**`%@`**\""
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«**`%@`**» yedeği güncellendi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оновлено резервну копію \"**`%@`**\""
+          }
+        }
+      }
+    },
+    "Updated the firewall rules" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Firewall-Regeln aktualisiert"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se actualizaron las reglas del firewall"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Règles du pare-feu mises à jour"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़ायरवॉल नियम अपडेट हुए"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regole del firewall aggiornate"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Firewallregels bijgewerkt"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Правила брандмауэра обновлены"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Güvenlik duvarı kuralları güncellendi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Правила брандмауера оновлено"
+          }
+        }
+      }
+    },
+    "Updated the server configuration" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serverkonfiguration aktualisiert"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se actualizó la configuración del servidor"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configuration du serveur mise à jour"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सर्वर कॉन्फ़िगरेशन अपडेट हुआ"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiornata la configurazione del server"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serverconfiguratie bijgewerkt"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обновлена конфигурация сервера"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sunucu yapılandırması güncellendi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оновлено конфігурацію сервера"
+          }
+        }
+      }
+    },
+    "Updated the startup variables" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Startvariablen aktualisiert"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se actualizaron las variables de inicio"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Variables de démarrage mises à jour"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "स्टार्टअप वेरिएबल अपडेट हुए"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Variabili di avvio aggiornate"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opstartvariabelen bijgewerkt"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Переменные запуска обновлены"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Başlatma değişkenleri güncellendi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Змінні запуску оновлено"
           }
         }
       }
@@ -61406,6 +64596,64 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Оновлено дозволи субкористувача для \"**`%@`**\" як субкористувача"
+          }
+        }
+      }
+    },
+    "Updated the trash settings" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Papierkorb-Einstellungen aktualisiert"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se actualizaron los ajustes de la papelera"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paramètres de la corbeille mis à jour"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ट्रैश सेटिंग्स अपडेट हुईं"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impostazioni del cestino aggiornate"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prullenbakinstellingen bijgewerkt"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Настройки корзины обновлены"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çöp kutusu ayarları güncellendi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Налаштування кошика оновлено"
           }
         }
       }
@@ -61557,6 +64805,70 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Оновити до %@ і заплатити %@ зараз?"
+          }
+        }
+      }
+    },
+    "Uploaded \"**`%@`**\" to \"**`%@`**\"" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uploaded \"**`%1$@`**\" to \"**`%2$@`**\""
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„**`%1$@`**“ nach „**`%2$@`**“ hochgeladen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se subió \"**`%1$@`**\" a \"**`%2$@`**\""
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« **`%1$@`** » téléversé dans « **`%2$@`** »"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\"**`%1$@`**\" को \"**`%2$@`**\" में अपलोड किया गया"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caricato «**`%1$@`**» in «**`%2$@`**»"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\"**`%1$@`**\" geüpload naar \"**`%2$@`**\""
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загружен \"**`%1$@`**\" в \"**`%2$@`**\""
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«**`%1$@`**», «**`%2$@`**» konumuna yüklendi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Завантажено \"**`%1$@`**\" до \"**`%2$@`**\""
           }
         }
       }
@@ -64308,7 +67620,65 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Написано новий контент до \"**%@**\""
+            "value" : "Написано новий контент до \"**`%@`**\""
+          }
+        }
+      }
+    },
+    "Wrote to \"**`%@`**\" via SFTP" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Über SFTP in „**`%@`**“ geschrieben"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se escribió en \"**`%@`**\" mediante SFTP"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Écriture dans « **`%@`** » via SFTP"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SFTP के ज़रिए \"**`%@`**\" में लिखा गया"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scritto in «**`%@`**» tramite SFTP"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Naar \"**`%@`**\" geschreven via SFTP"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Записан \"**`%@`**\" через SFTP"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«**`%@`**» dosyasına SFTP ile yazıldı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Записано \"**`%@`**\" через SFTP"
           }
         }
       }

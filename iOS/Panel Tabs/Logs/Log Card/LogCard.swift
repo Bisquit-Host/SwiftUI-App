@@ -32,7 +32,7 @@ struct LogCard: View {
                                     Text("API")
                                 }
                                 
-                                if log.event.contains("SFTP") {
+                                if log.event.contains("sftp") {
                                     Text("SFTP")
                                 }
                             }
