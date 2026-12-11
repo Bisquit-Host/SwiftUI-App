@@ -25,6 +25,16 @@ struct ConsoleView: View {
                         }
                     }
                 }
+                .onChange(of: panelVM.isConsoleLoading) { _, isLoading in
+                    guard !isLoading, panelVM.searchedMessages.isEmpty == false else { return }
+                    
+                    var transaction = Transaction()
+                    transaction.disablesAnimations = true
+                    
+                    withTransaction(transaction) {
+                        proxy.scrollTo(panelVM.searchedMessages.count - 1, anchor: .bottom)
+                    }
+                }
                 .onChange(of: panelVM.searchedMessages) {
                     if vm.lastMessageIndex == panelVM.searchedMessages.count - 2 {
                         withAnimation {

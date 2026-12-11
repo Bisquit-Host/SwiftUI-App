@@ -99,16 +99,13 @@ struct PanelView: View {
             vm.disconnectWebSocket()
         }
         .task {
-            for await _ in NotificationCenter.default.notifications(named: UIApplication.willResignActiveNotification) {
+            for await _ in NotificationCenter.default.notifications(named: UIApplication.didEnterBackgroundNotification) {
                 vm.disconnectWebSocket()
-                vm.messages.removeAll()
             }
         }
         .task {
-            for await _ in NotificationCenter.default.notifications(named: UIApplication.didBecomeActiveNotification) {
-                if let data = await vm.consoleDetails() {
-                    vm.connectWebSocket(data)
-                }
+            for await _ in NotificationCenter.default.notifications(named: UIApplication.willEnterForegroundNotification) {
+                await vm.connectConsole()
             }
         }
     }
@@ -116,9 +113,7 @@ struct PanelView: View {
     private func fetchData() async {
         await vm.fetchServerDetails()
         
-        if let data = await vm.consoleDetails() {
-            vm.connectWebSocket(data)
-        }
+        await vm.connectConsole()
         
         if !System.lowPowerMode {
             async let files:     () = fileVM.fetchFiles()

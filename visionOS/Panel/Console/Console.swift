@@ -70,9 +70,17 @@ struct Console: View {
         .frame(maxWidth: .infinity)
         .padding(.bottom)
         .padding(.horizontal)
+        .opacity(panelVM.isConsoleLoading ? 0 : 1)
         .overlay {
-            if panelVM.messages.isEmpty {
+            let isEmpty = panelVM.messages.isEmpty
+            
+            ZStack {
+                ProgressView()
+                    .opacity(panelVM.isConsoleLoading ? 1 : 0)
+                
                 ConsoleEmptyView()
+                    .opacity(isEmpty && !panelVM.isConsoleLoading ? 1 : 0)
+                    .allowsHitTesting(isEmpty && !panelVM.isConsoleLoading)
             }
         }
     }

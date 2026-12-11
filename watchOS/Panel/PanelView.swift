@@ -106,9 +106,7 @@ struct PanelView: View {
         .task {
             await vm.fetchServerDetails()
             
-            if let data = await vm.consoleDetails() {
-                vm.connectWebSocket(data)
-            }
+            await vm.connectConsole()
             
             if !System.lowPowerMode {
                 await fileVM.fetchFiles()

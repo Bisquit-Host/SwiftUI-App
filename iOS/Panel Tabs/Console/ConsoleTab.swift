@@ -16,13 +16,25 @@ struct ConsoleTab: View {
         @Bindable var panelVM = panelVM
         
         VStack(spacing: 0) {
-            if store.consoleMessengerDesign {
-                ConsoleMessengerView()
-                ConsoleClassicInputBar(sendCommand: sendCommand)
-            } else {
-                ConsoleView()
-                ConsoleClassicInputBar(sendCommand: sendCommand)
+            ZStack {
+                Group {
+                    if store.consoleMessengerDesign {
+                        ConsoleMessengerView()
+                    } else {
+                        ConsoleView()
+                    }
+                }
+                .opacity(showsLoading ? 0 : 1)
+                
+                ProgressView()
+                    .opacity(showsLoading ? 1 : 0)
+                
+                emptyView
+                    .opacity(showsEmptyView ? 1 : 0)
+                    .allowsHitTesting(showsEmptyView)
             }
+            
+            ConsoleClassicInputBar(sendCommand: sendCommand)
         }
         .task {
             vm.fontSize = store.consoleFontSize
@@ -46,15 +58,6 @@ struct ConsoleTab: View {
                 await panelVM.changePower(.kill)
             }
         }
-        .overlay {
-            if panelVM.searchedMessages.isEmpty {
-                if panelVM.searchRule.isEmpty {
-                    ContentUnavailableView("Console is empty", systemImage: "apple.terminal")
-                } else {
-                    ContentUnavailableView.search(text: panelVM.searchRule)
-                }
-            }
-        }
         .inspector($vm.inspectorPresented) {
             ConsoleInspector()
         }
@@ -72,6 +75,23 @@ struct ConsoleTab: View {
                     vm.commandHistoryPresented = true
                 }
             }
+        }
+    }
+    
+    private var showsLoading: Bool {
+        panelVM.isConsoleLoading
+    }
+    
+    private var showsEmptyView: Bool {
+        !panelVM.isConsoleLoading && panelVM.searchedMessages.isEmpty
+    }
+    
+    @ViewBuilder
+    private var emptyView: some View {
+        if panelVM.searchRule.isEmpty {
+            ContentUnavailableView("Console is empty", systemImage: "apple.terminal")
+        } else {
+            ContentUnavailableView.search(text: panelVM.searchRule)
         }
     }
     
