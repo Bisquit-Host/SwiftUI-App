@@ -39,6 +39,14 @@ final class PanelVM {
     private let websocket = Websocket()
     
     var messages: [AttributedString] = []
+    /// Only true while nothing is displayed yet; visibility of the console content depends on this flag alone,
+    /// so the fade isn't skipped by the non-animated history swap
+    private(set) var isConsoleLoading = true
+    
+    /// Console history replayed after (re)connecting is collected here and swapped in at once,
+    /// so already displayed output doesn't disappear or get duplicated
+    private var pendingHistory: [AttributedString]? = nil
+    private var historyCommitTask: Task<Void, Never>? = nil
     //#if DEBUG
     //    var rawMessages: [String] = []
     //#endif
@@ -84,21 +92,41 @@ final class PanelVM {
         }
     }
     
+    func connectConsole() async {
+        guard let data = await consoleDetails() else {
+            withAnimation(.smooth) {
+                isConsoleLoading = false
+            }
+            
+            return
+        }
+        
+        connectWebSocket(data)
+    }
+    
     func connectWebSocket(_ data: CalagopusWebSocketDetails) {
         guard let url = URL(string: data.url) else {
+            isConsoleLoading = false
             SystemAlert.error(CalagopusError.invalidURL(data.url))
             return
         }
         
+        // Already displayed output stays visible while the history is replayed
+        isConsoleLoading = messages.isEmpty
+        pendingHistory = []
+        scheduleHistoryCommit(after: .seconds(3))
+        
         websocket.connect(to: url, token: data.token) {
             await self.appendMessage($0)
-        } onError: {
-            SystemAlert.error($0)
+        } onError: { [weak self] error in
+            self?.discardPendingHistory()
+            SystemAlert.error(error)
         }
     }
     
     func disconnectWebSocket() {
         websocket.disconnect()
+        discardPendingHistory()
     }
     
     func appendMessage(_ message: String) async {
@@ -144,7 +172,12 @@ final class PanelVM {
                 let clearOutput = consoleOutput.replacing(">....", with: "")
                 let attributedString = ANSIConverter.convertAnsiToAttributedString(clearOutput)
                 
-                messages.append(attributedString)
+                if pendingHistory != nil {
+                    pendingHistory?.append(attributedString)
+                    scheduleHistoryCommit(after: .milliseconds(300))
+                } else {
+                    messages.append(attributedString)
+                }
                 
             } else if let stats = message.serverStats {
                 let cpu = doubleValue(stats["cpu_absolute"]) ?? 0
@@ -170,14 +203,10 @@ final class PanelVM {
             } else if message.tokenExpiring {
                 Logger().info("WebSocket token expiring soon")
                 
-                if let data = await consoleDetails() {
-                    connectWebSocket(data)
-                }
+                await connectConsole()
                 
             } else if message.tokenExpired {
-                if let data = await consoleDetails() {
-                    connectWebSocket(data)
-                }
+                await connectConsole()
             }
         } catch {
             networkCallError(#function, error)
@@ -186,6 +215,40 @@ final class PanelVM {
 }
 
 private extension PanelVM {
+    func scheduleHistoryCommit(after delay: Duration) {
+        historyCommitTask?.cancel()
+        
+        historyCommitTask = Task { @MainActor [weak self] in
+            try? await Task.sleep(for: delay)
+            guard !Task.isCancelled else { return }
+            
+            self?.commitPendingHistory()
+        }
+    }
+    
+    func commitPendingHistory() {
+        guard let pendingHistory else { return }
+        
+        self.pendingHistory = nil
+        
+        // Messages are swapped without animation, only the loading state change fades the console in
+        messages = pendingHistory
+        
+        withAnimation(.smooth) {
+            isConsoleLoading = false
+        }
+    }
+    
+    func discardPendingHistory() {
+        historyCommitTask?.cancel()
+        historyCommitTask = nil
+        pendingHistory = nil
+        
+        withAnimation(.smooth) {
+            isConsoleLoading = false
+        }
+    }
+    
     func doubleValue(_ value: Any?) -> Double? {
         if let value = value as? Double {
             return value
