@@ -3,6 +3,8 @@ import ScrechKit
 struct AgentChatView: View {
     @State private var vm: AgentChatVM
     @State private var composerPresentation = ChatComposerPresentationState()
+    @FocusState private var isComposerFocused: Bool
+    @State private var transcriptOverflows = false
     @EnvironmentObject private var store: ValueStore
     @Environment(\.openURL) private var openURL
     private let showsDismissButton: Bool
@@ -20,6 +22,8 @@ struct AgentChatView: View {
                 ProgressView()
                     .controlSize(.large)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
+            } else if !vm.configured && vm.provider != .codex && vm.hasLoadedStatus {
+                AgentChatSetupNoticeView()
             } else if !vm.configured {
                 CodexDisconnectedView(
                     hasLoadedStatus: vm.hasLoadedStatus,
@@ -31,24 +35,25 @@ struct AgentChatView: View {
                 ScrollViewReader { proxy in
                     ScrollView {
                         LazyVStack(alignment: .leading, spacing: 12) {
-                            if vm.messages.isEmpty && !vm.isWaitingForMessage {
-                                ContentUnavailableView {
-                                    Label {
-                                        Text("Ask anything")
-                                    } icon: {
-                                        Image(systemName: "siri")
-                                            .foregroundStyle(.orange.gradient)
-                                    }
+                            ForEach(vm.transcript) { item in
+                                switch item {
+                                case .message(let message):
+                                    AgentChatMessageRow(message: message)
+                                        .id(item.id)
+                                
+                                case .activity(let activities, let isLive):
+                                    AgentChatActivityGroupView(activities: activities, isLive: isLive)
+                                        .id(item.id)
                                 }
-                                .containerRelativeFrame(.vertical)
-                                .frame(maxWidth: .infinity)
                             }
-                            
-                            ForEach(vm.messages) {
-                                AgentChatMessageRow(message: $0)
-                                    .id($0.id)
+                        
+                            if vm.isCompacting {
+                                Label("Summarizing the conversation", systemImage: "arrow.down.right.and.arrow.up.left")
+                                    .subheadline()
+                                    .foregroundStyle(.secondary)
+                                    .symbolEffect(.pulse)
                             }
-                            
+                        
                             if let pendingApproval = vm.pendingApproval {
                                 if pendingApproval.questions.isEmpty {
                                     AgentPendingApprovalView(approval: pendingApproval)
@@ -57,10 +62,59 @@ struct AgentChatView: View {
                                         .id(pendingApproval)
                                 }
                             }
+                        
+                            Color.clear
+                                .frame(height: 1)
+                                .id(Self.bottomID)
                         }
                         .padding()
                     }
+                    .scrollDismissesKeyboard(.interactively)
+                    // The same scroll view stays in place once the first message arrives; swapping it in then left it with a stale top inset that shifted the transcript on the next tap
+                    // Disabled scrolling also keeps an empty chat from being pulled to refresh
+                    .scrollDisabled(isEmptyChat)
+                    .overlay {
+                        if isEmptyChat {
+                            AgentChatEmptyView()
+                                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                                .contentShape(.rect)
+                                .onTapGesture {
+                                    isComposerFocused = false
+                                }
+                                .gesture(
+                                    DragGesture(minimumDistance: 20)
+                                        .onEnded {
+                                            if $0.translation.height > 0 {
+                                                isComposerFocused = false
+                                            }
+                                        }
+                                )
+                        }
+                    }
+                    .onTapGesture {
+                        isComposerFocused = false
+                    }
+                    // Floats over the transcript instead of pushing it up
+                    .overlay(alignment: .bottom) {
+                        AgentChatCommandMenu()
+                            .animation(store.bigAssAnimations ? .snappy : nil, value: vm.matchingCommands)
+                    }
+                    .onScrollGeometryChange(for: Bool.self) {
+                        $0.contentSize.height + $0.contentInsets.top + $0.contentInsets.bottom > $0.containerSize.height
+                    } action: { _, overflows in
+                        transcriptOverflows = overflows
+                        
+                        if overflows {
+                            scrollToBottom(proxy)
+                        }
+                    }
                     .onChange(of: vm.messages) {
+                        scrollToBottom(proxy)
+                    }
+                    .onChange(of: vm.activity) {
+                        scrollToBottom(proxy)
+                    }
+                    .onChange(of: vm.pendingApproval) {
                         scrollToBottom(proxy)
                     }
                     .onChange(of: vm.isWaitingForMessage) {
@@ -68,7 +122,11 @@ struct AgentChatView: View {
                     }
                 }
                 
-                ChatComposer(presentation: $composerPresentation)
+                if let issue = vm.codexIssue, vm.provider == .codex {
+                    AgentChatCodexIssueBanner(issue: issue)
+                }
+                
+                ChatComposer(presentation: $composerPresentation, isFocused: $isComposerFocused)
             }
         }
         .overlay {
@@ -92,8 +150,12 @@ struct AgentChatView: View {
         .onChange(of: vm.provider) {
             composerPresentation.isModelPickerPresented = false
         }
-        .task(id: vm.phase) {
-            while vm.shouldPoll && !Task.isCancelled {
+        .task(id: vm.chatID) {
+            await vm.streamUpdates()
+        }
+        .task(id: "\(vm.phase)-\(vm.isStreamConnected)") {
+            // Polling is only a fallback while the live stream is down
+            while vm.shouldPoll && !vm.isStreamConnected && !Task.isCancelled {
                 do {
                     try await Task.sleep(for: .seconds(3))
                 } catch {
@@ -123,16 +185,17 @@ struct AgentChatView: View {
                     vm.settingsPresented = true
                 }
             }
+            // Hidden in empty chats since there is nothing to start over from
+            if vm.showsNewChatButton && !isEmptyChat {
 #if !os(visionOS)
-            ToolbarSpacer(placement: .topBarTrailing)
+                ToolbarSpacer(placement: .topBarTrailing)
 #endif
-            ToolbarItem(placement: .topBarTrailing) {
-                AsyncButton("New Chat", systemImage: "square.and.pencil") {
-                    await vm.createChat() // do not make inline
+                ToolbarItem(placement: .topBarTrailing) {
+                    AsyncButton("New Chat", systemImage: "square.and.pencil") {
+                        await vm.createChat() // do not make inline
+                    }
+                    .disabled(vm.isCreatingChat || vm.isSending)
                 }
-                .disabled(!vm.showsNewChatButton || vm.isCreatingChat || vm.isSending)
-                .opacity(vm.showsNewChatButton ? 1 : 0)
-                .accessibilityHidden(!vm.showsNewChatButton)
             }
         }
         .overlay {
@@ -162,10 +225,18 @@ struct AgentChatView: View {
         }
     }
     
+    private static let bottomID = "Agent chat bottom"
+    
     private func scrollToBottom(_ proxy: ScrollViewProxy) {
-        guard let lastMessage = vm.messages.last else { return }
+        // Scrolling a transcript shorter than the screen left it offset by the top inset until the next touch snapped it back
+        guard transcriptOverflows else { return }
+        guard !vm.messages.isEmpty || vm.pendingApproval != nil else { return }
         
-        proxy.scrollTo(lastMessage.id, anchor: .bottom)
+        proxy.scrollTo(Self.bottomID, anchor: .bottom)
+    }
+    
+    private var isEmptyChat: Bool {
+        vm.transcript.isEmpty && !vm.isWaitingForMessage && !vm.isCompacting && vm.pendingApproval == nil
     }
     
     private var navigationTitle: String {

@@ -18,12 +18,17 @@ struct AgentChatMessage: Identifiable, Hashable {
     }
     
     var markdownContent: AttributedString {
-        (
-            try? AttributedString(
-                markdown: content,
-                options: AttributedString.MarkdownParsingOptions(interpretedSyntax: .full)
-            )
-        ) ?? AttributedString(content)
+        AgentChatMarkdown.render(content)
+    }
+    
+    /// A user message shown right away while it is being sent
+    init(localUserMessage content: String, order: Int) {
+        id = "local-\(UUID().uuidString)"
+        self.order = order
+        role = "user"
+        images = []
+        self.content = content
+        targetContent = content
     }
     
     init?(_ json: CalagopusJSON) {

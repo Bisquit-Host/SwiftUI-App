@@ -104,6 +104,7 @@ struct ChatComposerModelPicker: View {
                 + openContentCenteringOffset
             )
             .opacity(openLabelFrame == .zero || presentation.labelFrame == .zero ? 0 : 1)
+            .opacity(presentation.isModelPickerPresented ? 1 : 0)
             .accessibilityHidden(true)
             
             ModelMenuView(
@@ -181,8 +182,8 @@ struct ChatComposerModelPicker: View {
                 + openContentCenteringOffset
             )
             .opacity(openSpeedModeFrame == .zero || presentation.speedModeFrame == .zero ? 0 : 1)
-            .opacity(presentation.isModelPickerPresented || isSpeedModeEnabled ? 1 : 0)
-            .accessibilityHidden(presentation.isModelPickerPresented || !isSpeedModeEnabled)
+            .opacity(presentation.isModelPickerPresented ? 1 : 0)
+            .accessibilityHidden(!presentation.isModelPickerPresented)
             
             SpeedModeButtonView(
                 isEnabled: $isSpeedModeEnabled,

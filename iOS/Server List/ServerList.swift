@@ -59,6 +59,11 @@ struct ServerList: View {
                 Discover()
             }
         }
+        .fullScreenCover($vm.sheetAgentChat) {
+            NavigationStack {
+                AgentChatView()
+            }
+        }
     }
     
     private var isBoundaryDay: Bool {

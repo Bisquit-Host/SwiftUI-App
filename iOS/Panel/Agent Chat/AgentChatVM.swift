@@ -1,23 +1,23 @@
 import SwiftUI
 import Calagopus
 import PhotosUI
+import OSLog
 
 @Observable
 final class AgentChatVM {
-    private static let codexIntegrationLoggedOutKey = "codexIntegrationLoggedOut"
+    private static let legacyCodexLoggedOutKey = "codexIntegrationLoggedOut"
+    private static let lastChatIDKey = "agentChatLastChatID"
     
     @ObservationIgnored private let store = ValueStore()
     @ObservationIgnored private var typingTask: Task<Void, Never>?
     @ObservationIgnored private var preferencesUpdatePending = false
     
     private let serverId: String?
-    private var chatID: String?
-    private var isCodexIntegrationLoggedOut: Bool {
-        get {
-            UserDefaults.standard.bool(forKey: Self.codexIntegrationLoggedOutKey)
-        }
-        set {
-            UserDefaults.standard.set(newValue, forKey: Self.codexIntegrationLoggedOutKey)
+    private(set) var chatID: String? {
+        didSet {
+            // Remembered so the next visit reopens it, the same as the panel
+            guard let chatID else { return }
+            UserDefaults.standard.set(chatID, forKey: Self.lastChatIDKey)
         }
     }
     
@@ -40,6 +40,32 @@ final class AgentChatVM {
     var customInstructions = ""
     var approvalPolicies: [AgentChatApprovalPolicy] = []
     var messages: [AgentChatMessage] = []
+    var activity: [AgentChatActivity] = []
+    var queuedMessages: [String] = []
+    var skills: [AgentChatSkill] = []
+    var builtInSkills: [AgentChatBuiltInSkill] = []
+    var openAIConnections: [AgentChatOpenAIConnection] = []
+    var openAIActiveConnection: String?
+    var openAIModelDefault = ""
+    var openAIBaseURLDefault = ""
+    var codexConnected = false
+    var codexIssue: AgentChatCodexIssue?
+    var codexContextWindow = 0
+    var codexContextWindowDefault = 0
+    var codexContextWindowMax = 0
+    var sponsoredAvailable = false
+    var sponsoredEligible = true
+    var sponsoredMinMemoryMB = 0
+    var sponsoredDailyUsage = 0.0
+    var sponsoredWeeklyUsage = 0.0
+    var sponsoredPlan: AgentChatSponsoredPlan?
+    var upgradeURL: URL?
+    var webSearchAvailable = true
+    var imagesSupported = true
+    var isStreamConnected = false
+    var isCompacting = false
+    var isUpdatingConnection = false
+    var dismissedCommand: String?
     var pendingImages: [AgentChatImageInput] = []
     var chatHistory: [AgentChatSummary] = []
     var pendingApproval: AgentPendingApproval?
@@ -50,6 +76,8 @@ final class AgentChatVM {
     var isSending = false
     var isCreatingChat = false
     var settingsPresented = false
+    var isAddingOpenAIConnection = false
+    var editedOpenAIConnection: AgentChatOpenAIConnection?
     var chatHistoryLoading = false
     var isOpeningHistoryChat = false
     var isUpdatingPreferences = false
@@ -65,6 +93,63 @@ final class AgentChatVM {
         phase == "running" || phase == "waiting_approval"
     }
     
+    var isRunning: Bool {
+        phase == "running"
+    }
+    
+    var transcript: [AgentChatTranscriptItem] {
+        AgentChatTranscript.items(
+            messages: messages,
+            activity: activity,
+            isRunning: isRunning,
+            hidesPendingApproval: pendingApproval != nil
+        )
+    }
+    
+    var hasConversation: Bool {
+        messages.contains { !$0.id.hasPrefix("local-") }
+    }
+    
+    var commands: [AgentChatCommand] {
+        var commands = [
+            AgentChatCommand(token: "/compact", description: String(localized: "Summarize the conversation to free up context"), systemImage: "arrow.down.right.and.arrow.up.left", action: .compact),
+            AgentChatCommand(token: "/new", description: String(localized: "Start a new chat"), systemImage: "square.and.pencil", action: .newChat),
+            AgentChatCommand(token: "/archive", description: String(localized: "Archive this chat"), systemImage: "archivebox", action: .archive)
+        ]
+        
+        let skillEntries = builtInSkills.map { (name: $0.name, description: $0.description) }
+        + skills.map { (name: $0.name, description: $0.description.isEmpty ? String($0.instructions.prefix { $0 != "\n" }) : $0.description) }
+        
+        for skill in skillEntries {
+            commands.append(AgentChatCommand(token: "$\(skill.name)", description: skill.description, systemImage: "bolt", action: nil))
+            commands.append(AgentChatCommand(token: "/skill:\(skill.name)", description: skill.description, systemImage: "bolt", action: nil))
+        }
+        
+        return commands
+    }
+    
+    /// Commands matching a lone `/word` or `$word` that is still being typed
+    var matchingCommands: [AgentChatCommand] {
+        guard pendingApproval == nil,
+              message != dismissedCommand,
+              let first = message.first,
+              first == "/" || first == "$",
+              !message.contains(where: \.isWhitespace) else {
+            return []
+        }
+        
+        let typed = message.lowercased()
+        return commands.filter { $0.token.lowercased().hasPrefix(typed) }
+    }
+    
+    var canCompact: Bool {
+        configured && hasConversation && !shouldPoll && pendingApproval == nil && !isCompacting
+    }
+    
+    var activeOpenAIConnection: AgentChatOpenAIConnection? {
+        openAIConnections.first { $0.id == openAIActiveConnection }
+    }
+    
     var activeChatHistory: [AgentChatSummary] {
         chatHistory.filter { !$0.archived }
     }
@@ -78,11 +163,11 @@ final class AgentChatVM {
     }
     
     var isWaitingForMessage: Bool {
-        isSending || (phase == "running" && pendingApproval == nil)
+        isSending || isCompacting || (phase == "running" && pendingApproval == nil)
     }
     
     var preferencesLocked: Bool {
-        isUpdatingPreferences || isSending || shouldPoll
+        isUpdatingPreferences || isUpdatingConnection || isSending || shouldPoll
     }
 
     var builtInReasoningEffortOptions: [String] {
@@ -94,11 +179,19 @@ final class AgentChatVM {
     }
 
     var providerOptions: [AgentChatProvider] {
-        if provider == .openAICompatible {
-            [.openAICompatible, .builtIn, .codex]
-        } else {
-            [.builtIn, .codex]
+        var options: [AgentChatProvider] = []
+        
+        if sponsoredAvailable || provider == .builtIn {
+            options.append(.builtIn)
         }
+        
+        options.append(.codex)
+        
+        if !openAIConnections.isEmpty || provider == .openAICompatible {
+            options.append(.openAICompatible)
+        }
+        
+        return options
     }
 
     init(serverId: String? = nil) {
@@ -106,13 +199,23 @@ final class AgentChatVM {
     }
     
     func load() async {
-        guard !isCodexIntegrationLoggedOut else {
-            resetCodexIntegration()
-            return
-        }
+        // Logging out used to be kept on the device; the panel clears the Codex sign-in now
+        UserDefaults.standard.removeObject(forKey: Self.legacyCodexLoggedOutKey)
         
         guard chatID == nil else {
             await refresh()
+            return
+        }
+        
+        // Like the panel: reopen the last chat, else the newest unarchived one, and only create a chat when there is none
+        isLoading = true
+        await fetchChatHistory()
+        
+        let lastChatID = UserDefaults.standard.string(forKey: Self.lastChatIDKey)
+        
+        if let chat = chatHistory.first(where: { $0.id == lastChatID }) ?? activeChatHistory.first,
+           await activateHistoryChat(chat) {
+            isLoading = false
             return
         }
         
@@ -290,9 +393,25 @@ final class AgentChatVM {
     
     func sendMessage() async {
         let trimmedMessage = message.trimmingCharacters(in: .whitespacesAndNewlines)
+        
+        // While the agent waits on questions, a typed message is the answer
+        if let pendingApproval, !pendingApproval.questions.isEmpty, !trimmedMessage.isEmpty, pendingImages.isEmpty {
+            message = ""
+            await sendAnswer(.message(trimmedMessage))
+            return
+        }
+        
+        guard pendingApproval == nil else { return }
         guard !trimmedMessage.isEmpty || !pendingImages.isEmpty else { return }
-
+        
+        if pendingImages.isEmpty, let command = commands.first(where: { $0.token == trimmedMessage }), let action = command.action {
+            message = ""
+            await run(action)
+            return
+        }
+        
         let submittedImages = pendingImages
+        let isSteering = isRunning
         
         message = ""
         pendingImages = []
@@ -309,6 +428,11 @@ final class AgentChatVM {
             return
         }
         
+        if !isSteering, submittedImages.isEmpty {
+            let order = (messages.map(\.order).max() ?? 0) + 1
+            messages.append(AgentChatMessage(localUserMessage: trimmedMessage, order: order))
+        }
+        
         isSending = true
         errorMessage = nil
         
@@ -322,6 +446,8 @@ final class AgentChatVM {
             
             apply(try await client.sendJSON(endpoint), statusLoaded: true)
         } catch {
+            messages.removeAll { $0.id.hasPrefix("local-") }
+            
             if message.isEmpty {
                 message = trimmedMessage
             }
@@ -335,7 +461,107 @@ final class AgentChatVM {
         
         isSending = false
     }
-
+    
+    /// Runs a command picked from the menu; skills are filled in so input can follow them
+    func select(_ command: AgentChatCommand) async {
+        guard let action = command.action else {
+            message = "\(command.token) "
+            return
+        }
+        
+        message = ""
+        await run(action)
+    }
+    
+    func run(_ action: AgentChatCommandAction) async {
+        switch action {
+        case .compact:
+            await compact()
+            
+        case .newChat:
+            await createChat()
+            
+        case .archive:
+            await archiveCurrentChat()
+        }
+    }
+    
+    func compact() async {
+        guard let chatID, canCompact else { return }
+        
+        isCompacting = true
+        defer {
+            isCompacting = false
+        }
+        
+        do {
+            let response = try await CalagopusClientFactory.client().compactAgentChat(id: chatID)
+            guard self.chatID == chatID else { return }
+            
+            apply(response, statusLoaded: true)
+        } catch {
+            errorMessage = error.localizedDescription
+            SystemAlert.error(error)
+        }
+    }
+    
+    func archiveCurrentChat() async {
+        guard let chatID else { return }
+        
+        if chatHistory.isEmpty {
+            await fetchChatHistory()
+        }
+        
+        let summary = chatHistory.first { $0.id == chatID }
+        
+        guard let summary else {
+            await createChat()
+            return
+        }
+        
+        await setChatArchived(summary, archived: true)
+    }
+    
+    /// Keeps the chat in sync with the panel's live state stream, reconnecting with backoff
+    func streamUpdates() async {
+        var backoff = Duration.zero
+        
+        while !Task.isCancelled {
+            guard let chatID else { return }
+            
+            do {
+                let states = try CalagopusClientFactory.client().agentChatStates(chat: chatID)
+                
+                for try await json in states {
+                    guard self.chatID == chatID else { return }
+                    
+                    isStreamConnected = true
+                    backoff = .zero
+                    apply(json, statusLoaded: true)
+                }
+            } catch is CancellationError {
+                isStreamConnected = false
+                return
+            } catch {
+                if Task.isCancelled {
+                    isStreamConnected = false
+                    return
+                }
+                
+                Logger().error("Agent chat stream failed: \(error.localizedDescription)")
+            }
+            
+            isStreamConnected = false
+            backoff = backoff == .zero ? .milliseconds(500) : min(backoff * 2, .seconds(10))
+            
+            do {
+                try await Task.sleep(for: backoff)
+            } catch {
+                return
+            }
+        }
+    }
+    
     func importImages(from urls: [URL]) async {
         guard canImportImages(urls.count) else { return }
 
@@ -397,10 +623,20 @@ final class AgentChatVM {
     func stop() async {
         guard let chatID else { return }
         
+        let queued = queuedMessages
+        
         await performLoading {
             let client = try CalagopusClientFactory.client()
             let endpoint = try CalagopusGeneratedOperations.postApiClientExtensionsDevYolkiServeragentChatsChatUuidStop.endpoint(pathValues: ["chat_uuid": chatID])
             apply(try await client.sendJSON(endpoint), statusLoaded: true)
+            
+            // Stopping drops queued messages, so the ones the agent never got go back to the composer
+            let delivered = Set(messages.filter(\.isUser).map(\.targetContent))
+            let restored = queued.filter { !$0.isEmpty && !delivered.contains($0) }
+            
+            if !restored.isEmpty {
+                message = (restored + [message]).filter { !$0.isEmpty }.joined(separator: "\n\n")
+            }
         }
     }
     
@@ -427,6 +663,8 @@ final class AgentChatVM {
             let requestedFullAccess = fullAccess
             let requestedCustomInstructions = customInstructions.trimmingCharacters(in: .whitespacesAndNewlines)
             let requestedApprovalPolicies = approvalPolicies
+            let requestedContextWindow = codexContextWindow
+            let requestedSkills = skills
 
             if chatID == nil {
                 await createChat(resetConversation: false)
@@ -442,6 +680,8 @@ final class AgentChatVM {
                 fullAccess = requestedFullAccess
                 customInstructions = requestedCustomInstructions
                 approvalPolicies = requestedApprovalPolicies
+                codexContextWindow = requestedContextWindow
+                skills = requestedSkills
             }
 
             guard let requestedChatID = chatID else { return }
@@ -453,11 +693,13 @@ final class AgentChatVM {
                     codexModel: requestedModel,
                     codexReasoningEffort: requestedReasoningEffort,
                     fastMode: requestedFastMode,
+                    codexContextWindow: requestedContextWindow,
                     builtInModel: requestedBuiltInModel,
                     builtInReasoningEffort: requestedBuiltInReasoningEffort.isEmpty ? nil : requestedBuiltInReasoningEffort,
                     webSearchEnabled: requestedWebSearchEnabled,
                     fullAccess: requestedFullAccess,
                     customInstructions: requestedCustomInstructions,
+                    skills: requestedSkills,
                     approvalPolicies: requestedApprovalPolicies
                 )
 
@@ -485,10 +727,6 @@ final class AgentChatVM {
                     preservesPreferences: true
                 )
 
-                if requestedProvider == .builtIn {
-                    isCodexIntegrationLoggedOut = false
-                }
-
                 if preferencesUpdatePending {
                     preferencesUpdatePending = provider != requestedProvider
                         || codexModel != requestedModel
@@ -500,6 +738,8 @@ final class AgentChatVM {
                         || fullAccess != requestedFullAccess
                         || customInstructions.trimmingCharacters(in: .whitespacesAndNewlines) != requestedCustomInstructions
                         || approvalPolicies != requestedApprovalPolicies
+                        || codexContextWindow != requestedContextWindow
+                        || skills != requestedSkills
                 }
             } catch {
                 preferencesUpdatePending = false
@@ -542,7 +782,11 @@ final class AgentChatVM {
             
             if let oauthStart = CodexOAuthStart(try await client.sendJSON(endpoint)) {
                 self.oauthStart = oauthStart
-                configured = false
+                
+                if provider == .codex {
+                    configured = false
+                }
+                
                 return oauthStart.verificationURL
             }
         } catch {
@@ -563,25 +807,68 @@ final class AgentChatVM {
                 body: CodexOAuthFinishRequest()
             )
             let json = try await client.sendJSON(endpoint)
-            isCodexIntegrationLoggedOut = false
+            oauthStart = nil
             apply(json, statusLoaded: true)
+        }
+        
+        // A first working provider is taken into use right away
+        if codexConnected, !configured, provider != .codex {
+            provider = .codex
+            await updatePreferences()
         }
     }
     
     func logoutCodexIntegration() async {
         guard let chatID else {
-            isCodexIntegrationLoggedOut = true
             resetCodexIntegration()
             return
         }
         
         await performLoading {
             let client = try CalagopusClientFactory.client()
-            let endpoint = try CalagopusGeneratedOperations.deleteApiClientExtensionsDevYolkiServeragentChatsChatUuid.endpoint(pathValues: ["chat_uuid": chatID])
-            _ = try await client.send(endpoint, as: EmptyCalagopusResponse.self)
-            isCodexIntegrationLoggedOut = true
-            resetCodexIntegration()
+            let endpoint = try CalagopusGeneratedOperations.putApiClientExtensionsDevYolkiServeragentChatsChatUuidPreferences.endpoint(
+                pathValues: ["chat_uuid": chatID],
+                body: AgentChatClearCodexRequest()
+            )
+            oauthStart = nil
+            apply(try await client.sendJSON(endpoint), statusLoaded: true)
         }
+    }
+    
+    /// Saves, deletes or switches to an OpenAI-compatible connection
+    func updateOpenAIConnection(_ change: AgentChatOpenAIConnectionChange, selectProvider: Bool = false) async -> Bool {
+        if chatID == nil {
+            await createChat(resetConversation: false)
+        }
+        
+        guard let chatID else { return false }
+        
+        isUpdatingConnection = true
+        defer {
+            isUpdatingConnection = false
+        }
+        
+        do {
+            let client = try CalagopusClientFactory.client()
+            let endpoint = try CalagopusGeneratedOperations.putApiClientExtensionsDevYolkiServeragentChatsChatUuidPreferences.endpoint(
+                pathValues: ["chat_uuid": chatID],
+                body: AgentChatConnectionRequest(
+                    provider: selectProvider ? AgentChatProvider.openAICompatible.rawValue : nil,
+                    openaiConnection: change
+                )
+            )
+            apply(try await client.sendJSON(endpoint), statusLoaded: true)
+            return true
+        } catch {
+            errorMessage = error.localizedDescription
+            SystemAlert.error(error)
+            return false
+        }
+    }
+    
+    func saveSkills(_ newSkills: [AgentChatSkill]) async {
+        skills = newSkills
+        await updatePreferences()
     }
     
     func resolveApproval(approved: Bool) async {
@@ -589,15 +876,22 @@ final class AgentChatVM {
         
         isResolvingApproval = true
         
+        let trimmedFeedback = message.trimmingCharacters(in: .whitespacesAndNewlines)
+        let feedback = approved || trimmedFeedback.isEmpty ? nil : trimmedFeedback
+        
         do {
             let client = try CalagopusClientFactory.client()
             
             let endpoint = try CalagopusGeneratedOperations.postApiClientExtensionsDevYolkiServeragentChatsChatUuidApproval.endpoint(
                 pathValues: ["chat_uuid": chatID],
-                body: AgentChatApprovalRequest(approved: approved)
+                body: AgentChatApprovalRequest(approved: approved, message: feedback)
             )
             
             apply(try await client.sendJSON(endpoint), statusLoaded: true)
+            
+            if feedback != nil {
+                message = ""
+            }
         } catch {
             errorMessage = error.localizedDescription
             SystemAlert.error(error)
@@ -669,6 +963,26 @@ final class AgentChatVM {
         codexReasoningEffortOptions = chat.codexReasoningEffortOptions
         fastModeOptions = chat.fastModeOptions
         builtInModelOptions = chat.builtInModelOptions
+        activity = chat.activity
+        queuedMessages = chat.queuedMessages
+        builtInSkills = chat.builtInSkills
+        openAIConnections = chat.openAIConnections
+        openAIActiveConnection = chat.openAIActiveConnection
+        openAIModelDefault = chat.openAIModelDefault
+        openAIBaseURLDefault = chat.openAIBaseURLDefault
+        codexConnected = chat.codexConnected
+        codexIssue = chat.codexIssue
+        codexContextWindowDefault = chat.codexContextWindowDefault
+        codexContextWindowMax = chat.codexContextWindowMax
+        sponsoredAvailable = chat.sponsoredAvailable
+        sponsoredEligible = chat.sponsoredEligible
+        sponsoredMinMemoryMB = chat.sponsoredMinMemoryMB
+        sponsoredDailyUsage = chat.sponsoredDailyUsage
+        sponsoredWeeklyUsage = chat.sponsoredWeeklyUsage
+        sponsoredPlan = chat.sponsoredPlan
+        upgradeURL = chat.upgradeURL
+        webSearchAvailable = chat.webSearchAvailable
+        imagesSupported = chat.imagesSupported
 
         if !shouldPreservePreferences {
             provider = chat.provider
@@ -681,6 +995,11 @@ final class AgentChatVM {
             fullAccess = chat.fullAccess
             customInstructions = chat.customInstructions
             approvalPolicies = chat.approvalPolicies
+            codexContextWindow = chat.codexContextWindow
+            
+            if skills != chat.skills {
+                skills = chat.skills
+            }
         }
         
         savedCustomInstructions = chat.customInstructions
@@ -715,8 +1034,11 @@ final class AgentChatVM {
         savedCustomInstructions = ""
         approvalPolicies = []
         messages = []
+        activity = []
+        queuedMessages = []
         pendingApproval = nil
         oauthStart = nil
+        codexConnected = false
         hasLoadedStatus = true
     }
     

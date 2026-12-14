@@ -8,6 +8,7 @@ final class ServerListVM {
     
     // MARK: - Sheets / Alerts
     var sheetDiscover = false
+    var sheetAgentChat = false
     var showBilling = false
     
     // MARK: - Search

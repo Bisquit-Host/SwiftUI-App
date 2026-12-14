@@ -5,6 +5,7 @@ struct ServerListToolbar: ViewModifier {
     
     @Environment(ServerListVM.self) private var vm
     @Environment(NavState.self) private var nav
+    @EnvironmentObject private var store: ValueStore
     
     func body(content: Content) -> some View {
         content
@@ -12,6 +13,15 @@ struct ServerListToolbar: ViewModifier {
                 // Admin server list
                 ToolbarItem(placement: .topBarLeading) {
                     ServerListAdminButton()
+                }
+                
+                // AI agent
+                if store.panelAIAgentEnabled {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        AgentChatButton(Bindable(vm).sheetAgentChat)
+                    }
+                    
+                    ToolbarSpacer(.fixed, placement: .topBarTrailing)
                 }
                 
                 // Discover

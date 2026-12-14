@@ -12,6 +12,7 @@ struct AppContainer: View {
     
 #if os(iOS)
     @State private var panelSignIn = PanelSignInVM()
+    @State private var mcpAuthorization = AgentMCPAuthorizationVM()
     @Environment(\.openURL) private var openURL
 #endif
     
@@ -24,6 +25,7 @@ struct AppContainer: View {
         
 #if os(iOS)
         @Bindable var panelSignIn = panelSignIn
+        @Bindable var mcpAuthorization = mcpAuthorization
 #endif
         Group {
 #if os(iOS)
@@ -81,6 +83,13 @@ struct AppContainer: View {
         } message: {
             Text(panelSignIn.errorMessage)
         }
+        .sheet(isPresented: $mcpAuthorization.isPresented, onDismiss: mcpAuthorization.cancel) {
+            NavigationStack {
+                AgentMCPAuthorizationView()
+            }
+            .environment(mcpAuthorization)
+            .presentationDetents([.medium, .large])
+        }
 #endif
     }
     
@@ -88,6 +97,10 @@ struct AppContainer: View {
         Logger().info("🔗 Deeplink: \(url)")
         
 #if os(iOS)
+        if mcpAuthorization.handle(url) {
+            return
+        }
+        
         if panelSignIn.handle(url, accessToken: store.accessToken) {
             return
         }

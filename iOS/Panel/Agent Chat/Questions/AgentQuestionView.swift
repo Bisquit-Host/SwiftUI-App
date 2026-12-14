@@ -27,7 +27,9 @@ struct AgentQuestionView: View {
                 text: $answer.other,
                 axis: .vertical
             )
-            .textFieldStyle(.roundedBorder)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
+            .background(.fill.tertiary, in: .rect(cornerRadius: 10))
         }
     }
 }
