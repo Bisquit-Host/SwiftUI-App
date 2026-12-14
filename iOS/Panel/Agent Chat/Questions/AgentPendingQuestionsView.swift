@@ -26,12 +26,12 @@ struct AgentPendingQuestionsView: View {
             }
             
             HStack {
-                AsyncButton("Skip", systemImage: "forward") {
+                AsyncButton("Skip") {
                     await vm.skipQuestions()
                 }
                 .secondary()
                 
-                AsyncButton("Send", systemImage: "paperplane") {
+                AsyncButton("Send") {
                     await vm.answerQuestions(answers)
                 }
                 .buttonStyle(.borderedProminent)

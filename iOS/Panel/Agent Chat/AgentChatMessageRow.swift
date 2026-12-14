@@ -21,6 +21,7 @@ struct AgentChatMessageRow: View {
 #if !os(visionOS)
                             .glassEffect(.regular.tint(.blue.opacity(0.25)), in: .rect(cornerRadius: 14))
 #endif
+                            .opacity(message.id.hasPrefix("local-") ? 0.6 : 1)
                     }
                 }
             } else {

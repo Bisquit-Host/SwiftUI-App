@@ -37,6 +37,7 @@ struct ChatComposerModelPickerAnchor: View {
                     isEnabled: vm.fastMode != "standard",
                     textStyle: .callout
                 )
+                .opacity(vm.fastMode != "standard" ? 1 : 0)
                 .onGeometryChange(for: CGRect.self) {
                     $0.frame(in: .named("Agent chat"))
                 } action: {
@@ -45,7 +46,8 @@ struct ChatComposerModelPickerAnchor: View {
             }
         }
         .buttonStyle(.plain)
-        .opacity(0.001)
+        // Drawn here while closed; the picker overlay only takes over while open, since its copy can sit at a stale position
+        .opacity(presentation.isModelPickerPresented ? 0.001 : 1)
         .hapticOn(openHaptic, as: .impact(weight: .light))
         .background {
             Color.clear

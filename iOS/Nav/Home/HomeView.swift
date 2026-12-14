@@ -12,6 +12,7 @@ struct HomeView: View {
     
     @State private var sheetSettings = false
     @State private var sheetTopup = false
+    @State private var sheetAgentChat = false
     
     var body: some View {
         @Bindable var nav = nav
@@ -53,6 +54,15 @@ struct HomeView: View {
                     }
                 }
                 
+                // The server list's own toolbar isn't shown inside the tab view
+                if showsBillingToolbar, store.homeSelectedTab == .calagopus, store.panelAIAgentEnabled {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        AgentChatButton($sheetAgentChat)
+                    }
+                    
+                    ToolbarSpacer(.fixed, placement: .topBarTrailing)
+                }
+                
                 if showsBillingToolbar {
                     ToolbarItem(placement: .topBarTrailing) {
                         SFButton("gear") {
@@ -72,6 +82,11 @@ struct HomeView: View {
 #if canImport(Appearance)
             .modifier(AppearancePreferenceModifier(presentingColorScheme: colorScheme))
 #endif
+        }
+        .fullScreenCover($sheetAgentChat) {
+            NavigationStack {
+                AgentChatView()
+            }
         }
         .sheet($sheetTopup) {
             NavigationStack {

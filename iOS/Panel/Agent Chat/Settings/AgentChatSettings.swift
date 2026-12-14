@@ -2,7 +2,6 @@ import ScrechKit
 
 struct AgentChatSettings: View {
     @Environment(AgentChatVM.self) private var vm
-    @Environment(\.dismiss) private var dismiss
     
     private var preferencesLocked: Bool {
         vm.preferencesLocked
@@ -23,38 +22,64 @@ struct AgentChatSettings: View {
                 .disabled(preferencesLocked)
             }
             
+            switch vm.provider {
+            case .builtIn:
+                AgentChatSponsoredSettings()
+                
+            case .codex:
+                AgentChatCodexSettings()
+                
+            case .openAICompatible:
+                EmptyView()
+            }
+            
+            AgentChatOpenAIConnectionsSettings()
+            
             Section {
                 Toggle(isOn: $vm.webSearchEnabled) {
                     Label("Web search", systemImage: "globe")
                 }
-                .disabled(preferencesLocked)
+                .disabled(preferencesLocked || !vm.webSearchAvailable)
                 
                 Toggle(isOn: $vm.fullAccess) {
                     Label("Full access", systemImage: "exclamationmark.shield")
                 }
                 .disabled(preferencesLocked)
+                
+                NavigationLink {
+                    AgentChatSkillsView()
+                } label: {
+                    LabeledContent {
+                        Text(vm.skills.count, format: .number)
+                    } label: {
+                        Label("Skills", systemImage: "bolt")
+                    }
+                }
+            } footer: {
+                if !vm.webSearchAvailable {
+                    Text("The included model can't search the web on this panel")
+                }
             }
             
             AgentChatCustomInstructionsSettings()
             
             AgentChatPermissionSettings()
-            
-            if vm.provider == .codex {
-                Section("ChatGPT Subscription") {
-                    AsyncButton(
-                        "Log out",
-                        systemImage: "rectangle.portrait.and.arrow.right",
-                        role: .destructive
-                    ) {
-                        await vm.logoutCodexIntegration()
-                        dismiss()
-                    }
-                    .foregroundStyle(.red)
-                }
-            }
         }
         .navigationTitle("Settings")
         .toolbarTitleDisplayMode(.inline)
+        // Presented from the list rather than its section: a section passes modifiers on to every row, so each row tried to present the same sheet, which dismissed the settings too
+        .sheet($vm.isAddingOpenAIConnection) {
+            NavigationStack {
+                AgentChatOpenAIConnectionEditor(connection: nil)
+            }
+            .environment(vm)
+        }
+        .sheet(item: $vm.editedOpenAIConnection) { connection in
+            NavigationStack {
+                AgentChatOpenAIConnectionEditor(connection: connection)
+            }
+            .environment(vm)
+        }
         .onChange(of: vm.provider) {
             updatePreferences()
         }

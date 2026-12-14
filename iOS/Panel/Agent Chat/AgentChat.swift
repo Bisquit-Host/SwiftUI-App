@@ -20,7 +20,29 @@ struct AgentChat: Identifiable {
     let customInstructions: String
     let approvalPolicies: [AgentChatApprovalPolicy]
     let messages: [AgentChatMessage]
+    let activity: [AgentChatActivity]
+    let queuedMessages: [String]
     let pendingApproval: AgentPendingApproval?
+    let skills: [AgentChatSkill]
+    let builtInSkills: [AgentChatBuiltInSkill]
+    let openAIConnections: [AgentChatOpenAIConnection]
+    let openAIActiveConnection: String?
+    let openAIModelDefault: String
+    let openAIBaseURLDefault: String
+    let codexConnected: Bool
+    let codexIssue: AgentChatCodexIssue?
+    let codexContextWindow: Int
+    let codexContextWindowDefault: Int
+    let codexContextWindowMax: Int
+    let sponsoredAvailable: Bool
+    let sponsoredEligible: Bool
+    let sponsoredMinMemoryMB: Int
+    let sponsoredDailyUsage: Double
+    let sponsoredWeeklyUsage: Double
+    let sponsoredPlan: AgentChatSponsoredPlan?
+    let upgradeURL: URL?
+    let webSearchAvailable: Bool
+    let imagesSupported: Bool
     
     init(_ json: CalagopusJSON) {
         let object = json.objectValue ?? [:]
@@ -52,6 +74,28 @@ struct AgentChat: Identifiable {
         customInstructions = object["customInstructions"]?.stringValue ?? ""
         approvalPolicies = object["approvalPolicies"]?.arrayValue?.compactMap(AgentChatApprovalPolicy.init) ?? []
         messages = parsedMessages.sorted { $0.order < $1.order }
+        activity = (object["activity"]?.arrayValue?.compactMap(AgentChatActivity.init) ?? []).sorted { $0.order < $1.order }
+        queuedMessages = object["queuedMessages"]?.arrayValue?.compactMap(\.stringValue) ?? []
         pendingApproval = AgentPendingApproval(object["pendingApproval"])
+        skills = object["skills"]?.arrayValue?.compactMap(AgentChatSkill.init) ?? []
+        builtInSkills = object["builtinSkills"]?.arrayValue?.compactMap(AgentChatBuiltInSkill.init) ?? []
+        openAIConnections = object["openaiConnections"]?.arrayValue?.compactMap(AgentChatOpenAIConnection.init) ?? []
+        openAIActiveConnection = object["openaiActiveConnection"]?.stringValue
+        openAIModelDefault = object["openaiModelDefault"]?.stringValue ?? ""
+        openAIBaseURLDefault = object["openaiBaseUrlDefault"]?.stringValue ?? ""
+        codexConnected = object["codexConnected"]?.boolValue ?? configured
+        codexIssue = AgentChatCodexIssue(rawValue: object["codexConnectionIssue"]?.stringValue ?? "")
+        codexContextWindow = object["codexContextWindow"]?.intValue ?? 0
+        codexContextWindowDefault = object["codexContextWindowDefault"]?.intValue ?? 0
+        codexContextWindowMax = object["codexContextWindowMax"]?.intValue ?? 0
+        sponsoredAvailable = object["sponsoredAvailable"]?.boolValue ?? !parsedBuiltInModels.isEmpty
+        sponsoredEligible = object["sponsoredEligible"]?.boolValue ?? true
+        sponsoredMinMemoryMB = object["sponsoredMinMemoryMb"]?.intValue ?? 0
+        sponsoredDailyUsage = object["sponsoredDailyUsageFraction"]?.doubleValue ?? 0
+        sponsoredWeeklyUsage = object["sponsoredWeeklyUsageFraction"]?.doubleValue ?? 0
+        sponsoredPlan = AgentChatSponsoredPlan(object["sponsoredPlan"])
+        upgradeURL = object["upgradeUrl"]?.stringValue.flatMap { $0.isEmpty ? nil : URL(string: $0) }
+        webSearchAvailable = object["webSearchAvailable"]?.boolValue ?? true
+        imagesSupported = object["imagesSupported"]?.boolValue ?? true
     }
 }
