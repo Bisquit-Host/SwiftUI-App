@@ -1,4 +1,4 @@
-import SwiftUI
+import ScrechKit
 
 struct ConsoleInspector: View {
     @Environment(ConsoleVM.self) private var vm
@@ -9,14 +9,21 @@ struct ConsoleInspector: View {
         
         List {
             Section {
-                Stepper("Font Size: \(Int(vm.fontSize))", value: $vm.fontSize)
+                Stepper("Font Size: \(Int(vm.fontSize))", value: $vm.fontSize, in: 6...32)
             }
             
             Section {
                 Toggle("Messenger style", isOn: $store.consoleMessengerDesign)
             }
+            
+            CommandHistory()
         }
-        .presentationDetents([.medium])
+        .toolbar {
+            DismissButton()
+        }
+        .refreshableTask {
+            await vm.fetchCommandHistory()
+        }
     }
 }
 

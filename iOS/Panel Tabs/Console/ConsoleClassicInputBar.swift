@@ -2,8 +2,6 @@ import ScrechKit
 
 struct ConsoleClassicInputBar: View {
     @Environment(ConsoleVM.self) private var vm
-    @Environment(\.agentChatPresented) private var isPresented
-    @Environment(\.panelAIAgentEnabled) private var isAIAgentEnabled
     
     let sendCommand: () -> Void
     
@@ -24,14 +22,6 @@ struct ConsoleClassicInputBar: View {
                 }
                 .secondary()
                 .labelStyle(.iconOnly)
-            }
-            
-            if vm.command.isEmpty, isAIAgentEnabled {
-                AgentChatButton(isPresented)
-                    .scaleEffect(1.6)
-                    .frame(45)
-                    .glassEffect(in: .circle)
-                    .padding(.leading, 10)
             }
         }
         .animation(.default, value: vm.command)

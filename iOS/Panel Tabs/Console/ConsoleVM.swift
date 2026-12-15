@@ -10,7 +10,6 @@ final class ConsoleVM {
     
     var alertKill = false
     var inspectorPresented = false
-    var commandHistoryPresented = false
     var commandHistory: [ConsoleCommandSnippet] = []
     var commandHistoryLoading = false
     var command = ""
@@ -24,7 +23,7 @@ final class ConsoleVM {
     
     func useHistoryCommand(_ command: String) {
         self.command = command
-        commandHistoryPresented = false
+        inspectorPresented = false
     }
     
     func fetchCommandHistory() async {
