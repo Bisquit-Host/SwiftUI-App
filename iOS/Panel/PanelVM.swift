@@ -170,7 +170,11 @@ final class PanelVM {
                 //                rawMessages.append(consoleOutput)
                 //#endif
                 let clearOutput = consoleOutput.replacing(">....", with: "")
-                let attributedString = ANSIConverter.convertAnsiToAttributedString(clearOutput)
+                var attributedString = ANSIConverter.convertAnsiToAttributedString(clearOutput)
+#if canImport(UIKit)
+                // The converter bakes a fixed-size font into every run, which overrides the console font size setting
+                attributedString.uiKit.font = nil
+#endif
                 
                 if pendingHistory != nil {
                     pendingHistory?.append(attributedString)

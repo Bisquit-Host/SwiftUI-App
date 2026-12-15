@@ -5,6 +5,9 @@ struct ConsoleCommandSnippet: Identifiable, Hashable {
     let name: String
     let command: String
     let created: String?
+    let createdDate: Date?
+    let username: String?
+    let avatar: String?
     
     init?(_ json: CalagopusJSON) {
         guard
@@ -16,13 +19,23 @@ struct ConsoleCommandSnippet: Identifiable, Hashable {
             return nil
         }
         
-        let username = object["user"]?.objectValue?["username"]?.stringValue
+        let user = object["user"]?.objectValue
+        let username = user?["username"]?.stringValue
         let created = object["created"]?.stringValue
         
         self.id = [created, username, command].compactMap(\.self).joined(separator: "|")
         self.name = username ?? "Console Command"
         self.command = command
         self.created = created
+        self.createdDate = created.flatMap(Self.date)
+        self.username = username
+        self.avatar = user?["avatar"]?.stringValue
+    }
+    
+    private static func date(from string: String) -> Date? {
+        let fractional = Date.ISO8601FormatStyle(includingFractionalSeconds: true)
+        
+        return (try? fractional.parse(string)) ?? (try? Date.ISO8601FormatStyle().parse(string))
     }
     
     static func snippets(from json: CalagopusJSON) -> [ConsoleCommandSnippet] {

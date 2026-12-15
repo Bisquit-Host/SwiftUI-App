@@ -13,12 +13,25 @@ struct CommandHistoryCard: View {
         Button {
             vm.useHistoryCommand(command.command)
         } label: {
-            VStack(alignment: .leading) {
-                Text(command.command)
-                    .monospaced()
+            HStack {
+                LogCardImage(command.avatar, username: command.username)
                 
-                Text(command.name)
-                    .secondary()
+                VStack(alignment: .leading) {
+                    Text(command.command)
+                        .monospaced()
+                    
+                    Text(command.name)
+                        .secondary()
+                }
+                
+                if let createdDate = command.createdDate {
+                    Spacer()
+                    
+                    Text(createdDate, format: .dateTime.hour().minute())
+                        .monospacedDigit()
+                        .secondary()
+                        .footnote()
+                }
             }
             .foregroundStyle(.foreground)
         }

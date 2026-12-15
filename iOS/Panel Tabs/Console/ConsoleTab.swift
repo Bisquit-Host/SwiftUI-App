@@ -4,6 +4,8 @@ struct ConsoleTab: View {
     @Environment(ConsoleVM.self) private var vm
     @Environment(PanelVM.self) private var panelVM
     @EnvironmentObject private var store: ValueStore
+    @Environment(\.agentChatPresented) private var agentChatPresented
+    @Environment(\.panelAIAgentEnabled) private var isAIAgentEnabled
     
     private let id: String
     
@@ -48,31 +50,28 @@ struct ConsoleTab: View {
         .onDisappear {
             store.consoleFontSize = vm.fontSize
         }
-        .sheet($vm.commandHistoryPresented) {
-            NavigationStack {
-                CommandHistory()
-            }
-        }
         .alert("Are you sure you want to perform the Kill action?", isPresented: $vm.alertKill) {
             AsyncButton("Kill", role: .destructive) {
                 await panelVM.changePower(.kill)
             }
         }
-        .inspector($vm.inspectorPresented) {
-            ConsoleInspector()
+        .sheet($vm.inspectorPresented) {
+            NavigationStack {
+                ConsoleInspector()
+            }
         }
         .toolbar {
             PanelToolbarItem(placement: .topBarTrailing) {
-                SFButton("paintbrush") {
+                SFButton("slider.horizontal.3") {
                     vm.inspectorPresented = true
                 }
             }
             
-            ToolbarSpacer(placement: .topBarTrailing)
-            
-            PanelToolbarItem(placement: .topBarTrailing) {
-                SFButton("clock.arrow.circlepath") {
-                    vm.commandHistoryPresented = true
+            if isAIAgentEnabled {
+                ToolbarSpacer(placement: .topBarTrailing)
+                
+                PanelToolbarItem(placement: .topBarTrailing) {
+                    AgentChatButton(agentChatPresented)
                 }
             }
         }
