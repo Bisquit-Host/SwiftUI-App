@@ -54,9 +54,9 @@ struct TicketList: View {
         }
         .sheet($vm.showCreateSheet) {
             NavigationStack {
-                CreateTicketSheet()
-                    .environment(vm)
+                CreateTicketTopicPicker()
             }
+            .environment(vm)
         }
     }
     

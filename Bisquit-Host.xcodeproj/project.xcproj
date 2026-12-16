@@ -631,46 +631,6 @@
   ],
   "targets": [
     {
-      "name": "Package Update Tools",
-      "id": "8DC4851FE1CF490A80A90BA0",
-      "product": "Products/Package Update Tools.bundle",
-      "product-type": "bundle",
-      "dependencies": [
-        { "kind": "package", "package": "swift-update", "product-name": "swift-update" },
-      ],
-      "build-settings": {
-        "CODE_SIGNING_ALLOWED": "NO",
-        "GENERATE_INFOPLIST_FILE": "YES",
-        "MACOSX_DEPLOYMENT_TARGET": "13.0",
-        "PRODUCT_BUNDLE_IDENTIFIER": "host.bisquit.PackageUpdateTools",
-        "PRODUCT_NAME": "Package Update Tools",
-        "SDKROOT": "macosx",
-        "SKIP_INSTALL": "YES",
-        "SUPPORTED_PLATFORMS": "macosx",
-      },
-    }, {
-      "name": "Check Package Updates",
-      "id": "2B820EAF7D19408589692438",
-      "kind": "aggregate",
-      "dependencies": [
-        "Package Update Tools",
-      ],
-      "build-phases": [
-        {
-          "kind": "script",
-          "name": "Check Package Updates",
-          "run-on-every-build": true,
-          "shell": "/bin/sh",
-          "script": "\"$BUILT_PRODUCTS_DIR/swift-update\" --xcode --path \"$PROJECT_FILE_PATH\" || true",
-        },
-      ],
-      "build-settings": {
-        "ENABLE_USER_SCRIPT_SANDBOXING": "NO",
-        "SDKROOT": "macosx",
-        "SKIP_INSTALL": "YES",
-        "SUPPORTED_PLATFORMS": "macosx",
-      },
-    }, {
       "name": "Bisquit-Host",
       "id": "F31BA5222958FF7C0006D126",
       "product": "id:F31BA5232958FF7C0006D126",
@@ -1513,6 +1473,46 @@
         "SWIFT_VERSION": "6.0",
         "TARGETED_DEVICE_FAMILY": "1,2",
         "VALIDATE_PRODUCT[config=Release]": "YES",
+      },
+    }, {
+      "name": "Package Update Tools",
+      "id": "8DC4851FE1CF490A80A90BA0",
+      "product": "Products/Package Update Tools.bundle",
+      "product-type": "bundle",
+      "dependencies": [
+        { "kind": "package", "package": "swift-update", "product-name": "swift-update" },
+      ],
+      "build-settings": {
+        "CODE_SIGNING_ALLOWED": "NO",
+        "GENERATE_INFOPLIST_FILE": "YES",
+        "MACOSX_DEPLOYMENT_TARGET": "13.0",
+        "PRODUCT_BUNDLE_IDENTIFIER": "host.bisquit.PackageUpdateTools",
+        "PRODUCT_NAME": "Package Update Tools",
+        "SDKROOT": "macosx",
+        "SKIP_INSTALL": "YES",
+        "SUPPORTED_PLATFORMS": "macosx",
+      },
+    }, {
+      "name": "Check Package Updates",
+      "id": "2B820EAF7D19408589692438",
+      "kind": "aggregate",
+      "dependencies": [
+        "Package Update Tools",
+      ],
+      "build-phases": [
+        {
+          "kind": "script",
+          "name": "Check Package Updates",
+          "run-on-every-build": true,
+          "shell": "/bin/sh",
+          "script": "\"$BUILT_PRODUCTS_DIR/swift-update\" --xcode --path \"$PROJECT_FILE_PATH\" || true",
+        },
+      ],
+      "build-settings": {
+        "ENABLE_USER_SCRIPT_SANDBOXING": "NO",
+        "SDKROOT": "macosx",
+        "SKIP_INSTALL": "YES",
+        "SUPPORTED_PLATFORMS": "macosx",
       },
     },
   ],
