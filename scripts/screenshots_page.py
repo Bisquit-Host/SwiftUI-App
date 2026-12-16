@@ -15,11 +15,102 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-POSE_ORDER = ["default", "folded", "half-open", "unfolded"]
+POSE_ORDER = ["default", "folded", "unfolded"]
 APPEARANCE_ORDER = ["dark", "light"]
 DATA_FILE = "screenshots.json"
 THUMBNAIL_HEIGHT = 1280
 SHOT_PATTERN = re.compile(r"shot\|([^|]+)\|([^|]+)\|([^|]+)\|(\d+)\|([A-Za-z0-9-]+)")
+
+
+# Physical specs used to draw each device at its real size inside a frame
+# ppi: pixels per inch of the display, radius: display corner radius in points, bezel: border around the display in millimetres
+# Screen corner radii come from the Simulator's screen masks (/Library/Developer/CoreSimulator/Profiles/DeviceTypes)
+# The iPhone Duo's ppi isn't published, so it uses the same density as other current 3x iPhones
+DEVICE_SPECS = {
+    "iPhone 13 mini": {"kind": "phone", "ppi": 476, "scale": 3, "radius": 44, "bezel": 2.6},
+    "iPhone 18 Pro Max": {"kind": "phone", "ppi": 460, "scale": 3, "radius": 55.7, "bezel": 1.9},
+    "iPad Pro 13-inch (M5)": {"kind": "tablet", "ppi": 264, "scale": 2, "radius": 25.2, "bezel": 6.5},
+    "iPhone Duo": {
+        "kind": "foldable", "ppi": 460, "scale": 3, "bezel": 2.2,
+        # Outer display (folded) and inner display, told apart by the screenshot's stored pixel width
+        # The inner display's screenshots are stored portrait with an EXIF tag that rotates them to landscape
+        "displays": {1398: {"radius": 49.5}, 2006: {"radius": 44.8}},
+    },
+}
+
+
+def device_spec(device):
+    if device in DEVICE_SPECS:
+        return DEVICE_SPECS[device]
+
+    if device.startswith("iPad"):
+        return {"kind": "tablet", "ppi": 264, "scale": 2, "radius": 25, "bezel": 6.5}
+
+    return {"kind": "phone", "ppi": 460, "scale": 3, "radius": 50, "bezel": 2.2}
+
+
+def png_orientation(data):
+    """EXIF orientation from a PNG's eXIf chunk, 1 when there is none"""
+    index = 8
+
+    while index + 8 <= len(data):
+        length = int.from_bytes(data[index:index + 4], "big")
+        kind = data[index + 4:index + 8]
+
+        if kind == b"eXIf":
+            exif = data[index + 8:index + 8 + length]
+            order = "big" if exif[:2] == b"MM" else "little"
+            ifd = int.from_bytes(exif[4:8], order)
+            count = int.from_bytes(exif[ifd:ifd + 2], order)
+
+            for entry in range(count):
+                start = ifd + 2 + entry * 12
+
+                if int.from_bytes(exif[start:start + 2], order) == 0x0112:
+                    return int.from_bytes(exif[start + 8:start + 10], order)
+
+            return 1
+
+        if kind == b"IDAT":
+            return 1
+
+        index += 12 + length
+
+    return 1
+
+
+def png_size(path):
+    """Stored pixel size and the size it's shown at once its EXIF rotation is applied"""
+    data = Path(path).read_bytes()
+    width, height = int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")
+    rotated = png_orientation(data) in (5, 6, 7, 8)
+    return (width, height), (height, width) if rotated else (width, height)
+
+
+def make_frames(data, output_dir):
+    """Physical size of each device variant in inches, measured from one of its screenshots"""
+    frames = {}
+
+    for variant in data["variants"]:
+        path = next((data["images"][key] for key in data["images"] if key.endswith(f'/{variant["id"]}')), None)
+
+        if not path or not (output_dir / path).exists():
+            continue
+
+        (stored_width, _), (width, height) = png_size(output_dir / path)
+        spec = device_spec(variant["device"])
+        display = spec.get("displays", {}).get(stored_width, {})
+        radius_points = display.get("radius", spec.get("radius", 40))
+
+        frames[variant["id"]] = {
+            "kind": spec["kind"],
+            "width": width / spec["ppi"],
+            "height": height / spec["ppi"],
+            "radius": radius_points * spec["scale"] / spec["ppi"],
+            "bezel": spec["bezel"] / 25.4,
+        }
+
+    return frames
 
 
 def slug(text):
@@ -156,7 +247,7 @@ def make_thumbnails(data, output_dir):
 
 
 def render(data, output_dir):
-    data = {**data, "thumbnails": make_thumbnails(data, output_dir)}
+    data = {**data, "thumbnails": make_thumbnails(data, output_dir), "frames": make_frames(data, output_dir)}
     template = (Path(__file__).parent / "screenshots_page.html").read_text()
     page = template.replace("/*DATA*/null", json.dumps(data))
     (output_dir / "index.html").write_text(page)
@@ -165,8 +256,8 @@ def render(data, output_dir):
 def main():
     parser = argparse.ArgumentParser(description="Generates the screenshot comparison page")
     parser.add_argument("--folder", type=Path, help="Regenerate index.html for an existing screenshots folder, nothing is captured")
-    parser.add_argument("--attachments", type=Path)
-    parser.add_argument("--result-bundle", type=Path)
+    parser.add_argument("--attachments", type=Path, action="append", default=[])
+    parser.add_argument("--result-bundle", type=Path, action="append", default=[])
     parser.add_argument("--output", type=Path)
     parser.add_argument("--devices", default="")
     args = parser.parse_args()
@@ -187,8 +278,8 @@ def main():
         parser.error("pass --folder, or --attachments, --result-bundle and --output")
 
     devices = [device for device in args.devices.split(",") if device]
-    shots = load_shots(args.attachments)
-    errors = load_errors(args.result_bundle)
+    shots = [shot for folder in args.attachments for shot in load_shots(folder)]
+    errors = [error for bundle in args.result_bundle for error in load_errors(bundle)]
     data = build(shots, errors, devices, args.output)
 
     print(f'  {len(shots)} screenshots, {len(data["screens"])} screens, {len(data["variants"])} device variants')

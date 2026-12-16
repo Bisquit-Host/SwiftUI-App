@@ -119,56 +119,104 @@
         transform-origin: 0 0;
     }
 
-    .grid {
-        display: grid;
+    /* Each screen is one block: its devices are arranged by LAYOUT, screens are stacked below each other */
+    .screens {
+        display: flex;
+        flex-direction: column;
+        gap: 110px;
         width: max-content;
-        gap: 36px 28px;
     }
 
-    .column-title { padding: 0 4px 2px; white-space: nowrap; align-self: end; }
-    .column-title .device { font-size: 22px; font-weight: 600; }
-    .column-title .detail { color: var(--muted); font-size: 17px; }
-    .column-title.active .device { color: var(--accent); }
-
-    .row-title {
+    .screen-row {
         display: flex;
         align-items: center;
-        justify-content: flex-end;
-        padding-right: 8px;
-        max-width: 260px;
-        font-size: 24px;
+        gap: 48px;
+    }
+
+    .row-title {
+        width: 240px;
+        flex: none;
+        font-size: 26px;
         font-weight: 600;
         text-align: right;
     }
 
     .row-title.active { color: var(--accent); }
 
-    .cell {
-        height: var(--shot-height);
-        border-radius: 18px;
+    .layout-columns { display: flex; align-items: flex-end; gap: 56px; }
+    .layout-column { display: flex; flex-direction: column; gap: 44px; }
+    .layout-row { display: flex; align-items: flex-end; gap: 40px; }
+
+    .caption { margin: 0 0 14px 4px; white-space: nowrap; }
+    .caption .device-name { font-size: 20px; font-weight: 600; }
+    .caption .detail { color: var(--muted); font-size: 16px; }
+    .cell.selected .caption .device-name { color: var(--accent); }
+
+    /* MARK: Device frames — sized in real inches through --w, --h, --radius and --bezel */
+
+    .cell { cursor: pointer; }
+
+    .device {
+        position: relative;
+        padding: var(--bezel);
+        border-radius: calc(var(--radius) + var(--bezel));
+        background: #050506;
+        box-shadow:
+            inset 0 0 0 calc(var(--bezel) * 0.32) #34363c,
+            inset 0 0 0 calc(var(--bezel) * 0.32 + 1px) #5a5d66,
+            0 0 0 1px #0a0b0d;
         outline: 5px solid transparent;
-        outline-offset: 6px;
+        outline-offset: 8px;
         transition: outline-color 0.12s;
-        cursor: pointer;
     }
 
-    .cell.selected { outline-color: var(--accent); }
+    .cell.selected .device { outline-color: var(--accent); }
 
-    .cell img {
+    .screen {
+        position: relative;
+        width: var(--w);
+        height: var(--h);
+        border-radius: var(--radius);
+        overflow: hidden;
+        background: #000;
+    }
+
+    .screen img {
         display: block;
+        width: 100%;
         height: 100%;
-        width: auto;
-        border-radius: 18px;
         -webkit-user-drag: none;
     }
 
-    .cell.missing {
+    .screen.missing {
+        display: grid;
+        place-items: center;
+        color: var(--muted);
+        font-size: 16px;
+        background: #0c0d10;
+    }
+
+    /* Side buttons, positioned as a share of the device height */
+    .button {
+        position: absolute;
+        width: 4px;
+        border-radius: 2px;
+        background: linear-gradient(90deg, #2a2c31, #4a4d55);
+    }
+
+    .button.left { left: -4px; }
+    .button.right { right: -4px; transform: scaleX(-1); }
+    .button.top { top: -4px; width: auto; height: 4px; background: linear-gradient(0deg, #2a2c31, #4a4d55); }
+
+    .cell .missing-device {
+        width: 220px;
         aspect-ratio: 9 / 19.5;
         display: grid;
         place-items: center;
         border: 2px dashed var(--line);
+        border-radius: 30px;
         color: var(--muted);
-        font-size: 18px;
+        font-size: 16px;
     }
 
     /* MARK: Focus view */
@@ -234,11 +282,13 @@
         <span>drag or scroll to move</span>
         <span>pinch or <kbd>+</kbd> <kbd>−</kbd> zoom</span>
         <span><kbd>0</kbd> fit all</span>
+        <span><kbd>1</kbd> real size</span>
     </div>
     <div class="zoom">
         <button id="zoom-out" aria-label="Zoom out">−</button>
         <span class="level" id="zoom-level"></span>
         <button id="zoom-in" aria-label="Zoom in">+</button>
+        <button id="real-size" title="Show devices at their physical size">Real size</button>
         <button id="fit">Fit all</button>
     </div>
 </header>
@@ -246,7 +296,7 @@
 <div class="board" id="board">
     <div class="canvas" id="canvas">
         <div class="world" id="world">
-            <div class="grid" id="grid"></div>
+            <div class="screens" id="screens"></div>
         </div>
     </div>
 </div>
@@ -259,7 +309,19 @@
 const data = /*DATA*/null;
 
 const MIN_SCALE = 0.05;
-const MAX_SCALE = 4;
+const MAX_SCALE = 6;
+
+// CSS pixels per physical inch at the default scaled resolution of a 16" MacBook Pro (254 ppi panel, 2x)
+// At 100% zoom the devices appear at their real size on that screen
+const PX_PER_INCH = 127;
+const THUMBNAIL_HEIGHT = 1280;
+
+// How each screen's devices are arranged: columns, each made of rows of device names, left to right and top to bottom
+// Devices that aren't listed get a row of their own at the end of the last column
+const LAYOUT = [
+    [["iPhone 18 Pro Max", "iPhone 13 mini"], ["iPhone Duo"]],
+    [["iPad Pro 13-inch (M5)"]],
+];
 
 const state = { screen: 0, variant: 0, focus: false };
 const view = { scale: 1, margin: 0 };
@@ -274,6 +336,62 @@ const variantDetail = v => [v.pose, v.appearance].filter(Boolean).join(" · ");
 const imageFor = (screen, variant) => data.images[`${screen}/${variant.id}`];
 const thumbnailFor = (screen, variant) => data.thumbnails?.[`${screen}/${variant.id}`] ?? imageFor(screen, variant);
 
+// MARK: Device frames
+
+const inches = value => `${(value * PX_PER_INCH).toFixed(2)}px`;
+
+/// Side buttons for each kind of device, as [side, position from the top as a share of the height, length as a share of the height]
+const BUTTONS = {
+    phone: [["left", 0.17, 0.045], ["left", 0.25, 0.08], ["left", 0.35, 0.08], ["right", 0.25, 0.13]],
+    foldable: [["right", 0.16, 0.07], ["right", 0.26, 0.11]],
+    tablet: [["top", 0.84, 0.06], ["right", 0.06, 0.05], ["right", 0.12, 0.05]],
+};
+
+function makeDevice(frame, screen, variant, src) {
+    const device = document.createElement("div");
+    device.className = `device ${frame.kind}`;
+    device.style.setProperty("--w", inches(frame.width));
+    device.style.setProperty("--h", inches(frame.height));
+    device.style.setProperty("--radius", inches(frame.radius));
+    device.style.setProperty("--bezel", inches(frame.bezel));
+
+    const display = document.createElement("div");
+    display.className = src ? "screen" : "screen missing";
+
+    if (src) {
+        const img = document.createElement("img");
+        img.src = thumbnailFor(screen, variant);
+        img.dataset.full = new URL(src, location.href).href;
+        img.dataset.thumbnail = img.src;
+        img.alt = `${prettyScreen(screen)}, ${variant.device} ${variantDetail(variant)}`;
+        img.decoding = "async";
+        img.draggable = false;
+        display.append(img);
+    } else {
+        display.textContent = "Not captured";
+    }
+
+    device.append(display);
+
+    for (const [side, start, length] of BUTTONS[frame.kind] ?? []) {
+        const button = document.createElement("span");
+        button.className = `button ${side}`;
+
+        if (side === "top") {
+            // Top buttons are placed along the width, measured from the left
+            button.style.left = `${start * 100}%`;
+            button.style.width = `${length * 100}%`;
+        } else {
+            button.style.top = `${start * 100}%`;
+            button.style.height = `${length * 100}%`;
+        }
+
+        device.append(button);
+    }
+
+    return device;
+}
+
 // MARK: Build
 
 function build() {
@@ -285,56 +403,116 @@ function build() {
         return div;
     }));
 
-    const grid = document.getElementById("grid");
-    grid.style.gridTemplateColumns = `auto repeat(${data.variants.length}, max-content)`;
-    grid.append(document.createElement("div"));
+    const columns = arrangeVariants();
+    // Arrow keys follow the arrangement: left to right, then top to bottom
+    data.variants = columns.flat(2);
 
-    data.variants.forEach(variant => {
-        const title = document.createElement("div");
-        title.className = "column-title";
-        title.innerHTML = `<div class="device"></div><div class="detail"></div>`;
-        title.querySelector(".device").textContent = variant.device;
-        title.querySelector(".detail").textContent = variantDetail(variant);
-        grid.append(title);
-    });
+    const container = document.getElementById("screens");
 
     data.screens.forEach((screen, row) => {
+        const screenRow = document.createElement("div");
+        screenRow.className = "screen-row";
+
         const title = document.createElement("div");
         title.className = "row-title";
         title.textContent = prettyScreen(screen);
-        grid.append(title);
 
-        cells[row] = data.variants.map((variant, column) => {
-            const src = imageFor(screen, variant);
-            const cell = document.createElement("div");
-            cell.className = src ? "cell" : "cell missing";
-            cell.dataset.row = row;
-            cell.dataset.column = column;
+        const layout = document.createElement("div");
+        layout.className = "layout-columns";
+        cells[row] = [];
 
-            if (src) {
-                const img = document.createElement("img");
-                img.src = thumbnailFor(screen, variant);
-                img.alt = `${prettyScreen(screen)}, ${variant.device} ${variantDetail(variant)}`;
-                img.decoding = "async";
-                img.draggable = false;
-                cell.append(img);
-            } else {
-                cell.textContent = "Not captured";
+        for (const column of columns) {
+            const columnElement = document.createElement("div");
+            columnElement.className = "layout-column";
+
+            for (const rowVariants of column) {
+                const rowElement = document.createElement("div");
+                rowElement.className = "layout-row";
+
+                for (const variant of rowVariants) {
+                    const cell = makeCell(screen, variant, row, data.variants.indexOf(variant));
+                    cells[row][Number(cell.dataset.column)] = cell;
+                    rowElement.append(cell);
+                }
+
+                columnElement.append(rowElement);
             }
 
-            grid.append(cell);
-            return cell;
-        });
+            layout.append(columnElement);
+        }
+
+        screenRow.append(title, layout);
+        container.append(screenRow);
     });
 
     if (!data.screens.length) {
-        grid.append(Object.assign(document.createElement("div"), { className: "row-title", textContent: "No screenshots were captured" }));
+        container.append(Object.assign(document.createElement("div"), { className: "row-title", textContent: "No screenshots were captured" }));
     }
+}
+
+/// Groups the captured variants into LAYOUT's columns and rows
+function arrangeVariants() {
+    const placed = new Set();
+
+    const columns = LAYOUT.map(column => column
+        .map(names => data.variants.filter(variant => names.includes(variant.device)))
+        .filter(row => row.length));
+
+    columns.flat(2).forEach(variant => placed.add(variant));
+
+    const rest = [...new Set(data.variants.filter(variant => !placed.has(variant)).map(variant => variant.device))]
+        .map(device => data.variants.filter(variant => variant.device === device));
+
+    if (rest.length) {
+        if (!columns.length) columns.push([]);
+        columns[columns.length - 1].push(...rest);
+    }
+
+    return columns.filter(column => column.length);
+}
+
+function makeCell(screen, variant, row, column) {
+    const cell = document.createElement("div");
+    cell.className = "cell";
+    cell.dataset.row = row;
+    cell.dataset.column = column;
+
+    const caption = document.createElement("div");
+    caption.className = "caption";
+    caption.innerHTML = `<div class="device-name"></div><div class="detail"></div>`;
+    caption.querySelector(".device-name").textContent = variant.device;
+    caption.querySelector(".detail").textContent = variantDetail(variant);
+    cell.append(caption);
+
+    const frame = data.frames?.[variant.id];
+
+    if (frame) {
+        cell.append(makeDevice(frame, screen, variant, imageFor(screen, variant)));
+    } else {
+        cell.append(Object.assign(document.createElement("div"), { className: "missing-device", textContent: "Not captured" }));
+    }
+
+    return cell;
 }
 
 // MARK: View
 
 const boardRect = () => board.getBoundingClientRect();
+
+/// An element's box in unscaled board pixels
+function worldBox(element) {
+    const origin = world.getBoundingClientRect();
+    const rect = element.getBoundingClientRect();
+
+    return {
+        x: (rect.left - origin.left) / view.scale,
+        y: (rect.top - origin.top) / view.scale,
+        width: rect.width / view.scale,
+        height: rect.height / view.scale,
+    };
+}
+
+const centerOf = box => ({ x: box.x + box.width / 2, y: box.y + box.height / 2 });
 
 /// Sizes the scrollable canvas to the scaled board plus a margin wide enough to drag any screenshot to any edge
 function layout() {
@@ -354,6 +532,24 @@ function layout() {
     world.style.transform = `scale(${view.scale})`;
 
     document.getElementById("zoom-level").textContent = `${Math.round(view.scale * 100)}%`;
+    scheduleResolutionUpdate();
+}
+
+/// Uses the full screenshots only once the previews would be visibly blurry, so moving around stays light
+let resolutionTimer = null;
+
+function scheduleResolutionUpdate() {
+    clearTimeout(resolutionTimer);
+
+    resolutionTimer = setTimeout(() => {
+        const ratio = window.devicePixelRatio || 1;
+
+        for (const img of world.querySelectorAll(".screen img")) {
+            const needed = img.parentElement.offsetHeight * view.scale * ratio;
+            const wanted = needed > THUMBNAIL_HEIGHT * 1.1 ? img.dataset.full : img.dataset.thumbnail;
+            if (img.src !== wanted) img.src = wanted;
+        }
+    }, 200);
 }
 
 /// The board point (in unscaled board pixels) currently at a point of the window
@@ -414,19 +610,29 @@ function fitAll(behavior = "instant") {
 
 function centerOn(cell) {
     const rect = boardRect();
-    const center = {
-        x: cell.offsetLeft + cell.offsetWidth / 2,
-        y: cell.offsetTop + cell.offsetHeight / 2,
-    };
+    const box = worldBox(cell);
+    const center = centerOf(box);
 
     // Zoom in enough to see the screenshot when the board is zoomed far out
-    const readable = Math.min((rect.height * 0.8) / cell.offsetHeight, (rect.width * 0.8) / cell.offsetWidth);
+    const readable = Math.min((rect.height * 0.8) / box.height, (rect.width * 0.8) / box.width);
 
     if (view.scale < readable * 0.45) {
         zoomAt(readable);
     }
 
     scrollBoardPoint(center, rect.width / 2, rect.height / 2, "smooth");
+}
+
+/// 100% zoom, centred on the selected device
+function showRealSize() {
+    const rect = boardRect();
+    const cell = cells[state.screen]?.[state.variant];
+    zoomAt(1);
+    if (!cell) return;
+
+    scrollBoardPoint(
+        centerOf(worldBox(cell)), rect.width / 2, rect.height / 2, "smooth",
+    );
 }
 
 // MARK: Selection
@@ -441,7 +647,6 @@ function select(row, column, move = true) {
     const cell = cells[state.screen][state.variant];
     cell.classList.add("selected");
 
-    document.querySelectorAll(".column-title").forEach((title, index) => title.classList.toggle("active", index === state.variant));
     document.querySelectorAll(".row-title").forEach((title, index) => title.classList.toggle("active", index === state.screen));
 
     const variant = data.variants[state.variant];
@@ -493,6 +698,7 @@ function setupInput() {
     document.getElementById("zoom-in").onclick = () => zoomAt(view.scale * 1.25);
     document.getElementById("zoom-out").onclick = () => zoomAt(view.scale / 1.25);
     document.getElementById("fit").onclick = () => fitAll("smooth");
+    document.getElementById("real-size").onclick = showRealSize;
 
     // Pinch (or ⌘/Ctrl + scroll) zooms
     // Two-finger scrolling is applied here instead of by the browser, which locks it to one axis at a time
@@ -580,6 +786,7 @@ function setupInput() {
             case "-":
             case "_": zoomAt(view.scale / 1.25); break;
             case "0": if (!state.focus) fitAll("smooth"); break;
+            case "1": if (!state.focus) showRealSize(); break;
             default: return;
         }
 

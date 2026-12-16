@@ -1,7 +1,9 @@
 import XCTest
 import OSLog
 
-/// Captures every screen in `ScreenshotScreen` on the current simulator, in every iPhone Duo pose and requested appearance
+/// Captures every screen in `ScreenshotScreen` on the current simulator, in every iPhone Duo pose
+///
+/// The script sets the simulator's appearance with `simctl ui` before each pass and passes it as `SHOT_APPEARANCE` to label the shots
 ///
 /// Run through `scripts/screenshots.sh`, which builds, runs this on every device and generates the comparison page
 /// Each screenshot is attached as `shot|<device>|<pose>|<appearance>|<order>|<screen>` so the script can sort them
@@ -17,47 +19,39 @@ final class ScreenshotTests: XCTestCase {
         let device = XCUIDevice.shared
         let deviceName = ProcessInfo.processInfo.environment["SIMULATOR_DEVICE_NAME"] ?? "Unknown device"
         let poses = device.hinge == nil ? [ScreenshotPose.standard] : ScreenshotPose.duoPoses
-        let appearances = Self.appearances(for: deviceName)
+        let appearance = ScreenshotAppearance(rawValue: ProcessInfo.processInfo.environment["SHOT_APPEARANCE"] ?? "") ?? .dark
         let screens = Self.requestedScreens()
 
         let app = XCUIApplication()
         app.launchArguments += ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
 
-        logger.info("📸 \(deviceName): \(poses.count) poses, \(appearances.count) appearances, \(screens.count) screens")
+        logger.info("📸 \(deviceName): \(poses.count) poses, \(appearance.rawValue), \(screens.count) screens")
 
-        for appearance in appearances {
-            device.appearance = appearance.deviceAppearance
-            // The switch applies asynchronously, launching straight away can still capture the previous appearance
-            pause(3)
+        for pose in poses {
+            app.terminate()
 
-            for pose in poses {
-                app.terminate()
+            if let angle = pose.angle {
+                device.hinge?.angle = angle
+                pause(2)
+            }
 
-                if let angle = pose.angle {
-                    device.hinge?.angle = angle
-                    pause(2)
-                }
+            app.launch()
+            try ensureSignedIn(app, deviceName: deviceName)
 
-                app.launch()
-                try ensureSignedIn(app, deviceName: deviceName)
+            for (index, screen) in screens.enumerated() {
+                try screen.open(app)
+                pause(screen.settleDelay)
 
-                for (index, screen) in screens.enumerated() {
-                    try screen.open(app)
-                    pause(screen.settleDelay)
-
-                    let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
-                    attachment.name = ["shot", deviceName, pose.name, appearance.rawValue, String(index), screen.name].joined(separator: "|")
-                    attachment.lifetime = .keepAlways
-                    add(attachment)
-                }
+                let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+                attachment.name = ["shot", deviceName, pose.name, appearance.rawValue, String(index), screen.name].joined(separator: "|")
+                attachment.lifetime = .keepAlways
+                add(attachment)
             }
         }
 
         if device.hinge != nil {
             device.hinge?.angle = .pi
         }
-
-        device.appearance = .dark
     }
 
     // MARK: - Sign in check
@@ -83,15 +77,6 @@ final class ScreenshotTests: XCTestCase {
     }
 
     // MARK: - Configuration
-
-    /// Every device is captured in dark; devices listed in `SHOT_LIGHT_DEVICES` (comma separated) are also captured in light
-    private static func appearances(for deviceName: String) -> [ScreenshotAppearance] {
-        let lightDevices = (ProcessInfo.processInfo.environment["SHOT_LIGHT_DEVICES"] ?? "")
-            .split(separator: ",")
-            .map { $0.trimmingCharacters(in: .whitespaces) }
-
-        return lightDevices.contains(deviceName) ? [.dark, .light] : [.dark]
-    }
 
     /// `SHOT_SCREENS` (comma separated screen names) limits the run to those screens, in catalog order
     private static func requestedScreens() -> [ScreenshotScreen] {
@@ -173,7 +158,6 @@ struct ScreenshotPose {
 
         return [
             ScreenshotPose(name: "folded", angle: 0),
-            ScreenshotPose(name: "half-open", angle: .pi / 2),
             ScreenshotPose(name: "unfolded", angle: .pi)
         ]
     }
@@ -181,13 +165,6 @@ struct ScreenshotPose {
 
 enum ScreenshotAppearance: String {
     case dark, light
-
-    var deviceAppearance: XCUIDevice.Appearance {
-        switch self {
-        case .dark: .dark
-        case .light: .light
-        }
-    }
 }
 
 enum ScreenshotError: LocalizedError {
