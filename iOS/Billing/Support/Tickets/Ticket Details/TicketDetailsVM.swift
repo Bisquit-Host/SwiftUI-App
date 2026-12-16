@@ -14,9 +14,7 @@ final class TicketDetailsVM {
     var isStreaming = false
     var isSending = false
     var isClosing = false
-    var deletingMessageIds: Set<Int> = []
     var composerText = ""
-    var errorMessage: String?
     
     private var streamTask: Task<Void, Never>?
     
@@ -35,14 +33,14 @@ final class TicketDetailsVM {
     
     func sendMessage(attachments: [PendingAttachment]) async -> Bool {
         guard let accessToken = accessToken() else { return false }
-        guard !isSending, ticket.status != .closed else { return false }
+        guard !isSending else { return false }
         
         let submittedText = composerText
         let trimmed = submittedText.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty || !attachments.isEmpty else { return false }
         
         if attachments.count > 5 {
-            errorMessage = "Max 5 files per message"
+            SystemAlert.error("Max 5 files per message")
             return false
         }
         
@@ -51,7 +49,6 @@ final class TicketDetailsVM {
             let limitString = AttachmentLimits.readableSize(for: AttachmentLimits.maxBytes)
             
             let message = "\(oversized.filename) is \(sizeString). Max \(limitString) per file"
-            errorMessage = "File too large. " + message
             SystemAlert.error("File too large", subtitle: message)
             
             return false
@@ -75,7 +72,6 @@ final class TicketDetailsVM {
             )
             
             if mediaPaths == nil {
-                errorMessage = "Failed to upload attachments"
                 return false
             }
         }
@@ -91,10 +87,10 @@ final class TicketDetailsVM {
         }
 
         appendMessageIfNeeded(message)
+        
         if composerText == submittedText {
             composerText = ""
         }
-        errorMessage = nil
         return true
     }
     
@@ -122,35 +118,6 @@ final class TicketDetailsVM {
             updatedAt: Date()
         )
         
-        errorMessage = nil
-        return true
-    }
-    
-    func isDeletingMessage(_ messageId: Int) -> Bool {
-        deletingMessageIds.contains(messageId)
-    }
-    
-    func deleteMessage(_ message: SupportMessageDTO) async -> Bool {
-        guard let accessToken = accessToken() else { return false }
-        guard message.userId == ticket.userId else { return false }
-        guard deletingMessageIds.contains(message.id) == false else { return false }
-        
-        deletingMessageIds.insert(message.id)
-        defer {
-            deletingMessageIds.remove(message.id)
-        }
-        
-        guard await deleteTicketMessageAPI(
-            ticketId: ticket.id,
-            messageId: message.id,
-            accessToken: accessToken,
-            onBillingError: handleBillingError
-        ) else {
-            return false
-        }
-        
-        removeMessage(message.id)
-        errorMessage = nil
         return true
     }
     
@@ -170,7 +137,7 @@ final class TicketDetailsVM {
             Logger().info("🔌 SSE closed for ticket \(self.ticket.id)")
         } catch {
             guard !Task.isCancelled else { return }
-            errorMessage = error.localizedDescription
+            SystemAlert.error(error)
             Logger().error("SSE error: \(error)")
         }
     }
@@ -200,7 +167,6 @@ final class TicketDetailsVM {
     }
     
     private func handleBillingError(_ title: String, _ subtitle: String?) {
-        errorMessage = subtitle ?? title
         SystemAlert.error(title, subtitle: subtitle)
     }
 }

@@ -6,8 +6,11 @@ struct TicketMessageList: View {
     @Binding private var selectedMedia: String?
     @State private var didInitialScroll = false
     
-    init(_ selectedMedia: Binding<String?>) {
+    private let dismissKeyboard: () -> Void
+    
+    init(_ selectedMedia: Binding<String?>, dismissKeyboard: @escaping () -> Void = {}) {
         _selectedMedia = selectedMedia
+        self.dismissKeyboard = dismissKeyboard
     }
     
     var body: some View {
@@ -15,18 +18,22 @@ struct TicketMessageList: View {
             ScrollView {
                 if vm.messages.isEmpty {
                     ContentUnavailableView("No messages yet", systemImage: "ellipsis.bubble")
+                        .contentShape(.rect)
+                        .gesture(
+                            DragGesture(minimumDistance: 20)
+                                .onEnded {
+                                    if $0.translation.height > 0 {
+                                        dismissKeyboard()
+                                    }
+                                }
+                        )
                 } else {
                     ForEach(vm.messages) { message in
                         TicketMessage(
                             message: message,
-                            isCurrentUser: message.userId == vm.ticket.userId,
-                            isDeleting: vm.isDeletingMessage(message.id)
+                            isCurrentUser: message.userId == vm.ticket.userId
                         ) {
                             selectedMedia = $0
-                        } onDelete: {
-                            Task {
-                                _ = await vm.deleteMessage(message)
-                            }
                         }
                         .listRowSeparator(.hidden)
                         .scenePadding(.horizontal)

@@ -11,22 +11,20 @@ struct TicketList: View {
                 Toggle("Show closed tickets", isOn: $vm.showClosed)
             }
             
-            Section {
-                if vm.isLoading && vm.tickets.isEmpty {
-                    ProgressView()
-                        .frame(maxWidth: .infinity)
-                        .listRowBackground(Color.clear)
-                } else if vm.tickets.isEmpty {
-                    ContentUnavailableView("No tickets yet", systemImage: "text.bubble")
-                        .listRowBackground(Color.clear)
-                } else {
+            if !vm.tickets.isEmpty {
+                Section("Tickets") {
                     ForEach(vm.tickets) {
                         TicketCard($0)
                     }
                 }
-            } header: {
-                if !vm.tickets.isEmpty {
-                    Text("Tickets")
+            }
+        }
+        .overlay {
+            if vm.tickets.isEmpty {
+                if vm.isLoading {
+                    ProgressView()
+                } else {
+                    ContentUnavailableView("No tickets yet", systemImage: "text.bubble")
                 }
             }
         }

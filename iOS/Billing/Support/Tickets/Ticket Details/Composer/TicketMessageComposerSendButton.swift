@@ -16,8 +16,8 @@ struct TicketMessageComposerSendButton: View {
             await onSend()
         } label: {
             Image(systemName: isSending ? "paperplane.fill" : "paperplane")
-                .footnote()
-                .frame(32)
+                .title3()
+                .frame(44)
         }
 #if os(visionOS)
         .background(.thinMaterial, in: .circle)

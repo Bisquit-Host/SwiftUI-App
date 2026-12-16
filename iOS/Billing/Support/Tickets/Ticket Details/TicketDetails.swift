@@ -12,31 +12,35 @@ struct TicketDetails: View {
     @State private var isMediaPresented = false
     @State private var alertCloseTicket = false
     @State private var attachments: [PendingAttachment] = []
+    @FocusState private var isComposerFocused: Bool
     
     var body: some View {
-        VStack(spacing: 0) {
-            if let errorMessage = vm.errorMessage {
-                Text(errorMessage)
-                    .foregroundStyle(.red)
-                    .padding()
-            }
-            TicketMessageList($selectedMedia)
+        TicketMessageList($selectedMedia) {
+            isComposerFocused = false
+        }
+        .scrollDismissesKeyboard(.interactively)
+        .onTapGesture {
+            isComposerFocused = false
         }
         .safeAreaInset(edge: .bottom) {
-            if vm.ticket.status != .closed {
-                TicketMessageComposer(text: $vm.composerText, attachments: $attachments, isSending: vm.isSending) {
-                    let submittedAttachments = attachments
-                    let success = await vm.sendMessage(attachments: submittedAttachments)
-                    
-                    if success {
-                        let submittedIDs = Set(submittedAttachments.map(\.id))
-                        attachments.removeAll { submittedIDs.contains($0.id) }
-                    }
+            TicketMessageComposer(
+                text: $vm.composerText,
+                attachments: $attachments,
+                isSending: vm.isSending,
+                isFocused: $isComposerFocused,
+                placeholder: vm.ticket.status == .closed ? "Send a message to reopen" : "Type here..."
+            ) {
+                let submittedAttachments = attachments
+                let success = await vm.sendMessage(attachments: submittedAttachments)
+                
+                if success {
+                    let submittedIDs = Set(submittedAttachments.map(\.id))
+                    attachments.removeAll { submittedIDs.contains($0.id) }
                 }
             }
         }
         .navigationTitle(vm.ticket.title)
-        .navSubtitle("Status: \(vm.ticket.status.loc)")
+        .navSubtitle("#\(vm.ticket.id) • \(vm.ticket.status.loc)" as String)
         .navigationBarTitleDisplayMode(.inline)
         .environment(vm)
         .task {
@@ -49,14 +53,16 @@ struct TicketDetails: View {
             isMediaPresented = newValue != nil
         }
         .toolbar {
-            ToolbarItem {
-                Menu {
-                    Button("Close Ticket", role: .destructive) {
-                        alertCloseTicket = true
+            if vm.ticket.status != .closed {
+                ToolbarItem {
+                    Menu {
+                        Button("Close Ticket", role: .destructive) {
+                            alertCloseTicket = true
+                        }
+                        .disabled(vm.isClosing)
+                    } label: {
+                        Image(systemName: "ellipsis")
                     }
-                    .disabled(vm.ticket.status == .closed || vm.isClosing)
-                } label: {
-                    Image(systemName: "ellipsis")
                 }
             }
         }

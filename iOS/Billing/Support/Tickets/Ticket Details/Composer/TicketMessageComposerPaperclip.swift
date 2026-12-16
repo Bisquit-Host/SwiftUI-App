@@ -23,9 +23,9 @@ struct TicketMessageComposerPaperclip: View {
             }
         } label: {
             Image(systemName: "paperclip")
-                .semibold()
+                .title3(.semibold)
                 .foregroundStyle(.foreground)
-                .frame(32)
+                .frame(44)
         }
 #if os(visionOS)
         .background(.thinMaterial, in: .circle)
