@@ -99,6 +99,16 @@ struct AgentChatView: View {
                         AgentChatCommandMenu()
                             .animation(store.bigAssAnimations ? .snappy : nil, value: vm.matchingCommands)
                     }
+                    // Messages scroll beneath the composer while the inset keeps the last one reachable
+                    .safeAreaInset(edge: .bottom, spacing: 0) {
+                        VStack(spacing: 0) {
+                            if let issue = vm.codexIssue, vm.provider == .codex {
+                                AgentChatCodexIssueBanner(issue: issue)
+                            }
+
+                            ChatComposer(presentation: $composerPresentation, isFocused: $isComposerFocused)
+                        }
+                    }
                     .onScrollGeometryChange(for: Bool.self) {
                         $0.contentSize.height + $0.contentInsets.top + $0.contentInsets.bottom > $0.containerSize.height
                     } action: { _, overflows in
@@ -121,12 +131,6 @@ struct AgentChatView: View {
                         scrollToBottom(proxy)
                     }
                 }
-                
-                if let issue = vm.codexIssue, vm.provider == .codex {
-                    AgentChatCodexIssueBanner(issue: issue)
-                }
-                
-                ChatComposer(presentation: $composerPresentation, isFocused: $isComposerFocused)
             }
         }
         .overlay {
