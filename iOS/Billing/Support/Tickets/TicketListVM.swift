@@ -9,6 +9,7 @@ final class TicketListVM {
     var showCreateSheet = false
     var alertTooManyTickets = false
     var closingTicketIds: Set<Int> = []
+    var topics: [SupportTopicDTO] = []
     
     private var fetchGeneration = 0
     
@@ -56,6 +57,19 @@ final class TicketListVM {
         withAnimation {
             tickets = fetchedTickets
         }
+    }
+    
+    func fetchTopics() async {
+        guard let accessToken = accessToken() else { return }
+        
+        guard let fetchedTopics = await fetchSupportTopicsAPI(
+            accessToken: accessToken,
+            onBillingError: SystemAlert.error
+        ) else { return }
+        
+        topics = fetchedTopics
+            .filter(\.enabled)
+            .sorted { $0.sortOrder < $1.sortOrder }
     }
     
     func createTicket(_ title: String, message: String, attachments: [PendingAttachment], requiresMessage: Bool = true) async -> Int? {

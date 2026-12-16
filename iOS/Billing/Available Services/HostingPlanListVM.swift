@@ -28,6 +28,13 @@ final class HostingPlanListVM {
         _ = await (bot, game, cloud)
     }
     
+    func load(_ category: BillingHostingCategory, currency: BillingCurrency = .RUB) async {
+        isLoading = true
+        defer { isLoading = false }
+        
+        await fetch(category, currency: currency)
+    }
+    
     func plans(for category: BillingHostingCategory, currency: String?, locationId: Int? = nil) -> [BillingHostingPlan] {
         let plans: [BillingHostingPlan]
         
