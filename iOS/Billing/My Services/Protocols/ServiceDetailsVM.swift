@@ -7,4 +7,5 @@ protocol ServiceDetailsVM: AnyObject, Observable {
     
     func load(_ serviceId: Int) async
     func rename(_ newName: String, serviceId: Int) async
+    func panelServerID(_ serviceId: Int) async -> String?
 }

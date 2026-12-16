@@ -23,6 +23,8 @@ struct ServiceDetailsView<VM: ServiceDetailsVM & ServiceDetailsVMProtocol>: View
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
+                ServiceManagementSection<VM>(service.id)
+                
                 ServiceInfoSection(vm.service)
                 
                 ServiceBillingSection<VM, VM>(vm.service)
