@@ -52,7 +52,7 @@ final class ServerListVM {
                 cacheServers()
                 
 #if canImport(CoreSpotlight)
-                indexItems(servers)
+                await indexItems(servers)
 #endif
                 
             }
