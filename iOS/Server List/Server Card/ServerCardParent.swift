@@ -25,6 +25,7 @@ struct ServerCardParent: View {
                 }
             }
             .foregroundStyle(.foreground)
+            .accessibilityIdentifier("serverCard")
         }
         .buttonStyle(.plain)
         .hoverEffect()
