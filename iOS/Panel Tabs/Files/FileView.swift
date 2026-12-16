@@ -62,6 +62,7 @@ struct FileView: View {
                     .secondary()
             }
         }
+        .accessibilityIdentifier(mimeType.contains("directory") ? "folderRow" : "fileRow")
         .fileContextMenu(id, file: file, at: root)
     }
 }

@@ -157,21 +157,39 @@ def load_errors(result_bundle):
     if not result_bundle.exists():
         return [f"No test results were produced ({result_bundle.name} is missing), check the test log"]
 
+    # The summary merges identical failures across devices, so read the per-device test tree
     try:
         output = subprocess.run(
-            ["xcrun", "xcresulttool", "get", "test-results", "summary", "--path", str(result_bundle)],
+            ["xcrun", "xcresulttool", "get", "test-results", "tests", "--path", str(result_bundle)],
             capture_output=True, text=True, check=True,
         ).stdout
-        summary = json.loads(output)
+        tree = json.loads(output)
     except (subprocess.CalledProcessError, json.JSONDecodeError) as error:
         return [f"Couldn't read the test results: {error}"]
 
     errors = []
 
-    for failure in summary.get("testFailures", []):
-        text = failure.get("failureText", "Unknown failure")
-        text = text.split("SCREENSHOT_ERROR: ", 1)[-1]
-        errors.append(text)
+    def walk(node, device):
+        if node.get("nodeType") == "Device":
+            device = node.get("name", device)
+
+        if node.get("nodeType") == "Failure Message":
+            text = node.get("name", "Unknown failure")
+
+            if "SCREENSHOT_ERROR: " in text:
+                text = text.split("SCREENSHOT_ERROR: ", 1)[1]
+            else:
+                # XCTest failures carry a long element dump, the first line is enough
+                text = f"{device}: {text.splitlines()[0]}" if device else text.splitlines()[0]
+
+            if text not in errors:
+                errors.append(text)
+
+        for child in node.get("children", []):
+            walk(child, device)
+
+    for node in tree.get("testNodes", []):
+        walk(node, None)
 
     return errors
 

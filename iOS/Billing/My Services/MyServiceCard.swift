@@ -62,6 +62,7 @@ struct MyServiceCard: View {
             .dashboardButtonCardBackground()
         }
         .buttonStyle(.plain)
+        .accessibilityIdentifier("serviceCard")
         .contextMenu {
             Button("Rename", systemImage: "pencil") {
                 cardVM.prepareRename(for: service)
