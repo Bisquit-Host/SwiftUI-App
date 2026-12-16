@@ -29,7 +29,15 @@ struct AppContainer: View {
 #endif
         Group {
 #if os(iOS)
+#if DEBUG
+            if ProcessInfo.processInfo.arguments.contains("-showIntro") {
+                Intro()
+            } else {
+                HomeView()
+            }
+#else
             HomeView()
+#endif
 #else
             HomeTabView()
 #endif
