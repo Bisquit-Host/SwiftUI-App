@@ -209,12 +209,20 @@ final class AgentChatVM {
         
         // Like the panel: reopen the last chat, else the newest unarchived one, and only create a chat when there is none
         isLoading = true
-        await fetchChatHistory()
         
-        let lastChatID = UserDefaults.standard.string(forKey: Self.lastChatIDKey)
+        // The history list is only needed as a fallback, so it loads alongside the remembered chat instead of before it
+        async let history: Void = fetchChatHistory()
         
-        if let chat = chatHistory.first(where: { $0.id == lastChatID }) ?? activeChatHistory.first,
-           await activateHistoryChat(chat) {
+        if let lastChatID = UserDefaults.standard.string(forKey: Self.lastChatIDKey),
+           await activateChat(id: lastChatID, reportsErrors: false) {
+            isLoading = false
+            await history
+            return
+        }
+        
+        await history
+        
+        if let chat = activeChatHistory.first, await activateHistoryChat(chat) {
             isLoading = false
             return
         }
@@ -361,6 +369,11 @@ final class AgentChatVM {
     }
     
     private func activateHistoryChat(_ chat: AgentChatSummary) async -> Bool {
+        await activateChat(id: chat.id)
+    }
+    
+    /// - Parameter reportsErrors: Off for the remembered chat, which may have been deleted from the panel since
+    private func activateChat(id: String, reportsErrors: Bool = true) async -> Bool {
         guard !isOpeningHistoryChat else { return false }
 
         isOpeningHistoryChat = true
@@ -371,7 +384,7 @@ final class AgentChatVM {
 
         do {
             let client = try CalagopusClientFactory.client()
-            let endpoint = try CalagopusGeneratedOperations.getApiClientExtensionsDevYolkiServeragentChatsChatUuid.endpoint(pathValues: ["chat_uuid": chat.id])
+            let endpoint = try CalagopusGeneratedOperations.getApiClientExtensionsDevYolkiServeragentChatsChatUuid.endpoint(pathValues: ["chat_uuid": id])
             let response = try await client.sendJSON(endpoint)
             try Task.checkCancellation()
 
@@ -385,6 +398,11 @@ final class AgentChatVM {
         } catch is CancellationError {
             return false
         } catch {
+            guard reportsErrors else {
+                Logger().info("Remembered agent chat could not be reopened: \(error.localizedDescription)")
+                return false
+            }
+            
             errorMessage = error.localizedDescription
             SystemAlert.error(error)
             return false
