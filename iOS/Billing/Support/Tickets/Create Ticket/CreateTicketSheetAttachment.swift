@@ -22,9 +22,8 @@ struct CreateTicketSheetAttachment: View {
             
             Spacer()
             
-            Button(role: .destructive, action: deleteAll) {
-                Image(systemName: "trash")
-            }
+            Button("Delete", systemImage: "trash", role: .destructive, action: deleteAll)
+                .labelStyle(.iconOnly)
         }
     }
 }

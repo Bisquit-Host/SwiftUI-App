@@ -45,13 +45,13 @@ struct CreateTicketSheet: View {
         .navigationTitle(topic.map { Text($0.title) } ?? Text(purpose.navigationTitle))
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
-                SFButton("xmark", action: close)
+                Button("Cancel", systemImage: "xmark", action: close)
                     .tint(.red)
             }
 
             ToolbarItem(placement: .confirmationAction) {
                 AsyncButton(action: createTicket) {
-                    Image(systemName: "checkmark")
+                    Label("Create", systemImage: "checkmark")
                 }
                 .disabled(
                     title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ||
