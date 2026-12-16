@@ -9,7 +9,7 @@ struct CreateTicketTopicLoading: View {
             .navigationTitle("New Ticket")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    SFButton("xmark") {
+                    Button("Cancel", systemImage: "xmark") {
                         vm.showCreateSheet = false
                     }
                     .tint(.red)

@@ -22,7 +22,7 @@ struct CreateTicketTopicList: View {
         }
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
-                SFButton("xmark") {
+                Button("Cancel", systemImage: "xmark") {
                     vm.showCreateSheet = false
                 }
                 .tint(.red)

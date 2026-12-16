@@ -70,7 +70,7 @@ struct CreateTicketPackageForm: View {
         }
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
-                SFButton("xmark") {
+                Button("Cancel", systemImage: "xmark") {
                     vm.showCreateSheet = false
                 }
                 .tint(.red)
@@ -78,7 +78,7 @@ struct CreateTicketPackageForm: View {
             
             ToolbarItem(placement: .confirmationAction) {
                 AsyncButton(action: createTicket) {
-                    Image(systemName: "checkmark")
+                    Label("Create", systemImage: "checkmark")
                 }
                 .disabled(plan == nil || nest == nil)
             }
