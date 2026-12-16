@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bisquit screenshots</title>
+<style>
+    :root {
+        --bg: #0e0f12;
+        --board: #121418;
+        --panel: #181a20;
+        --line: #2a2e37;
+        --dot: #262a33;
+        --text: #e8eaef;
+        --muted: #8b919e;
+        --accent: #f0a83c;
+        --error: #ff6b6b;
+        --error-bg: #3a1618;
+        --shot-height: 640px;
+        color-scheme: dark;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { height: 100%; margin: 0; }
+
+    body {
+        display: flex;
+        flex-direction: column;
+        background: var(--bg);
+        color: var(--text);
+        font: 14px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+        overflow: hidden;
+    }
+
+    header {
+        position: relative;
+        z-index: 5;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 20px;
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--line);
+        background: var(--panel);
+    }
+
+    header h1 { font-size: 15px; margin: 0; }
+    header .date { color: var(--muted); font-size: 12px; }
+    header .current { font-weight: 600; color: var(--accent); }
+    header .current .detail { color: var(--muted); font-weight: 400; }
+
+    .keys { color: var(--muted); font-size: 12px; display: flex; flex-wrap: wrap; gap: 4px 12px; margin-left: auto; }
+
+    kbd {
+        font: 11px ui-monospace, SFMono-Regular, Menlo, monospace;
+        color: var(--text);
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        padding: 0 4px;
+    }
+
+    .zoom { display: flex; align-items: center; gap: 6px; }
+
+    .zoom button {
+        min-width: 28px;
+        height: 28px;
+        padding: 0 8px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: var(--bg);
+        color: var(--text);
+        font: inherit;
+        font-size: 13px;
+        cursor: pointer;
+    }
+
+    .zoom .level { width: 44px; text-align: center; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+
+    .errors:empty { display: none; }
+
+    .errors {
+        position: relative;
+        z-index: 5;
+    }
+
+    .errors div {
+        margin: 12px 16px 0;
+        padding: 10px 14px;
+        border-radius: 8px;
+        background: var(--error-bg);
+        color: var(--error);
+        font-weight: 600;
+    }
+
+    /* MARK: Board — native scrolling (runs at the display refresh rate) over a canvas with a wide margin
+       on every side, so the screenshots can be moved anywhere in the window */
+
+    .board {
+        position: relative;
+        flex: 1;
+        overflow: scroll;
+        background: var(--board);
+        cursor: grab;
+        scrollbar-width: none;
+        overscroll-behavior: none;
+    }
+
+    .board::-webkit-scrollbar { display: none; }
+    .board.panning { cursor: grabbing; user-select: none; }
+
+    .canvas {
+        position: relative;
+        background-image: radial-gradient(var(--dot) 1.5px, transparent 1.5px);
+    }
+
+    .world {
+        position: absolute;
+        transform-origin: 0 0;
+    }
+
+    .grid {
+        display: grid;
+        width: max-content;
+        gap: 36px 28px;
+    }
+
+    .column-title { padding: 0 4px 2px; white-space: nowrap; align-self: end; }
+    .column-title .device { font-size: 22px; font-weight: 600; }
+    .column-title .detail { color: var(--muted); font-size: 17px; }
+    .column-title.active .device { color: var(--accent); }
+
+    .row-title {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        padding-right: 8px;
+        max-width: 260px;
+        font-size: 24px;
+        font-weight: 600;
+        text-align: right;
+    }
+
+    .row-title.active { color: var(--accent); }
+
+    .cell {
+        height: var(--shot-height);
+        border-radius: 18px;
+        outline: 5px solid transparent;
+        outline-offset: 6px;
+        transition: outline-color 0.12s;
+        cursor: pointer;
+    }
+
+    .cell.selected { outline-color: var(--accent); }
+
+    .cell img {
+        display: block;
+        height: 100%;
+        width: auto;
+        border-radius: 18px;
+        -webkit-user-drag: none;
+    }
+
+    .cell.missing {
+        aspect-ratio: 9 / 19.5;
+        display: grid;
+        place-items: center;
+        border: 2px dashed var(--line);
+        color: var(--muted);
+        font-size: 18px;
+    }
+
+    /* MARK: Focus view */
+
+    .focus {
+        position: fixed;
+        inset: 0;
+        z-index: 10;
+        display: none;
+        flex-direction: column;
+        background: #0b0c0fef;
+        backdrop-filter: blur(10px);
+    }
+
+    .focus.open { display: flex; }
+
+    .focus .caption {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 18px;
+        font-weight: 600;
+    }
+
+    .focus .caption .detail { color: var(--muted); font-weight: 400; }
+    .focus .caption .position { margin-left: auto; color: var(--muted); font-weight: 400; font-size: 12px; }
+
+    .focus .stage {
+        position: relative;
+        flex: 1;
+        min-height: 0;
+    }
+
+    /* Absolutely positioned so the image is always contained in the space below the caption */
+    .focus img, .focus .missing {
+        position: absolute;
+        inset: 0 18px 18px;
+        margin: auto;
+        max-width: calc(100% - 36px);
+        max-height: calc(100% - 18px);
+    }
+
+    .focus img {
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        border-radius: 16px;
+    }
+
+    .focus .missing { height: fit-content; width: fit-content; }
+    .focus .missing { color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+    <h1>Bisquit screenshots</h1>
+    <span class="date" id="date"></span>
+    <span class="current" id="current"></span>
+    <div class="keys">
+        <span><kbd>←</kbd> <kbd>→</kbd> device</span>
+        <span><kbd>↑</kbd> <kbd>↓</kbd> screen</span>
+        <span><kbd>Space</kbd> full screen</span>
+        <span>drag or scroll to move</span>
+        <span>pinch or <kbd>+</kbd> <kbd>−</kbd> zoom</span>
+        <span><kbd>0</kbd> fit all</span>
+    </div>
+    <div class="zoom">
+        <button id="zoom-out" aria-label="Zoom out">−</button>
+        <span class="level" id="zoom-level"></span>
+        <button id="zoom-in" aria-label="Zoom in">+</button>
+        <button id="fit">Fit all</button>
+    </div>
+</header>
+<div class="errors" id="errors"></div>
+<div class="board" id="board">
+    <div class="canvas" id="canvas">
+        <div class="world" id="world">
+            <div class="grid" id="grid"></div>
+        </div>
+    </div>
+</div>
+<div class="focus" id="focus">
+    <div class="caption" id="focus-caption"></div>
+    <div class="stage" id="focus-stage"></div>
+</div>
+
+<script>
+const data = /*DATA*/null;
+
+const MIN_SCALE = 0.05;
+const MAX_SCALE = 4;
+
+const state = { screen: 0, variant: 0, focus: false };
+const view = { scale: 1, margin: 0 };
+const cells = [];
+
+const board = document.getElementById("board");
+const canvas = document.getElementById("canvas");
+const world = document.getElementById("world");
+
+const prettyScreen = name => name.replace(/-/g, " ").replace(/^./, c => c.toUpperCase());
+const variantDetail = v => [v.pose, v.appearance].filter(Boolean).join(" · ");
+const imageFor = (screen, variant) => data.images[`${screen}/${variant.id}`];
+const thumbnailFor = (screen, variant) => data.thumbnails?.[`${screen}/${variant.id}`] ?? imageFor(screen, variant);
+
+// MARK: Build
+
+function build() {
+    document.getElementById("date").textContent = data.date;
+
+    document.getElementById("errors").replaceChildren(...data.errors.map(text => {
+        const div = document.createElement("div");
+        div.textContent = "✖ " + text;
+        return div;
+    }));
+
+    const grid = document.getElementById("grid");
+    grid.style.gridTemplateColumns = `auto repeat(${data.variants.length}, max-content)`;
+    grid.append(document.createElement("div"));
+
+    data.variants.forEach(variant => {
+        const title = document.createElement("div");
+        title.className = "column-title";
+        title.innerHTML = `<div class="device"></div><div class="detail"></div>`;
+        title.querySelector(".device").textContent = variant.device;
+        title.querySelector(".detail").textContent = variantDetail(variant);
+        grid.append(title);
+    });
+
+    data.screens.forEach((screen, row) => {
+        const title = document.createElement("div");
+        title.className = "row-title";
+        title.textContent = prettyScreen(screen);
+        grid.append(title);
+
+        cells[row] = data.variants.map((variant, column) => {
+            const src = imageFor(screen, variant);
+            const cell = document.createElement("div");
+            cell.className = src ? "cell" : "cell missing";
+            cell.dataset.row = row;
+            cell.dataset.column = column;
+
+            if (src) {
+                const img = document.createElement("img");
+                img.src = thumbnailFor(screen, variant);
+                img.alt = `${prettyScreen(screen)}, ${variant.device} ${variantDetail(variant)}`;
+                img.decoding = "async";
+                img.draggable = false;
+                cell.append(img);
+            } else {
+                cell.textContent = "Not captured";
+            }
+
+            grid.append(cell);
+            return cell;
+        });
+    });
+
+    if (!data.screens.length) {
+        grid.append(Object.assign(document.createElement("div"), { className: "row-title", textContent: "No screenshots were captured" }));
+    }
+}
+
+// MARK: View
+
+const boardRect = () => board.getBoundingClientRect();
+
+/// Sizes the scrollable canvas to the scaled board plus a margin wide enough to drag any screenshot to any edge
+function layout() {
+    const rect = boardRect();
+    view.margin = Math.round(Math.max(rect.width, rect.height) * 1.5);
+
+    const width = world.offsetWidth * view.scale;
+    const height = world.offsetHeight * view.scale;
+    const spacing = 28 * view.scale;
+
+    canvas.style.width = `${width + view.margin * 2}px`;
+    canvas.style.height = `${height + view.margin * 2}px`;
+    canvas.style.backgroundSize = `${spacing}px ${spacing}px`;
+    canvas.style.backgroundPosition = `${view.margin}px ${view.margin}px`;
+    world.style.left = `${view.margin}px`;
+    world.style.top = `${view.margin}px`;
+    world.style.transform = `scale(${view.scale})`;
+
+    document.getElementById("zoom-level").textContent = `${Math.round(view.scale * 100)}%`;
+}
+
+/// The board point (in unscaled board pixels) currently at a point of the window
+function boardPoint(px, py) {
+    return {
+        x: (board.scrollLeft + px - view.margin) / view.scale,
+        y: (board.scrollTop + py - view.margin) / view.scale,
+    };
+}
+
+function scrollBoardPoint(point, px, py, behavior = "instant") {
+    board.scrollTo({
+        left: view.margin + point.x * view.scale - px,
+        top: view.margin + point.y * view.scale - py,
+        behavior,
+    });
+}
+
+function zoomAt(scale, clientX, clientY) {
+    const rect = boardRect();
+    const px = (clientX ?? rect.left + rect.width / 2) - rect.left;
+    const py = (clientY ?? rect.top + rect.height / 2) - rect.top;
+    const point = boardPoint(px, py);
+
+    view.scale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, scale));
+    layout();
+    scrollBoardPoint(point, px, py);
+}
+
+// Pinch events can arrive several times per frame, so zooming is applied once per frame
+let pendingZoom = null;
+
+function requestZoom(scale, clientX, clientY) {
+    const first = !pendingZoom;
+    pendingZoom = { scale, clientX, clientY };
+
+    if (first) {
+        requestAnimationFrame(() => {
+            const { scale, clientX, clientY } = pendingZoom;
+            pendingZoom = null;
+            zoomAt(scale, clientX, clientY);
+        });
+    }
+}
+
+const targetScale = () => pendingZoom?.scale ?? view.scale;
+
+function fitAll(behavior = "instant") {
+    const rect = boardRect();
+    const width = world.offsetWidth;
+    const height = world.offsetHeight;
+    const padding = 48;
+
+    view.scale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, Math.min((rect.width - padding * 2) / width, (rect.height - padding * 2) / height)));
+    layout();
+    scrollBoardPoint({ x: width / 2, y: height / 2 }, rect.width / 2, rect.height / 2, behavior);
+}
+
+function centerOn(cell) {
+    const rect = boardRect();
+    const center = {
+        x: cell.offsetLeft + cell.offsetWidth / 2,
+        y: cell.offsetTop + cell.offsetHeight / 2,
+    };
+
+    // Zoom in enough to see the screenshot when the board is zoomed far out
+    const readable = Math.min((rect.height * 0.8) / cell.offsetHeight, (rect.width * 0.8) / cell.offsetWidth);
+
+    if (view.scale < readable * 0.45) {
+        zoomAt(readable);
+    }
+
+    scrollBoardPoint(center, rect.width / 2, rect.height / 2, "smooth");
+}
+
+// MARK: Selection
+
+function select(row, column, move = true) {
+    if (!data.screens.length || !data.variants.length) return;
+
+    state.screen = (row + data.screens.length) % data.screens.length;
+    state.variant = (column + data.variants.length) % data.variants.length;
+
+    document.querySelectorAll(".cell.selected").forEach(cell => cell.classList.remove("selected"));
+    const cell = cells[state.screen][state.variant];
+    cell.classList.add("selected");
+
+    document.querySelectorAll(".column-title").forEach((title, index) => title.classList.toggle("active", index === state.variant));
+    document.querySelectorAll(".row-title").forEach((title, index) => title.classList.toggle("active", index === state.screen));
+
+    const variant = data.variants[state.variant];
+    const current = document.getElementById("current");
+    current.innerHTML = `<span class="name"></span> <span class="detail"></span>`;
+    current.querySelector(".name").textContent = `${prettyScreen(data.screens[state.screen])} · ${variant.device}`;
+    current.querySelector(".detail").textContent = variantDetail(variant);
+
+    if (state.focus) renderFocus();
+    else if (move) centerOn(cell);
+}
+
+function renderFocus() {
+    const screen = data.screens[state.screen];
+    const variant = data.variants[state.variant];
+    const src = imageFor(screen, variant);
+
+    const caption = document.getElementById("focus-caption");
+    caption.innerHTML = `<span class="screen"></span><span class="device"></span><span class="detail"></span><span class="position"></span>`;
+    caption.querySelector(".screen").textContent = prettyScreen(screen);
+    caption.querySelector(".device").textContent = variant.device;
+    caption.querySelector(".detail").textContent = variantDetail(variant);
+    caption.querySelector(".position").textContent =
+        `Screen ${state.screen + 1}/${data.screens.length} · Device ${state.variant + 1}/${data.variants.length} · Esc to close`;
+
+    const stage = document.getElementById("focus-stage");
+
+    if (src) {
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = `${prettyScreen(screen)}, ${variant.device}`;
+        stage.replaceChildren(img);
+    } else {
+        stage.replaceChildren(Object.assign(document.createElement("div"), { className: "missing", textContent: "Not captured" }));
+    }
+}
+
+function setFocus(open) {
+    state.focus = open;
+    document.getElementById("focus").classList.toggle("open", open);
+
+    if (open) renderFocus();
+    else select(state.screen, state.variant);
+}
+
+// MARK: Input
+
+function setupInput() {
+    document.getElementById("zoom-in").onclick = () => zoomAt(view.scale * 1.25);
+    document.getElementById("zoom-out").onclick = () => zoomAt(view.scale / 1.25);
+    document.getElementById("fit").onclick = () => fitAll("smooth");
+
+    // Pinch (or ⌘/Ctrl + scroll) zooms
+    // Two-finger scrolling is applied here instead of by the browser, which locks it to one axis at a time
+    board.addEventListener("wheel", event => {
+        event.preventDefault();
+
+        if (event.ctrlKey || event.metaKey) {
+            requestZoom(targetScale() * Math.exp(-event.deltaY / 120), event.clientX, event.clientY);
+            return;
+        }
+
+        const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? board.clientHeight : 1;
+        const horizontalOnly = event.shiftKey && !event.deltaX;
+
+        board.scrollBy({
+            left: (horizontalOnly ? event.deltaY : event.deltaX) * unit,
+            top: (horizontalOnly ? 0 : event.deltaY) * unit,
+            behavior: "instant",
+        });
+    }, { passive: false });
+
+    // Safari's native trackpad pinch
+    let gestureStart = 1;
+    board.addEventListener("gesturestart", event => { event.preventDefault(); gestureStart = view.scale; });
+    board.addEventListener("gesturechange", event => {
+        event.preventDefault();
+        requestZoom(gestureStart * event.scale, event.clientX, event.clientY);
+    });
+
+    // Drag to move, click to select, double click for full screen
+    let drag = null;
+
+    board.addEventListener("pointerdown", event => {
+        if (event.button !== 0 && event.button !== 1) return;
+        drag = { x: event.clientX, y: event.clientY, left: board.scrollLeft, top: board.scrollTop, moved: false, target: event.target, id: event.pointerId };
+    });
+
+    board.addEventListener("pointermove", event => {
+        if (!drag) return;
+        const dx = event.clientX - drag.x;
+        const dy = event.clientY - drag.y;
+
+        if (!drag.moved && Math.hypot(dx, dy) > 4) {
+            drag.moved = true;
+            board.setPointerCapture(drag.id);
+            board.classList.add("panning");
+        }
+
+        if (drag.moved) {
+            board.scrollLeft = drag.left - dx;
+            board.scrollTop = drag.top - dy;
+        }
+    });
+
+    const endDrag = () => {
+        if (!drag) return;
+        const cell = !drag.moved && drag.target.closest?.(".cell");
+        drag = null;
+        board.classList.remove("panning");
+        if (cell) select(Number(cell.dataset.row), Number(cell.dataset.column), false);
+    };
+
+    board.addEventListener("pointerup", endDrag);
+    board.addEventListener("pointercancel", endDrag);
+
+    board.addEventListener("dblclick", event => {
+        if (event.target.closest(".cell")) setFocus(true);
+    });
+
+    document.getElementById("focus").addEventListener("click", () => setFocus(false));
+
+    document.addEventListener("keydown", event => {
+        if (event.metaKey || event.ctrlKey || event.altKey) return;
+
+        switch (event.key) {
+            case "ArrowRight": select(state.screen, state.variant + 1); break;
+            case "ArrowLeft": select(state.screen, state.variant - 1); break;
+            case "ArrowDown": select(state.screen + 1, state.variant); break;
+            case "ArrowUp": select(state.screen - 1, state.variant); break;
+            case " ":
+            case "Enter": setFocus(!state.focus); break;
+            case "Escape": if (state.focus) setFocus(false); break;
+            case "+":
+            case "=": zoomAt(view.scale * 1.25); break;
+            case "-":
+            case "_": zoomAt(view.scale / 1.25); break;
+            case "0": if (!state.focus) fitAll("smooth"); break;
+            default: return;
+        }
+
+        event.preventDefault();
+    });
+
+    // Keep the middle of the window on the same spot when the window is resized
+    let lastRect = boardRect();
+
+    window.addEventListener("resize", () => {
+        const middle = boardPoint(lastRect.width / 2, lastRect.height / 2);
+        lastRect = boardRect();
+        layout();
+        scrollBoardPoint(middle, lastRect.width / 2, lastRect.height / 2);
+    });
+}
+
+build();
+setupInput();
+select(0, 0, false);
+fitAll();
+
+// Image widths are only known once they load, so fit again then unless the board was already moved
+let moved = false;
+
+for (const type of ["pointerdown", "wheel", "keydown"]) {
+    window.addEventListener(type, () => { moved = true; }, { once: true, capture: true });
+}
+
+Promise.all([...world.querySelectorAll("img")].map(img => img.decode().catch(() => {}))).then(() => {
+    if (!moved) fitAll();
+});
+</script>
+</body>
+</html>
