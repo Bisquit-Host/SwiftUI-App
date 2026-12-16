@@ -12,6 +12,7 @@ struct MyServiceCard: View {
     }
     
     @State private var alertRename = false
+    @State private var sheetChangePlan = false
     
     var body: some View {
         NavigationLink {
@@ -69,6 +70,15 @@ struct MyServiceCard: View {
                 alertRename = true
             }
             .disabled(cardVM.isRenaming)
+            
+            Button("Change plan", systemImage: "arrow.up.circle") {
+                sheetChangePlan = true
+            }
+            .disabled(service.state == .suspended || service.state == .deleted)
+        }
+        .sheet($sheetChangePlan) {
+            ServiceChangePlanSheet(service)
+                .environment(vm)
         }
         .alert("Rename service", isPresented: $alertRename) {
             TextField("New name", text: $cardVM.newName)

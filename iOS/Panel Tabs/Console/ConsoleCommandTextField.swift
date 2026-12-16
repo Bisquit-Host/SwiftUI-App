@@ -3,6 +3,7 @@ import ScrechKit
 struct ConsoleCommandTextField: View {
     @Environment(ConsoleVM.self) private var vm
     
+    var isFocused: FocusState<Bool>.Binding
     let onSubmit: () -> Void
     
     var body: some View {
@@ -12,12 +13,15 @@ struct ConsoleCommandTextField: View {
             .monospaced()
             .autocorrectionDisabled()
             .textInputAutocapitalization(.never)
+            .focused(isFocused)
             .onSubmit(onSubmit)
     }
 }
 
 #Preview {
-    ConsoleCommandTextField(onSubmit: {})
+    @Previewable @FocusState var isFocused: Bool
+    
+    ConsoleCommandTextField(isFocused: $isFocused, onSubmit: {})
         .darkSchemePreferred()
         .environment(ConsoleVM(""))
 }

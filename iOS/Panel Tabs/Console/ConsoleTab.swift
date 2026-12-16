@@ -7,6 +7,8 @@ struct ConsoleTab: View {
     @Environment(\.agentChatPresented) private var agentChatPresented
     @Environment(\.panelAIAgentEnabled) private var isAIAgentEnabled
     
+    @FocusState private var isCommandFocused: Bool
+    
     private let id: String
     
     init(_ id: String) {
@@ -17,26 +19,40 @@ struct ConsoleTab: View {
         @Bindable var vm = vm
         @Bindable var panelVM = panelVM
         
-        VStack(spacing: 0) {
-            ZStack {
-                Group {
-                    if store.consoleMessengerDesign {
-                        ConsoleMessengerView()
-                    } else {
-                        ConsoleView()
+        ZStack {
+            Group {
+                if store.consoleMessengerDesign {
+                    ConsoleMessengerView()
+                } else {
+                    ConsoleView()
+                }
+            }
+            .opacity(showsLoading ? 0 : 1)
+            
+            ProgressView()
+                .opacity(showsLoading ? 1 : 0)
+            
+            emptyView
+                .opacity(showsEmptyView ? 1 : 0)
+                .allowsHitTesting(showsEmptyView)
+        }
+        .scrollDismissesKeyboard(.interactively)
+        .contentShape(.rect)
+        .onTapGesture {
+            isCommandFocused = false
+        }
+        // Covers the loading and empty states, which have nothing to scroll
+        .gesture(
+            DragGesture(minimumDistance: 20)
+                .onEnded {
+                    if $0.translation.height > 0 {
+                        isCommandFocused = false
                     }
                 }
-                .opacity(showsLoading ? 0 : 1)
-                
-                ProgressView()
-                    .opacity(showsLoading ? 1 : 0)
-                
-                emptyView
-                    .opacity(showsEmptyView ? 1 : 0)
-                    .allowsHitTesting(showsEmptyView)
-            }
-            
-            ConsoleClassicInputBar(sendCommand: sendCommand)
+        )
+        // Console output scrolls beneath the floating input bar while the inset keeps the last line reachable
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            ConsoleClassicInputBar(isFocused: $isCommandFocused, sendCommand: sendCommand)
         }
         .task {
             vm.fontSize = store.consoleFontSize
