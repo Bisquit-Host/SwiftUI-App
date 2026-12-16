@@ -5,6 +5,7 @@ struct AgentChatView: View {
     @State private var composerPresentation = ChatComposerPresentationState()
     @FocusState private var isComposerFocused: Bool
     @State private var transcriptOverflows = false
+    @State private var composerHeight = 0.0
     @EnvironmentObject private var store: ValueStore
     @Environment(\.openURL) private var openURL
     private let showsDismissButton: Bool
@@ -34,7 +35,8 @@ struct AgentChatView: View {
             } else {
                 ScrollViewReader { proxy in
                     ScrollView {
-                        LazyVStack(alignment: .leading, spacing: 12) {
+                        // Eager on purpose: a lazy stack estimates the height of long, unrendered messages, which made the scroll indicator jump and resize while scrolling
+                        VStack(alignment: .leading, spacing: 12) {
                             ForEach(vm.transcript) { item in
                                 switch item {
                                 case .message(let message):
@@ -77,6 +79,7 @@ struct AgentChatView: View {
                         if isEmptyChat {
                             AgentChatEmptyView()
                                 .frame(maxWidth: .infinity, maxHeight: .infinity)
+                                .padding(.bottom, composerHeight)
                                 .contentShape(.rect)
                                 .onTapGesture {
                                     isComposerFocused = false
@@ -94,13 +97,10 @@ struct AgentChatView: View {
                     .onTapGesture {
                         isComposerFocused = false
                     }
-                    // Floats over the transcript instead of pushing it up
+                    // Messages scroll beneath the composer
+                    // A content margin instead of a safe area inset keeps the last message reachable without also cutting the scroll indicator short
+                    .contentMargins(.bottom, composerHeight, for: .scrollContent)
                     .overlay(alignment: .bottom) {
-                        AgentChatCommandMenu()
-                            .animation(store.bigAssAnimations ? .snappy : nil, value: vm.matchingCommands)
-                    }
-                    // Messages scroll beneath the composer while the inset keeps the last one reachable
-                    .safeAreaInset(edge: .bottom, spacing: 0) {
                         VStack(spacing: 0) {
                             if let issue = vm.codexIssue, vm.provider == .codex {
                                 AgentChatCodexIssueBanner(issue: issue)
@@ -108,6 +108,17 @@ struct AgentChatView: View {
 
                             ChatComposer(presentation: $composerPresentation, isFocused: $isComposerFocused)
                         }
+                        .onGeometryChange(for: Double.self) {
+                            $0.size.height
+                        } action: {
+                            composerHeight = $0
+                        }
+                    }
+                    // Floats over the transcript instead of pushing it up
+                    .overlay(alignment: .bottom) {
+                        AgentChatCommandMenu()
+                            .padding(.bottom, composerHeight)
+                            .animation(store.bigAssAnimations ? .snappy : nil, value: vm.matchingCommands)
                     }
                     .onScrollGeometryChange(for: Bool.self) {
                         $0.contentSize.height + $0.contentInsets.top + $0.contentInsets.bottom > $0.containerSize.height
