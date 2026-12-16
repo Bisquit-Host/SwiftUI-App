@@ -3,6 +3,7 @@ import Calagopus
 extension UserDefaults {
     func setServerAttributesArray(_ servers: [CalagopusServer], forKey key: String) {
         let encoder = JSONEncoder()
+        encoder.dateEncodingStrategy = .iso8601
         
         if let data = try? encoder.encode(servers) {
             set(data, forKey: key)
