@@ -8,6 +8,7 @@ struct VDSServiceDetailsToolbar: ViewModifier {
     @Binding var alertRename: Bool
     @Binding var sheetChangePassword: Bool
     @Binding var sheetReinstallOS: Bool
+    @Binding var sheetChangePlan: Bool
     @Binding var sheetSSHCredentials: Bool
     @Binding var sheetSSHLogs: Bool
     let serviceId: Int
@@ -42,6 +43,11 @@ struct VDSServiceDetailsToolbar: ViewModifier {
                             pendingName = vm.service?.name ?? ""
                             alertRename = true
                         }
+                        
+                        Button("Change plan", systemImage: "arrow.up.circle") {
+                            sheetChangePlan = true
+                        }
+                        .disabled(vm.service == nil || vm.isLoading || vm.changeablePackages.isEmpty)
                         
                         Divider()
                         

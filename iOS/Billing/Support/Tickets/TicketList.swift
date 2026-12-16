@@ -3,12 +3,14 @@ import SwiftUI
 struct TicketList: View {
     @Environment(TicketListVM.self) private var vm
     
+    @AppStorage("show_closed_tickets") private var showClosed = false
+    
     var body: some View {
         @Bindable var vm = vm
         
         List {
             Section {
-                Toggle("Show closed tickets", isOn: $vm.showClosed)
+                Toggle("Show closed tickets", isOn: $showClosed)
             }
             
             if !vm.tickets.isEmpty {
@@ -35,14 +37,14 @@ struct TicketList: View {
             }
         }
         .refreshable {
-            await vm.fetchTickets()
+            await fetchTickets()
         }
-        .task(id: vm.showClosed) {
-            await vm.fetchTickets()
+        .task(id: showClosed) {
+            await fetchTickets()
         }
         .task {
             for await _ in NotificationCenter.default.notifications(named: UIApplication.didBecomeActiveNotification) {
-                await vm.fetchTickets()
+                await fetchTickets()
             }
         }
         .alert("Too many open tickets", isPresented: $vm.alertTooManyTickets) {
@@ -56,6 +58,12 @@ struct TicketList: View {
                     .environment(vm)
             }
         }
+    }
+    
+    // The dashboard shares this VM and resets the filter, so the saved value is applied before every fetch
+    private func fetchTickets() async {
+        vm.showClosed = showClosed
+        await vm.fetchTickets()
     }
 }
 

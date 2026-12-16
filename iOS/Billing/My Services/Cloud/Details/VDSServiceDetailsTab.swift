@@ -15,6 +15,7 @@ struct VDSServiceDetailsTab: View {
     @State private var alertRename = false
     @State private var sheetChangePassword = false
     @State private var sheetReinstallOS = false
+    @State private var sheetChangePlan = false
     
     // SSH
     @State private var sheetSSHCredentials = false
@@ -77,6 +78,7 @@ struct VDSServiceDetailsTab: View {
             alertRename: $alertRename,
             sheetChangePassword: $sheetChangePassword,
             sheetReinstallOS: $sheetReinstallOS,
+            sheetChangePlan: $sheetChangePlan,
             sheetSSHCredentials: $sheetSSHCredentials,
             sheetSSHLogs: $sheetSSHLogs,
             serviceId: service.id
@@ -111,6 +113,12 @@ struct VDSServiceDetailsTab: View {
             }
             
             Button("Cancel", role: .cancel) {}
+        }
+        .sheet($sheetChangePlan) {
+            NavigationStack {
+                VDSUpgradeSection(service.id)
+            }
+            .environment(vm)
         }
         .sheet($sheetChangePassword) {
             NavigationStack {

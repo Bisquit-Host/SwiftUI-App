@@ -12,6 +12,7 @@ struct ServiceDetailsView<VM: ServiceDetailsVM & ServiceDetailsVMProtocol>: View
     
     @State private var pendingName = ""
     @State private var alertRename = false
+    @State private var sheetChangePlan = false
     
     private var subtitle: String {
         let package = vm.service?.packageInfo.name ?? service.packageName
@@ -54,11 +55,22 @@ struct ServiceDetailsView<VM: ServiceDetailsVM & ServiceDetailsVMProtocol>: View
                         Button("Rename", systemImage: "pencil") {
                             alertRename = true
                         }
+                        
+                        Button("Change plan", systemImage: "arrow.up.circle") {
+                            sheetChangePlan = true
+                        }
+                        .disabled(vm.service == nil || vm.isLoading || vm.changeablePackages.isEmpty)
                     } label: {
                         Image(systemName: "ellipsis")
                     }
                 }
             }
+        }
+        .sheet($sheetChangePlan) {
+            NavigationStack {
+                ServiceUpgradeSection<VM>()
+            }
+            .environment(vm)
         }
         .alert("Rename service", isPresented: $alertRename) {
             TextField("New name", text: $pendingName)
