@@ -26,10 +26,6 @@ struct WidgetLiveActivity: Widget {
                         .rounded()
                     
                     Spacer()
-                    
-                    Text(context.attributes.id)
-                        .footnote()
-                        .secondary()
                 }
                 .padding(.horizontal)
                 
@@ -51,13 +47,6 @@ struct WidgetLiveActivity: Widget {
                         .caption2(.bold, design: .rounded)
                         .lineLimit(1)
                         .padding(.leading, 5)
-                }
-                
-                DynamicIslandExpandedRegion(.trailing) {
-                    Text(context.attributes.id)
-                        .secondary()
-                        .caption2(design: .rounded)
-                        .padding(.trailing, 5)
                 }
                 
                 DynamicIslandExpandedRegion(.bottom) {
