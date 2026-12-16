@@ -4,27 +4,31 @@ struct TicketMessageComposer: View {
     @Binding var text: String
     @Binding var attachments: [PendingAttachment]
     var isSending: Bool
+    var isFocused: FocusState<Bool>.Binding
+    var placeholder: LocalizedStringKey = "Type here..."
     var onSend: () async -> Void
     
     var body: some View {
         VStack(spacing: 8) {
             TicketMessageComposerAttachments($attachments)
             
-            HStack(spacing: 12) {
+            HStack(spacing: 8) {
                 TicketMessageComposerPaperclip($attachments)
                 
-                TextField("Type here...", text: $text, axis: .vertical)
-                    .frame(height: 32)
-                    .padding(.horizontal, 8)
+                TextField(placeholder, text: $text, axis: .vertical)
+                    .focused(isFocused)
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 10)
+                    .frame(minHeight: 44)
 #if os(visionOS)
-                    .background(.thinMaterial, in: .rect(cornerRadius: 10))
+                    .background(.thinMaterial, in: .rect(cornerRadius: 22))
 #else
-                    .glassEffect()
+                    .glassEffect(in: .rect(cornerRadius: 22))
 #endif
                 
                 TicketMessageComposerSendButton(text: $text, attachments: $attachments, isSending: isSending, onSend: onSend)
             }
-            .padding(.horizontal, 12)
+            .padding(.horizontal, 8)
             .padding(.bottom, 8)
         }
         .padding(.top, 8)
@@ -34,7 +38,8 @@ struct TicketMessageComposer: View {
 #Preview {
     @Previewable @State var message = "Preview message"
     @Previewable @State var files: [PendingAttachment] = []
+    @Previewable @FocusState var isFocused: Bool
     
-    TicketMessageComposer(text: $message, attachments: $files, isSending: false) {}
+    TicketMessageComposer(text: $message, attachments: $files, isSending: false, isFocused: $isFocused) {}
         .darkSchemePreferred()
 }

@@ -16,18 +16,26 @@ struct TicketCard: View {
         Button {
             showsTicketDetails = true
         } label: {
-            VStack(alignment: .leading, spacing: 12) {
-                HStack {
+            HStack(spacing: 12) {
+                VStack(alignment: .leading, spacing: 12) {
                     Text(ticket.ticket.title)
                         .headline()
                         .lineLimit(2)
                     
-                    Spacer()
-                    
-                    TicketCardStatus(ticket.ticket.status)
+                    TicketCardLastMessage(ticket.lastMessage)
                 }
                 
-                TicketCardLastMessage(ticket.lastMessage)
+                Spacer(minLength: 0)
+                
+                VStack(alignment: .trailing, spacing: 6) {
+                    TicketCardStatus(ticket.ticket.status)
+                    
+                    if let lastMessage = ticket.lastMessage {
+                        Text(timeSinceISO(lastMessage.createdAt))
+                            .caption2()
+                            .foregroundStyle(.tertiary)
+                    }
+                }
             }
             .contentShape(.rect)
         }

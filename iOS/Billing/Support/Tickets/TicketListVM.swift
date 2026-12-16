@@ -1,4 +1,4 @@
-import Foundation
+import SwiftUI
 import BisquitoNet
 
 @Observable
@@ -53,7 +53,9 @@ final class TicketListVM {
         guard generation == fetchGeneration, includesClosedTickets == showClosed else { return }
         guard let fetchedTickets else { return }
         
-        tickets = fetchedTickets
+        withAnimation {
+            tickets = fetchedTickets
+        }
     }
     
     func createTicket(_ title: String, message: String, attachments: [PendingAttachment], requiresMessage: Bool = true) async -> Int? {

@@ -16,16 +16,8 @@ struct TicketCardLastMessage: View {
                 TicketCardAvatar(last.user)
                 
                 VStack(alignment: .leading, spacing: 4) {
-                    HStack {
-                        Text(last.user.name)
-                            .subheadline(.medium)
-                        
-                        Spacer()
-                        
-                        Text(timeSinceISO(last.createdAt))
-                            .caption2()
-                            .foregroundStyle(.tertiary)
-                    }
+                    Text(last.user.name)
+                        .subheadline(.medium)
                     
                     Text(text.isEmpty ? String(localized: "Attachment") : text)
                         .subheadline()
