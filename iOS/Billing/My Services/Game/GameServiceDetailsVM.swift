@@ -67,6 +67,30 @@ final class GameServiceDetailsVM {
         }
     }
     
+    func panelServerID(_ serviceId: Int) async -> String? {
+        do {
+            _ = try await PanelSessionCoordinator.shared.credential()
+        } catch {
+            SystemAlert.error("Failed to open the panel", subtitle: error.localizedDescription)
+            return nil
+        }
+        
+        guard let accessToken = accessToken() else { return nil }
+        
+        guard let link: BillingPanelLink = await gameServicePanelLinkAPI(
+            serviceId: serviceId,
+            accessToken: accessToken,
+            onBillingError: SystemAlert.error
+        ) else { return nil }
+        
+        guard let serverID = link.serverID else {
+            SystemAlert.error("Server not found on the panel")
+            return nil
+        }
+        
+        return serverID
+    }
+    
     func changeAutorenew(_ enabled: Bool, serviceId: Int) async {
         guard let accessToken = accessToken() else { return }
         
