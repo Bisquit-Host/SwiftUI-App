@@ -88,6 +88,7 @@ struct BackupCard: View {
             }
             .foregroundStyle(.foreground)
         }
+        .accessibilityIdentifier("backupCard")
         .safariCover($cardVM.showSafari, url: cardVM.url)
         .sheet($sheetDetails) {
             NavigationStack {

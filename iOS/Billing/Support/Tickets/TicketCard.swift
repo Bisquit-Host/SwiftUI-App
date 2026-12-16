@@ -32,6 +32,7 @@ struct TicketCard: View {
             .contentShape(.rect)
         }
         .buttonStyle(.plain)
+        .accessibilityIdentifier("ticketCard")
         .navigationDestination(isPresented: $showsTicketDetails) {
             TicketDetails(ticket.ticket)
         }

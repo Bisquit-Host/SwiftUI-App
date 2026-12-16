@@ -100,10 +100,19 @@
         position: relative;
         flex: 1;
         overflow: scroll;
-        background: var(--board);
         cursor: grab;
         scrollbar-width: none;
         overscroll-behavior: none;
+        background: var(--board);
+    }
+
+    /* The dot grid is drawn by script: CSS rounds a repeating background's tile size to whole pixels, so its dots drifted
+       away from the screenshots. It sits inside the same scaled layer as the screenshots, so scrolling and pinching
+       can only ever move both together */
+    .dots {
+        position: absolute;
+        z-index: -1;
+        pointer-events: none;
     }
 
     .board::-webkit-scrollbar { display: none; }
@@ -111,13 +120,15 @@
 
     .canvas {
         position: relative;
-        background-image: radial-gradient(var(--dot) 1.5px, transparent 1.5px);
     }
 
     .world {
         position: absolute;
         transform-origin: 0 0;
     }
+
+    /* While pinching, the already drawn board is only moved on the GPU */
+    .world.zooming { will-change: transform; }
 
     /* Each screen is one block: its devices are arranged by LAYOUT, screens are stacked below each other */
     .screens {
@@ -146,6 +157,26 @@
     .layout-columns { display: flex; align-items: flex-end; gap: 56px; }
     .layout-column { display: flex; flex-direction: column; gap: 44px; }
     .layout-row { display: flex; align-items: flex-end; gap: 40px; }
+
+    .filter { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; }
+
+    .filter select {
+        padding: 4px 8px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: var(--bg);
+        color: var(--text);
+        font: inherit;
+        font-size: 13px;
+    }
+
+    /* One device mode: every screen on the same device, in a grid */
+    .device-grid {
+        display: grid;
+        gap: 70px 48px;
+        align-items: end;
+        width: max-content;
+    }
 
     .caption { margin: 0 0 14px 4px; white-space: nowrap; }
     .caption .device-name { font-size: 20px; font-weight: 600; }
@@ -275,9 +306,13 @@
     <h1>Bisquit screenshots</h1>
     <span class="date" id="date"></span>
     <span class="current" id="current"></span>
+    <label class="filter">
+        <span>Show</span>
+        <select id="device-filter" aria-label="Devices to show"></select>
+    </label>
     <div class="keys">
-        <span><kbd>←</kbd> <kbd>→</kbd> device</span>
-        <span><kbd>↑</kbd> <kbd>↓</kbd> screen</span>
+        <span id="keys-arrows"></span>
+        <span><kbd>D</kbd> only this device</span>
         <span><kbd>Space</kbd> full screen</span>
         <span>drag or scroll to move</span>
         <span>pinch or <kbd>+</kbd> <kbd>−</kbd> zoom</span>
@@ -296,6 +331,7 @@
 <div class="board" id="board">
     <div class="canvas" id="canvas">
         <div class="world" id="world">
+            <canvas class="dots" id="dots"></canvas>
             <div class="screens" id="screens"></div>
         </div>
     </div>
@@ -323,13 +359,15 @@ const LAYOUT = [
     [["iPad Pro 13-inch (M5)"]],
 ];
 
-const state = { screen: 0, variant: 0, focus: false };
+// only: index of the one variant shown in one device mode, null shows every device
+const state = { screen: 0, variant: 0, focus: false, only: null };
 const view = { scale: 1, margin: 0 };
 const cells = [];
 
 const board = document.getElementById("board");
 const canvas = document.getElementById("canvas");
 const world = document.getElementById("world");
+const dots = document.getElementById("dots");
 
 const prettyScreen = name => name.replace(/-/g, " ").replace(/^./, c => c.toUpperCase());
 const variantDetail = v => [v.pose, v.appearance].filter(Boolean).join(" · ");
@@ -394,6 +432,8 @@ function makeDevice(frame, screen, variant, src) {
 
 // MARK: Build
 
+let columns = [];
+
 function build() {
     document.getElementById("date").textContent = data.date;
 
@@ -403,12 +443,69 @@ function build() {
         return div;
     }));
 
-    const columns = arrangeVariants();
+    columns = arrangeVariants();
     // Arrow keys follow the arrangement: left to right, then top to bottom
     data.variants = columns.flat(2);
 
-    const container = document.getElementById("screens");
+    const filter = document.getElementById("device-filter");
+    filter.append(new Option("All devices", ""));
+    data.variants.forEach((variant, index) => filter.append(new Option(`${variant.device} · ${variantDetail(variant)}`, index)));
+    filter.addEventListener("change", () => {
+        setOnly(filter.value === "" ? null : Number(filter.value));
+        // Hand the arrow keys back to the board
+        filter.blur();
+    });
 
+    // #device=<variant id> opens straight into one device mode
+    const hashed = new URLSearchParams(location.hash.slice(1)).get("device");
+    const index = data.variants.findIndex(variant => variant.id === hashed);
+
+    if (index >= 0) {
+        state.only = index;
+        state.variant = index;
+    }
+
+    renderBoard();
+}
+
+function renderBoard() {
+    const container = document.getElementById("screens");
+    container.replaceChildren();
+    cells.length = 0;
+
+    document.getElementById("device-filter").value = state.only ?? "";
+    document.getElementById("keys-arrows").innerHTML = state.only === null
+        ? "<kbd>←</kbd> <kbd>→</kbd> device <kbd>↑</kbd> <kbd>↓</kbd> screen"
+        : "<kbd>←</kbd> <kbd>→</kbd> screen <kbd>↑</kbd> <kbd>↓</kbd> device <kbd>Esc</kbd> all devices";
+
+    if (state.only !== null) {
+        renderOneDevice(container, data.variants[state.only]);
+    } else {
+        renderAllDevices(container);
+    }
+}
+
+function renderOneDevice(container, variant) {
+    const grid = document.createElement("div");
+    grid.className = "device-grid";
+
+    // Roughly as wide as a laptop screen: more columns for tall devices, fewer for wide ones
+    const frame = data.frames?.[variant.id];
+    const aspect = frame ? frame.height / frame.width : 2;
+    const count = data.screens.length;
+    grid.style.gridTemplateColumns = `repeat(${Math.max(1, Math.min(count, Math.ceil(Math.sqrt(count * 1.6 * aspect))))}, max-content)`;
+
+    data.screens.forEach((screen, row) => {
+        const cell = makeCell(screen, variant, row, state.only, prettyScreen(screen), "");
+        cells[row] = [];
+        cells[row][state.only] = cell;
+        grid.append(cell);
+    });
+
+    container.append(grid);
+}
+
+function renderAllDevices(container) {
     data.screens.forEach((screen, row) => {
         const screenRow = document.createElement("div");
         screenRow.className = "screen-row";
@@ -430,8 +527,9 @@ function build() {
                 rowElement.className = "layout-row";
 
                 for (const variant of rowVariants) {
-                    const cell = makeCell(screen, variant, row, data.variants.indexOf(variant));
-                    cells[row][Number(cell.dataset.column)] = cell;
+                    const index = data.variants.indexOf(variant);
+                    const cell = makeCell(screen, variant, row, index, variant.device, variantDetail(variant));
+                    cells[row][index] = cell;
                     rowElement.append(cell);
                 }
 
@@ -448,6 +546,30 @@ function build() {
     if (!data.screens.length) {
         container.append(Object.assign(document.createElement("div"), { className: "row-title", textContent: "No screenshots were captured" }));
     }
+}
+
+/// Switches between every device (null) and one device mode
+function setOnly(index) {
+    state.only = index;
+    if (index !== null) state.variant = index;
+
+    // Some browsers refuse history changes on file:// pages, the hash is only a convenience for reopening
+    const hash = index === null ? "" : `#device=${data.variants[index].id}`;
+
+    try {
+        history.replaceState(null, "", hash || location.pathname);
+    } catch {
+        try { location.hash = hash; } catch {}
+    }
+    renderBoard();
+    select(state.screen, state.variant, false);
+    layout();
+    fitAll();
+    whenImagesLoad(() => fitAll());
+}
+
+function whenImagesLoad(callback) {
+    Promise.all([...world.querySelectorAll("img")].map(img => img.decode().catch(() => {}))).then(callback);
 }
 
 /// Groups the captured variants into LAYOUT's columns and rows
@@ -471,7 +593,7 @@ function arrangeVariants() {
     return columns.filter(column => column.length);
 }
 
-function makeCell(screen, variant, row, column) {
+function makeCell(screen, variant, row, column, title, detail) {
     const cell = document.createElement("div");
     cell.className = "cell";
     cell.dataset.row = row;
@@ -480,8 +602,8 @@ function makeCell(screen, variant, row, column) {
     const caption = document.createElement("div");
     caption.className = "caption";
     caption.innerHTML = `<div class="device-name"></div><div class="detail"></div>`;
-    caption.querySelector(".device-name").textContent = variant.device;
-    caption.querySelector(".detail").textContent = variantDetail(variant);
+    caption.querySelector(".device-name").textContent = title;
+    caption.querySelector(".detail").textContent = detail;
     cell.append(caption);
 
     const frame = data.frames?.[variant.id];
@@ -501,6 +623,7 @@ const boardRect = () => board.getBoundingClientRect();
 
 /// An element's box in unscaled board pixels
 function worldBox(element) {
+    commitZoom();
     const origin = world.getBoundingClientRect();
     const rect = element.getBoundingClientRect();
 
@@ -521,18 +644,106 @@ function layout() {
 
     const width = world.offsetWidth * view.scale;
     const height = world.offsetHeight * view.scale;
-    const spacing = 28 * view.scale;
 
     canvas.style.width = `${width + view.margin * 2}px`;
     canvas.style.height = `${height + view.margin * 2}px`;
-    canvas.style.backgroundSize = `${spacing}px ${spacing}px`;
-    canvas.style.backgroundPosition = `${view.margin}px ${view.margin}px`;
     world.style.left = `${view.margin}px`;
     world.style.top = `${view.margin}px`;
     world.style.transform = `scale(${view.scale})`;
 
     document.getElementById("zoom-level").textContent = `${Math.round(view.scale * 100)}%`;
     scheduleResolutionUpdate();
+    // Redrawn once the board is scrolled to its new spot
+    dotsArea.scale = 0;
+}
+
+// MARK: Dot grid
+
+const DOT_SPACING = 28;
+const DOT_RADIUS = 1.5;
+// How far the dots reach past each edge of the window, as a share of its size
+const DOT_OVERSCAN = 0.5;
+// Where the dots were last drawn, in unscaled board pixels, and at which zoom
+const dotsArea = { x: 0, y: 0, width: 0, height: 0, scale: 0 };
+
+/// The spacing between drawn dots in board pixels: when zoomed far out, every other dot is skipped as often as needed to keep them apart
+function dotSpacing(scale) {
+    let spacing = DOT_SPACING;
+    while (spacing * scale < 10) spacing *= 2;
+    return spacing;
+}
+
+/// The visible part of the board in unscaled board pixels
+function visibleArea() {
+    const rect = boardRect();
+
+    return {
+        x: (board.scrollLeft - view.margin) / view.scale,
+        y: (board.scrollTop - view.margin) / view.scale,
+        width: rect.width / view.scale,
+        height: rect.height / view.scale,
+    };
+}
+
+/// Redraws the dots only once the window gets close to the edge of the drawn area
+function requestDots() {
+    if (live.active) return;
+
+    const visible = visibleArea();
+    const slackX = visible.width * DOT_OVERSCAN * 0.5;
+    const slackY = visible.height * DOT_OVERSCAN * 0.5;
+
+    const covered = dotsArea.scale === view.scale
+        && visible.x - dotsArea.x >= slackX
+        && visible.y - dotsArea.y >= slackY
+        && dotsArea.x + dotsArea.width - (visible.x + visible.width) >= slackX
+        && dotsArea.y + dotsArea.height - (visible.y + visible.height) >= slackY;
+
+    if (!covered) drawDots();
+}
+
+/// Draws a dot at every multiple of the spacing around the visible part of the board, sized for the current zoom
+function drawDots() {
+    const visible = visibleArea();
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    const scale = view.scale;
+    const spacing = dotSpacing(scale);
+
+    // Snapped to the dot spacing, so the canvas edges fall between dots
+    const x = Math.floor((visible.x - visible.width * DOT_OVERSCAN) / spacing) * spacing;
+    const y = Math.floor((visible.y - visible.height * DOT_OVERSCAN) / spacing) * spacing;
+    const width = Math.ceil(visible.width * (1 + DOT_OVERSCAN * 2) / spacing + 1) * spacing;
+    const height = Math.ceil(visible.height * (1 + DOT_OVERSCAN * 2) / spacing + 1) * spacing;
+    Object.assign(dotsArea, { x, y, width, height, scale });
+
+    Object.assign(dots.style, { left: `${x}px`, top: `${y}px`, width: `${width}px`, height: `${height}px` });
+
+    // One canvas pixel per screen pixel at the current zoom
+    const pixels = ratio * scale;
+    const pixelWidth = Math.round(width * pixels);
+    const pixelHeight = Math.round(height * pixels);
+
+    if (dots.width !== pixelWidth || dots.height !== pixelHeight) {
+        dots.width = pixelWidth;
+        dots.height = pixelHeight;
+    }
+
+    const context = dots.getContext("2d");
+    context.setTransform(pixelWidth / width, 0, 0, pixelHeight / height, 0, 0);
+    context.clearRect(0, 0, width, height);
+    context.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--dot");
+    context.beginPath();
+
+    const radius = DOT_RADIUS / scale;
+
+    for (let dy = 0; dy <= height; dy += spacing) {
+        for (let dx = 0; dx <= width; dx += spacing) {
+            context.moveTo(dx + radius, dy);
+            context.arc(dx, dy, radius, 0, Math.PI * 2);
+        }
+    }
+
+    context.fill();
 }
 
 /// Uses the full screenshots only once the previews would be visibly blurry, so moving around stays light
@@ -547,13 +758,26 @@ function scheduleResolutionUpdate() {
         for (const img of world.querySelectorAll(".screen img")) {
             const needed = img.parentElement.offsetHeight * view.scale * ratio;
             const wanted = needed > THUMBNAIL_HEIGHT * 1.1 ? img.dataset.full : img.dataset.thumbnail;
-            if (img.src !== wanted) img.src = wanted;
+            if (img.src !== wanted && img.dataset.wanted !== wanted) swapImage(img, wanted);
         }
     }, 200);
 }
 
+/// Decodes the new resolution off screen first, so a screenshot never shows up half drawn while it's being swapped
+function swapImage(img, src) {
+    img.dataset.wanted = src;
+    const loader = new Image();
+    loader.src = src;
+
+    loader.decode().catch(() => {}).then(() => {
+        if (img.dataset.wanted === src) img.src = src;
+    });
+}
+
 /// The board point (in unscaled board pixels) currently at a point of the window
 function boardPoint(px, py) {
+    commitZoom();
+
     return {
         x: (board.scrollLeft + px - view.margin) / view.scale,
         y: (board.scrollTop + py - view.margin) / view.scale,
@@ -566,9 +790,11 @@ function scrollBoardPoint(point, px, py, behavior = "instant") {
         top: view.margin + point.y * view.scale - py,
         behavior,
     });
+    requestDots();
 }
 
 function zoomAt(scale, clientX, clientY) {
+    commitZoom();
     const rect = boardRect();
     const px = (clientX ?? rect.left + rect.width / 2) - rect.left;
     const py = (clientY ?? rect.top + rect.height / 2) - rect.top;
@@ -579,25 +805,73 @@ function zoomAt(scale, clientX, clientY) {
     scrollBoardPoint(point, px, py);
 }
 
-// Pinch events can arrive several times per frame, so zooming is applied once per frame
-let pendingZoom = null;
+// Rebuilding the layout on every pinch step re-rasterises the whole board, which can't keep up at 120 Hz
+// Instead, a pinch only scales and moves the board already drawn on the GPU, and the real layout is rebuilt once the pinch pauses
+const live = { active: false, scale: 1, x: 0, y: 0 };
+let liveFrame = 0;
+let liveTimer = null;
 
-function requestZoom(scale, clientX, clientY) {
-    const first = !pendingZoom;
-    pendingZoom = { scale, clientX, clientY };
+const clampScale = scale => Math.min(MAX_SCALE, Math.max(MIN_SCALE, scale));
 
-    if (first) {
-        requestAnimationFrame(() => {
-            const { scale, clientX, clientY } = pendingZoom;
-            pendingZoom = null;
-            zoomAt(scale, clientX, clientY);
-        });
-    }
+/// The board point under a point of the window while a pinch is in progress
+function livePoint(px, py) {
+    return {
+        x: (board.scrollLeft + px - view.margin - live.x) / live.scale,
+        y: (board.scrollTop + py - view.margin - live.y) / live.scale,
+    };
 }
 
-const targetScale = () => pendingZoom?.scale ?? view.scale;
+function requestZoom(scale, clientX, clientY) {
+    const rect = boardRect();
+    const px = clientX - rect.left;
+    const py = clientY - rect.top;
+
+    if (!live.active) {
+        Object.assign(live, { active: true, scale: view.scale, x: 0, y: 0 });
+        world.classList.add("zooming");
+    }
+
+    // Keep the board point under the cursor in place
+    const point = livePoint(px, py);
+    live.scale = clampScale(scale);
+    live.x = board.scrollLeft + px - view.margin - point.x * live.scale;
+    live.y = board.scrollTop + py - view.margin - point.y * live.scale;
+
+    if (!liveFrame) liveFrame = requestAnimationFrame(drawLiveZoom);
+    clearTimeout(liveTimer);
+    liveTimer = setTimeout(commitZoom, 160);
+}
+
+function drawLiveZoom() {
+    liveFrame = 0;
+    if (!live.active) return;
+
+    world.style.transform = `translate(${live.x}px, ${live.y}px) scale(${live.scale})`;
+    document.getElementById("zoom-level").textContent = `${Math.round(live.scale * 100)}%`;
+}
+
+/// Turns the pinch preview into the real layout, keeping the same spot in the middle of the window
+function commitZoom() {
+    if (!live.active) return;
+
+    clearTimeout(liveTimer);
+    cancelAnimationFrame(liveFrame);
+    liveFrame = 0;
+
+    const rect = boardRect();
+    const middle = livePoint(rect.width / 2, rect.height / 2);
+
+    live.active = false;
+    view.scale = live.scale;
+    world.classList.remove("zooming");
+    layout();
+    scrollBoardPoint(middle, rect.width / 2, rect.height / 2);
+}
+
+const targetScale = () => live.active ? live.scale : view.scale;
 
 function fitAll(behavior = "instant") {
+    commitZoom();
     const rect = boardRect();
     const width = world.offsetWidth;
     const height = world.offsetHeight;
@@ -694,9 +968,17 @@ function setFocus(open) {
 
 // MARK: Input
 
+/// In one device mode, moves to the next or previous device on the same screen
+function switchDevice(step) {
+    const count = data.variants.length;
+    setOnly(((state.only ?? state.variant) + step + count) % count);
+}
+
+let pinching = false;
+
 function setupInput() {
-    document.getElementById("zoom-in").onclick = () => zoomAt(view.scale * 1.25);
-    document.getElementById("zoom-out").onclick = () => zoomAt(view.scale / 1.25);
+    document.getElementById("zoom-in").onclick = () => zoomAt(targetScale() * 1.25);
+    document.getElementById("zoom-out").onclick = () => zoomAt(targetScale() / 1.25);
     document.getElementById("fit").onclick = () => fitAll("smooth");
     document.getElementById("real-size").onclick = showRealSize;
 
@@ -706,6 +988,8 @@ function setupInput() {
         event.preventDefault();
 
         if (event.ctrlKey || event.metaKey) {
+            // Safari reports a pinch as gesture events, so a zoom wheel event during one would apply it twice
+            if (pinching) return;
             requestZoom(targetScale() * Math.exp(-event.deltaY / 120), event.clientX, event.clientY);
             return;
         }
@@ -722,11 +1006,14 @@ function setupInput() {
 
     // Safari's native trackpad pinch
     let gestureStart = 1;
-    board.addEventListener("gesturestart", event => { event.preventDefault(); gestureStart = view.scale; });
+    board.addEventListener("gesturestart", event => { event.preventDefault(); pinching = true; gestureStart = targetScale(); });
     board.addEventListener("gesturechange", event => {
         event.preventDefault();
         requestZoom(gestureStart * event.scale, event.clientX, event.clientY);
     });
+    board.addEventListener("gestureend", event => { event.preventDefault(); pinching = false; commitZoom(); });
+
+    board.addEventListener("scroll", requestDots, { passive: true });
 
     // Drag to move, click to select, double click for full screen
     let drag = null;
@@ -771,20 +1058,25 @@ function setupInput() {
     document.getElementById("focus").addEventListener("click", () => setFocus(false));
 
     document.addEventListener("keydown", event => {
-        if (event.metaKey || event.ctrlKey || event.altKey) return;
+        if (event.metaKey || event.ctrlKey || event.altKey || event.target.tagName === "SELECT") return;
 
         switch (event.key) {
-            case "ArrowRight": select(state.screen, state.variant + 1); break;
-            case "ArrowLeft": select(state.screen, state.variant - 1); break;
-            case "ArrowDown": select(state.screen + 1, state.variant); break;
-            case "ArrowUp": select(state.screen - 1, state.variant); break;
+            case "ArrowRight": state.only === null ? select(state.screen, state.variant + 1) : select(state.screen + 1, state.variant); break;
+            case "ArrowLeft": state.only === null ? select(state.screen, state.variant - 1) : select(state.screen - 1, state.variant); break;
+            case "ArrowDown": state.only === null ? select(state.screen + 1, state.variant) : switchDevice(1); break;
+            case "ArrowUp": state.only === null ? select(state.screen - 1, state.variant) : switchDevice(-1); break;
+            case "d":
+            case "D": if (!state.focus) setOnly(state.only === null ? state.variant : null); break;
             case " ":
             case "Enter": setFocus(!state.focus); break;
-            case "Escape": if (state.focus) setFocus(false); break;
+            case "Escape":
+                if (state.focus) setFocus(false);
+                else if (state.only !== null) setOnly(null);
+                break;
             case "+":
-            case "=": zoomAt(view.scale * 1.25); break;
+            case "=": zoomAt(targetScale() * 1.25); break;
             case "-":
-            case "_": zoomAt(view.scale / 1.25); break;
+            case "_": zoomAt(targetScale() / 1.25); break;
             case "0": if (!state.focus) fitAll("smooth"); break;
             case "1": if (!state.focus) showRealSize(); break;
             default: return;
@@ -797,6 +1089,7 @@ function setupInput() {
     let lastRect = boardRect();
 
     window.addEventListener("resize", () => {
+        commitZoom();
         const middle = boardPoint(lastRect.width / 2, lastRect.height / 2);
         lastRect = boardRect();
         layout();
@@ -806,7 +1099,7 @@ function setupInput() {
 
 build();
 setupInput();
-select(0, 0, false);
+select(0, state.variant, false);
 fitAll();
 
 // Image widths are only known once they load, so fit again then unless the board was already moved
@@ -816,7 +1109,7 @@ for (const type of ["pointerdown", "wheel", "keydown"]) {
     window.addEventListener(type, () => { moved = true; }, { once: true, capture: true });
 }
 
-Promise.all([...world.querySelectorAll("img")].map(img => img.decode().catch(() => {}))).then(() => {
+whenImagesLoad(() => {
     if (!moved) fitAll();
 });
 </script>
