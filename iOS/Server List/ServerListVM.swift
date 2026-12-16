@@ -31,16 +31,21 @@ final class ServerListVM {
         }
     }
     
-    /// Loads server list array from UserDefaults
+    /// Shared with the Spotlight Preview extension
+    private var serverCache: UserDefaults {
+        UserDefaults(suiteName: "group.Bisquit-host") ?? .standard
+    }
+    
+    /// Loads server list array from the app group
     func loadCachedServers() {
-        if let loadedServers = UserDefaults.standard.serverAttributesArray(forKey: "servers") {
+        if let loadedServers = serverCache.serverAttributesArray(forKey: "servers") {
             servers = loadedServers
         }
     }
     
-    /// Saves server list array to UserDefaults
+    /// Saves server list array to the app group
     private func cacheServers() {
-        UserDefaults.standard.setServerAttributesArray(servers, forKey: "servers")
+        serverCache.setServerAttributesArray(servers, forKey: "servers")
     }
     
     func fetchServers(_ isAdmin: Bool = false, searchPrompt: String? = nil) async {

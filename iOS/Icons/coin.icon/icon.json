@@ -13,7 +13,7 @@
           "fill" : {
             "solid" : "srgb:0.00000,0.27740,1.00000,1.00000"
           },
-          "image-name" : "Glasscoin.png",
+          "image-name" : "Glasscoin.heic",
           "name" : "Glasscoin",
           "opacity" : 0.28,
           "position" : {
@@ -27,7 +27,7 @@
         {
           "blend-mode" : "lighten",
           "fill" : "automatic",
-          "image-name" : "Glasscoin.png",
+          "image-name" : "Glasscoin.heic",
           "name" : "Glasscoin",
           "opacity" : 0.92,
           "position" : {
