@@ -18,7 +18,9 @@ struct TicketDetails: View {
         TicketMessageList($selectedMedia) {
             isComposerFocused = false
         }
+#if !os(visionOS)
         .scrollDismissesKeyboard(.interactively)
+#endif
         .onTapGesture {
             isComposerFocused = false
         }

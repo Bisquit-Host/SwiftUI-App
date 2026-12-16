@@ -31,7 +31,9 @@ struct AgentChatCodexIssueBanner: View {
         }
         .padding(12)
         // Glass keeps the banner legible while messages scroll beneath it
+#if !os(visionOS)
         .glassEffect(.regular.tint(.yellow.opacity(0.12)), in: .rect(cornerRadius: 14))
+#endif
         .padding(.horizontal)
     }
 }

@@ -71,7 +71,9 @@ struct AgentChatView: View {
                         }
                         .padding()
                     }
+#if !os(visionOS)
                     .scrollDismissesKeyboard(.interactively)
+#endif
                     // The same scroll view stays in place once the first message arrives; swapping it in then left it with a stale top inset that shifted the transcript on the next tap
                     // Disabled scrolling also keeps an empty chat from being pulled to refresh
                     .scrollDisabled(isEmptyChat)
