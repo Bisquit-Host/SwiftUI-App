@@ -10,7 +10,7 @@ struct UsageSample: Identifiable, Equatable {
 
 @Observable
 final class PanelVM {
-    private let id: String
+    let id: String
     
     init(_ id: String) {
         self.id = id

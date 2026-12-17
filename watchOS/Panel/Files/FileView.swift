@@ -30,11 +30,12 @@ struct FileView: View {
                     VideoFile(id, name: name, at: root + "/")
                     
                 } else {
-                    ContentUnavailableView(
-                        "Warning",
-                        systemImage: "exclamationmark.triangle",
-                        description: Text("Unable to view the contents of \(name)")
-                    )
+                    ContentUnavailableView {
+                        Label("Unsupported file", systemImage: unsupportedFileIcon)
+                            .foregroundStyle(.yellow)
+                    } description: {
+                        Text("Unable to view the contents of \(name)")
+                    }
                 }
             } label: {
                 FileNameAndIcon(file)
@@ -42,6 +43,14 @@ struct FileView: View {
             }
         }
         .listRowInsets(.init(top: 0, leading: 8, bottom: 0, trailing: 8))
+    }
+    
+    private var unsupportedFileIcon: String {
+        if #available(watchOS 11, *) {
+            "document.fill"
+        } else {
+            "doc.fill"
+        }
     }
 }
 

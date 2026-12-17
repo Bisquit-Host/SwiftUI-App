@@ -12,7 +12,6 @@ final class BackupVM {
     var backups: [CalagopusServerBackup] = []
     private(set) var backupGroups: [CalagopusServerBackupGroup] = []
     private(set) var deletingBackupIDs: Set<String> = []
-    var textCreateBackup = ""
     var textRenameBackup = ""
     var selectedBackupGroupID: String?
     var alertCreateBackup = false
@@ -98,7 +97,7 @@ final class BackupVM {
     
     func createBackup() async {
         do {
-            let backupName = textCreateBackup.isEmpty ? "Backup at \(dateAndTime)" : textCreateBackup
+            let backupName = "Backup at \(dateAndTime)"
             let backup = try await CalagopusNet.client().createBackup(
                 server: id,
                 name: backupName,
@@ -108,8 +107,6 @@ final class BackupVM {
         } catch {
             SystemAlert.error(error)
         }
-        
-        textCreateBackup = ""
     }
     
     func deleteBackup(_ uuid: String) async {
