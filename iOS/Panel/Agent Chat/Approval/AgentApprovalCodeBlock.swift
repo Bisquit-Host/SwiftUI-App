@@ -28,7 +28,7 @@ struct AgentApprovalCodeBlock: View {
                     isExpanded.toggle()
                 }
                 .caption()
-                .foregroundStyle(.secondary)
+                .secondary()
                 .padding(8)
             }
         }

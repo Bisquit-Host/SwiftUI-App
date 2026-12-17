@@ -26,7 +26,7 @@ struct AgentPendingApprovalView: View {
                     Text(server)
                         .caption2()
                         .monospaced()
-                        .foregroundStyle(.secondary)
+                        .secondary()
                         .lineLimit(1)
                 }
             }
@@ -34,7 +34,7 @@ struct AgentPendingApprovalView: View {
             if !approval.displaySummary.isEmpty {
                 Text(AgentChatInlineCode.attributed(approval.displaySummary))
                     .subheadline()
-                    .foregroundStyle(.secondary)
+                    .secondary()
             }
             
             AgentApprovalArgumentsView(approval: approval)

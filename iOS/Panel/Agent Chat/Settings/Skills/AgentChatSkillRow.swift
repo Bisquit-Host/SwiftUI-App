@@ -19,7 +19,7 @@ struct AgentChatSkillRow: View {
             
             Text(skill.description.isEmpty ? skill.instructions : skill.description)
                 .footnote()
-                .foregroundStyle(.secondary)
+                .secondary()
                 .lineLimit(2)
         }
     }

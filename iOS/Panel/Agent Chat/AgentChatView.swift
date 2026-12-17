@@ -52,7 +52,7 @@ struct AgentChatView: View {
                             if vm.isCompacting {
                                 Label("Summarizing the conversation", systemImage: "arrow.down.right.and.arrow.up.left")
                                     .subheadline()
-                                    .foregroundStyle(.secondary)
+                                    .secondary()
                                     .symbolEffect(.pulse)
                             }
                         

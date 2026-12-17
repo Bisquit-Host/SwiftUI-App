@@ -69,7 +69,7 @@ struct TopupProviderList: View {
                 
                 if let selectedProvider, !selectedProvider.isAppStore {
                     Text(selectedProvider.currency.displaySymbol)
-                        .subheadline(.semibold)
+                        .title3(.semibold, design: .rounded)
                         .secondary()
                         .numericTransition()
                         .animation(.default, value: selectedProvider.currency.displaySymbol)

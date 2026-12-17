@@ -34,7 +34,7 @@ struct AgentChatActivityRow: View {
                 if !activity.remainder.isEmpty, activity.status != .error {
                     Text(AgentChatInlineCode.attributed(activity.remainder))
                         .caption()
-                        .foregroundStyle(.secondary)
+                        .secondary()
                         .lineLimit(3)
                 }
             }

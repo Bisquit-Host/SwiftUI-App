@@ -1,4 +1,4 @@
-import SwiftUI
+import ScrechKit
 import Calagopus
 
 struct BackupGroupSectionView: View {
@@ -15,7 +15,7 @@ struct BackupGroupSectionView: View {
 
             if group.totalBackups == 0 {
                 Text("No backups yet")
-                    .foregroundStyle(.secondary)
+                    .secondary()
             }
         } header: {
             Text(group.name)

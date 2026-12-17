@@ -14,7 +14,7 @@ struct AgentChatQueuedMessages: View {
                         Image(systemName: "clock.arrow.circlepath")
                     }
                     .caption()
-                    .foregroundStyle(.secondary)
+                    .secondary()
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)

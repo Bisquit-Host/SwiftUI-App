@@ -17,7 +17,7 @@ struct AgentChatCodexIssueBanner: View {
                 
                 Text(issue.detail)
                     .caption()
-                    .foregroundStyle(.secondary)
+                    .secondary()
             }
             
             Spacer(minLength: 0)

@@ -27,7 +27,7 @@ struct AgentChatOpenAIConnectionRow: View {
                     if !subtitle.isEmpty {
                         Text(subtitle)
                             .footnote()
-                            .foregroundStyle(.secondary)
+                            .secondary()
                     }
                 }
                 

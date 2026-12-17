@@ -20,12 +20,12 @@ struct ServerPreviewHeader: View {
             
             Label(server.egg.name, systemImage: "gamecontroller")
                 .headline()
-                .foregroundStyle(.secondary)
+                .secondary()
             
             if let description {
                 Text(description)
                     .subheadline()
-                    .foregroundStyle(.secondary)
+                    .secondary()
             }
             
             ServerPreviewBadges(server: server)

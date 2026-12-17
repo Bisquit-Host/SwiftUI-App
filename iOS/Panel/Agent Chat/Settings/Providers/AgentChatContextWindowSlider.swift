@@ -26,7 +26,7 @@ struct AgentChatContextWindowSlider: View {
             
             Text("A larger context window keeps more history before the agent summarizes, at a higher cost per turn")
                 .footnote()
-                .foregroundStyle(.secondary)
+                .secondary()
         }
         .onAppear {
             value = Double(vm.codexContextWindow)

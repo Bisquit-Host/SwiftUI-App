@@ -61,7 +61,7 @@ struct PaymentMethodRowView: View {
                 if method.isDefault {
                     Text("Default")
                         .caption(.semibold)
-                        .foregroundStyle(.green)
+                        .secondary()
                 }
                 
                 if showsActions {
