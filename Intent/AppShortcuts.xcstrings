@@ -1,0 +1,426 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Get my active services in ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Meine aktiven Dienste in ${applicationName} abrufen",
+              "Meine aktiven Dienste in ${applicationName} anzeigen",
+              "Meine aktiven Dienste in ${applicationName} auflisten"
+            ]
+          }
+        },
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "Get my active services in ${applicationName}",
+              "Show my active services in ${applicationName}",
+              "List my active services in ${applicationName}"
+            ]
+          }
+        },
+        "es" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Obtener mis servicios activos en ${applicationName}",
+              "Mostrar mis servicios activos en ${applicationName}",
+              "Listar mis servicios activos en ${applicationName}"
+            ]
+          }
+        },
+        "fr" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Obtenir mes services actifs dans ${applicationName}",
+              "Afficher mes services actifs dans ${applicationName}",
+              "Lister mes services actifs dans ${applicationName}"
+            ]
+          }
+        },
+        "hi" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "${applicationName} में मेरी सक्रिय सेवाएँ बताएँ",
+              "${applicationName} में मेरी सक्रिय सेवाएँ दिखाएँ",
+              "${applicationName} में मेरी सक्रिय सेवाओं की सूची दें"
+            ]
+          }
+        },
+        "it" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Ottieni i miei servizi attivi in ${applicationName}",
+              "Mostra i miei servizi attivi in ${applicationName}",
+              "Elenca i miei servizi attivi in ${applicationName}"
+            ]
+          }
+        },
+        "nl" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Mijn actieve diensten ophalen in ${applicationName}",
+              "Mijn actieve diensten tonen in ${applicationName}",
+              "Mijn actieve diensten weergeven in ${applicationName}"
+            ]
+          }
+        },
+        "ru" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Получить мои активные услуги в ${applicationName}",
+              "Показать мои активные услуги в ${applicationName}",
+              "Список моих активных услуг в ${applicationName}"
+            ]
+          }
+        },
+        "tr" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "${applicationName} uygulamasında aktif hizmetlerimi getir",
+              "${applicationName} uygulamasında aktif hizmetlerimi göster",
+              "${applicationName} uygulamasında aktif hizmetlerimi listele"
+            ]
+          }
+        },
+        "uk" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Отримати мої активні послуги в ${applicationName}",
+              "Показати мої активні послуги в ${applicationName}",
+              "Список моїх активних послуг у ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
+    "Get my billing operation history in ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Meinen Abrechnungsverlauf in ${applicationName} abrufen",
+              "Meine letzten Abrechnungsvorgänge in ${applicationName} anzeigen",
+              "Meinen Abrechnungsverlauf in ${applicationName} prüfen"
+            ]
+          }
+        },
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "Get my billing operation history in ${applicationName}",
+              "Show my recent billing operations in ${applicationName}",
+              "Check my billing history in ${applicationName}"
+            ]
+          }
+        },
+        "es" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Obtener mi historial de operaciones en ${applicationName}",
+              "Mostrar mis operaciones recientes en ${applicationName}",
+              "Consultar mi historial de facturación en ${applicationName}"
+            ]
+          }
+        },
+        "fr" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Obtenir l’historique de mes opérations dans ${applicationName}",
+              "Afficher mes opérations récentes dans ${applicationName}",
+              "Vérifier mon historique de facturation dans ${applicationName}"
+            ]
+          }
+        },
+        "hi" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "${applicationName} में मेरा बिलिंग इतिहास बताएँ",
+              "${applicationName} में मेरे हाल के बिलिंग ऑपरेशन दिखाएँ",
+              "${applicationName} में मेरा बिलिंग इतिहास जाँचें"
+            ]
+          }
+        },
+        "it" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Ottieni la cronologia delle operazioni in ${applicationName}",
+              "Mostra le mie operazioni recenti in ${applicationName}",
+              "Controlla la mia cronologia di fatturazione in ${applicationName}"
+            ]
+          }
+        },
+        "nl" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Mijn transactiegeschiedenis ophalen in ${applicationName}",
+              "Mijn recente transacties tonen in ${applicationName}",
+              "Mijn factuurgeschiedenis controleren in ${applicationName}"
+            ]
+          }
+        },
+        "ru" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Получить историю операций в ${applicationName}",
+              "Показать последние операции в ${applicationName}",
+              "Проверить историю платежей в ${applicationName}"
+            ]
+          }
+        },
+        "tr" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "${applicationName} uygulamasında işlem geçmişimi getir",
+              "${applicationName} uygulamasında son işlemlerimi göster",
+              "${applicationName} uygulamasında fatura geçmişimi kontrol et"
+            ]
+          }
+        },
+        "uk" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Отримати історію операцій у ${applicationName}",
+              "Показати останні операції в ${applicationName}",
+              "Перевірити історію платежів у ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
+    "Get my total balance in ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Mein Gesamtguthaben in ${applicationName} abrufen",
+              "Mein Abrechnungsguthaben in ${applicationName} prüfen",
+              "Mein Gesamtguthaben in ${applicationName} anzeigen"
+            ]
+          }
+        },
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "Get my total balance in ${applicationName}",
+              "Check my billing balance in ${applicationName}",
+              "Show my total balance in ${applicationName}"
+            ]
+          }
+        },
+        "es" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Obtener mi saldo total en ${applicationName}",
+              "Consultar mi saldo en ${applicationName}",
+              "Mostrar mi saldo total en ${applicationName}"
+            ]
+          }
+        },
+        "fr" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Obtenir mon solde total dans ${applicationName}",
+              "Vérifier mon solde dans ${applicationName}",
+              "Afficher mon solde total dans ${applicationName}"
+            ]
+          }
+        },
+        "hi" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "${applicationName} में मेरा कुल बैलेंस बताएँ",
+              "${applicationName} में मेरा बिलिंग बैलेंस जाँचें",
+              "${applicationName} में मेरा कुल बैलेंस दिखाएँ"
+            ]
+          }
+        },
+        "it" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Ottieni il mio saldo totale in ${applicationName}",
+              "Controlla il mio saldo in ${applicationName}",
+              "Mostra il mio saldo totale in ${applicationName}"
+            ]
+          }
+        },
+        "nl" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Mijn totale saldo ophalen in ${applicationName}",
+              "Mijn saldo controleren in ${applicationName}",
+              "Mijn totale saldo tonen in ${applicationName}"
+            ]
+          }
+        },
+        "ru" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Узнать мой баланс в ${applicationName}",
+              "Проверить баланс в ${applicationName}",
+              "Показать мой баланс в ${applicationName}"
+            ]
+          }
+        },
+        "tr" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "${applicationName} uygulamasında toplam bakiyemi getir",
+              "${applicationName} uygulamasında bakiyemi kontrol et",
+              "${applicationName} uygulamasında toplam bakiyemi göster"
+            ]
+          }
+        },
+        "uk" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Дізнатися мій баланс у ${applicationName}",
+              "Перевірити баланс у ${applicationName}",
+              "Показати мій баланс у ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
+    "Top up my balance in ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Guthaben in ${applicationName} aufladen",
+              "Geld in ${applicationName} hinzufügen",
+              "Guthabenaufladung in ${applicationName} öffnen"
+            ]
+          }
+        },
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "Top up my balance in ${applicationName}",
+              "Add money in ${applicationName}",
+              "Open balance top up in ${applicationName}"
+            ]
+          }
+        },
+        "es" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Recargar mi saldo en ${applicationName}",
+              "Añadir dinero en ${applicationName}",
+              "Abrir recarga de saldo en ${applicationName}"
+            ]
+          }
+        },
+        "fr" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Recharger mon solde dans ${applicationName}",
+              "Ajouter de l’argent dans ${applicationName}",
+              "Ouvrir la recharge du solde dans ${applicationName}"
+            ]
+          }
+        },
+        "hi" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "${applicationName} में मेरा बैलेंस टॉप अप करें",
+              "${applicationName} में पैसे जोड़ें",
+              "${applicationName} में बैलेंस टॉप अप खोलें"
+            ]
+          }
+        },
+        "it" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Ricarica il mio saldo in ${applicationName}",
+              "Aggiungi denaro in ${applicationName}",
+              "Apri la ricarica del saldo in ${applicationName}"
+            ]
+          }
+        },
+        "nl" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Mijn saldo opwaarderen in ${applicationName}",
+              "Geld toevoegen in ${applicationName}",
+              "Saldo opwaarderen openen in ${applicationName}"
+            ]
+          }
+        },
+        "ru" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Пополнить баланс в ${applicationName}",
+              "Пополнить счёт в ${applicationName}",
+              "Открыть пополнение баланса в ${applicationName}"
+            ]
+          }
+        },
+        "tr" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "${applicationName} uygulamasında bakiyemi yükle",
+              "${applicationName} uygulamasında para ekle",
+              "${applicationName} uygulamasında bakiye yüklemeyi aç"
+            ]
+          }
+        },
+        "uk" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Поповнити баланс у ${applicationName}",
+              "Поповнити рахунок у ${applicationName}",
+              "Відкрити поповнення балансу в ${applicationName}"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

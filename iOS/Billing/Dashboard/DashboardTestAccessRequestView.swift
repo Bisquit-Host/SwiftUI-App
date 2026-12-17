@@ -7,10 +7,19 @@ struct DashboardTestAccessRequestView: View {
     var body: some View {
         @Bindable var ticketVM = ticketVM
         
-        GlassyActionCard("Request test access", icon: "testtube.2", tint: .blue) {
+        Button {
             showsRequestGuidance = true
+        } label: {
+            DashboardCardLabel(
+                "Request test access",
+                description: "Try a server for free before you buy",
+                icon: "testtube.2",
+                tint: .blue
+            )
+            .padding(10)
+            .dashboardButtonCardBackground()
         }
-        .dashboardButtonHoverShape()
+        .buttonStyle(.plain)
         .alert("Request test access", isPresented: $showsRequestGuidance) {
             Button("Cancel", role: .cancel) {}
             AsyncButton("Continue", action: requestTestAccess)
