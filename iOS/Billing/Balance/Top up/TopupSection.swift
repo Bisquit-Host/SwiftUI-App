@@ -49,6 +49,7 @@ struct TopupSection: View {
                         }
                         .overlay {
                             Text(currency.displaySymbol)
+                                .title3(.semibold, design: .rounded)
                                 .secondary()
                                 .frame(maxWidth: .infinity, alignment: .trailing)
                                 .padding(.trailing)

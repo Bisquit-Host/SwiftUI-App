@@ -26,7 +26,7 @@ struct ServerPreviewLimitTile: View {
             
             Text(title)
                 .caption()
-                .foregroundStyle(.secondary)
+                .secondary()
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical)

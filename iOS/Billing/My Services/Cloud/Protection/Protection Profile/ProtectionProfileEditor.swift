@@ -229,7 +229,7 @@ private struct PortField: View {
         VStack(alignment: .leading, spacing: 6) {
             Text(title)
                 .caption()
-                .foregroundStyle(.secondary)
+                .secondary()
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
             

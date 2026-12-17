@@ -25,7 +25,7 @@ struct AgentMCPAuthorizationView: View {
                         Text("Checking the authorization request")
                     }
                 }
-                .foregroundStyle(.secondary)
+                .secondary()
                 .multilineTextAlignment(.center)
             }
             
@@ -38,7 +38,7 @@ struct AgentMCPAuthorizationView: View {
                             
                             Text("Use Server Agent tools as your panel account, including any server you can access")
                                 .footnote()
-                                .foregroundStyle(.secondary)
+                                .secondary()
                         }
                     } icon: {
                         Image(systemName: "wrench.and.screwdriver")
@@ -53,7 +53,7 @@ struct AgentMCPAuthorizationView: View {
                                 
                                 Text("Signed in on \(vm.panelHost)")
                                     .footnote()
-                                    .foregroundStyle(.secondary)
+                                    .secondary()
                             }
                         } icon: {
                             Image(systemName: "person.crop.circle")

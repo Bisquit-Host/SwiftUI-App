@@ -8,7 +8,7 @@ struct AgentChatPermissionSettings: View {
         
         Section {
             Text(vm.fullAccess ? "Full access is on, so approval prompts are bypassed. You can still edit these rules for later" : "Toggle which actions pause for approval before they run")
-                .foregroundStyle(.secondary)
+                .secondary()
             
             ForEach($vm.approvalPolicies) { $policy in
                 Toggle(isOn: $policy.enabled) {
@@ -17,7 +17,7 @@ struct AgentChatPermissionSettings: View {
                         
                         Text(policy.description)
                             .footnote()
-                            .foregroundStyle(.secondary)
+                            .secondary()
                     }
                 }
                 .disabled(vm.preferencesLocked)

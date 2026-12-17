@@ -7,7 +7,7 @@ struct AgentChatCommandRow: View {
         HStack(spacing: 12) {
             Image(systemName: command.systemImage)
                 .frame(width: 24)
-                .foregroundStyle(.secondary)
+                .secondary()
             
             VStack(alignment: .leading, spacing: 2) {
                 Text(command.token)
@@ -17,7 +17,7 @@ struct AgentChatCommandRow: View {
                 if !command.description.isEmpty {
                     Text(command.description)
                         .footnote()
-                        .foregroundStyle(.secondary)
+                        .secondary()
                         .lineLimit(1)
                 }
             }

@@ -21,6 +21,6 @@ struct AgentApprovalArgumentLabel: View {
     var body: some View {
         Text(title)
             .caption()
-            .foregroundStyle(.secondary)
+            .secondary()
     }
 }

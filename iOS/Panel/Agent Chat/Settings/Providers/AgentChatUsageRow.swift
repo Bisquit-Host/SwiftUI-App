@@ -16,7 +16,7 @@ struct AgentChatUsageRow: View {
                 Spacer()
                 
                 Text("\(clampedFraction, format: .percent.precision(.fractionLength(0))) used")
-                    .foregroundStyle(.secondary)
+                    .secondary()
                     .monospacedDigit()
             }
             
