@@ -180,11 +180,11 @@ enum ScreenshotCatalog {
 
             if shot.wants("billing-order") {
                 // Only opens the order sheet; buying needs "Confirm purchase" and a confirmation
-                try shot.tap("Purchase")
+                try shot.tap("Buy")
                 shot.capture("billing-order", settle: 4)
                 shot.swipeSheetDown()
             }
-
+            
             try shot.back()
         }
 
