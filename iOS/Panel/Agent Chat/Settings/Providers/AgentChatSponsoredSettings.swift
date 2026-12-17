@@ -3,6 +3,9 @@ import ScrechKit
 struct AgentChatSponsoredSettings: View {
     @Environment(AgentChatVM.self) private var vm
     
+    @State private var subscriptionsVM = SubscriptionsVM()
+    @State private var dashboardVM = DashboardVM()
+    
     private var title: String {
         if let plan = vm.sponsoredPlan {
             return String(localized: "\(plan.name) plan")
@@ -21,8 +24,12 @@ struct AgentChatSponsoredSettings: View {
                 AgentChatUsageRow(title: "Weekly limit", fraction: vm.sponsoredWeeklyUsage)
             }
             
-            if vm.sponsoredPlan == nil, let upgradeURL = vm.upgradeURL {
-                Link(destination: upgradeURL) {
+            if vm.sponsoredPlan == nil, vm.upgradeURL != nil {
+                NavigationLink {
+                    SubscriptionsView()
+                        .environment(subscriptionsVM)
+                        .environment(dashboardVM)
+                } label: {
                     Label("Upgrade", systemImage: "arrow.up.circle")
                 }
             }

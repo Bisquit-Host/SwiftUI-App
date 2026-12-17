@@ -16,7 +16,7 @@ struct ServerListToolbar: ViewModifier {
                 }
                 
                 // AI agent
-                if store.panelAIAgentEnabled {
+                if store.isAIAgentEnabled {
                     ToolbarItem(placement: .topBarTrailing) {
                         AgentChatButton(Bindable(vm).sheetAgentChat)
                     }

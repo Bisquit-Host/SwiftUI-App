@@ -76,7 +76,7 @@ struct PanelView: View {
             }
         }
         .environment(\.agentChatPresented, $agentChatPresented)
-        .environment(\.panelAIAgentEnabled, store.panelAIAgentEnabled)
+        .environment(\.panelAIAgentEnabled, store.isAIAgentEnabled)
         .environment(\.panelUsesSharedNavigationTitle, true)
         .environment(vm)
         .environmentObject(fileVM)

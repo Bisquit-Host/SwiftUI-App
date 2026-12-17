@@ -1,4 +1,5 @@
 import ScrechKit
+import StoreKit
 import Calagopus
 
 #if canImport(Appearance)
@@ -55,6 +56,7 @@ final class ValueStore: ObservableObject {
     @AppStorage("panel_plugin_installer_provider") var panelPluginInstallerProvider = "modrinth"
     @AppStorage("panel_modpack_installer_provider") var panelModpackInstallerProvider = "modrinth"
     @AppStorage("panel_ai_agent_enabled") var panelAIAgentEnabled = true
+    @AppStorage("storefront_country_code") var storefrontCountryCode: String?
     @AppStorage("showFullFilePath") var showFullFilePath = false
     @AppStorage("tabViewBouncesDown") var tabViewBouncesDown = true
     @AppStorage("rawStartupCommand") var rawStartupCommand = false
@@ -85,3 +87,29 @@ extension ValueStore {
     }
 }
 #endif
+
+// MARK: - AI agent availability
+extension ValueStore {
+    /// AIGC services in China mainland require a CAC filing, so the agent stays hidden on the Chinese storefront
+    /// Hidden until the storefront is resolved; an empty code means there is no App Store account and the agent is allowed
+    var isAIAgentRegionAllowed: Bool {
+        guard let storefrontCountryCode else {
+            return false
+        }
+        
+        return storefrontCountryCode != "CHN"
+    }
+    
+    var isAIAgentEnabled: Bool {
+        panelAIAgentEnabled && isAIAgentRegionAllowed
+    }
+    
+    @MainActor
+    func observeStorefront() async {
+        storefrontCountryCode = await Storefront.current?.countryCode ?? ""
+        
+        for await storefront in Storefront.updates {
+            storefrontCountryCode = storefront.countryCode
+        }
+    }
+}

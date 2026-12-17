@@ -55,7 +55,7 @@ struct HomeView: View {
                 }
                 
                 // The server list's own toolbar isn't shown inside the tab view
-                if showsBillingToolbar, store.homeSelectedTab == .calagopus, store.panelAIAgentEnabled {
+                if showsBillingToolbar, store.homeSelectedTab == .calagopus, store.isAIAgentEnabled {
                     ToolbarItem(placement: .topBarTrailing) {
                         AgentChatButton($sheetAgentChat)
                     }
