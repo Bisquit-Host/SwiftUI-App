@@ -29,12 +29,24 @@ struct BillingOperationCard: View {
         return "\(type)\(value) \(operation.currency.displaySymbol)"
     }
     
+    /// The backend sends one message per language: prefer the app language, then English
+    private var message: String? {
+        let appLanguage = Bundle.main.preferredLocalizations.first.map(Self.languageCode)
+        
+        return operation.messages.first { Self.languageCode($0.lang) == appLanguage }?.text
+        ?? operation.primaryMessage
+    }
+    
+    private static func languageCode(_ identifier: String) -> String {
+        Locale.Language(identifier: identifier).languageCode?.identifier ?? identifier.lowercased()
+    }
+    
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .center, spacing: 5) {
                 BillingOperationCardIcon(positiveOperation)
                 
-                Text(operation.primaryMessage ?? String(localized: "Operation"))
+                Text(message ?? String(localized: "Operation"))
                     .subheadline(.semibold)
                     .lineLimit(2)
                 
