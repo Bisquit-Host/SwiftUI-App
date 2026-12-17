@@ -49,7 +49,7 @@
       "kind": "remote",
       "repository": "https://github.com/apple/swift-collections.git",
       "version": {
-        "up-to-next-major-version": "1.7.6",
+        "up-to-next-major-version": "1.7.8",
       },
     }, {
       "kind": "remote",
