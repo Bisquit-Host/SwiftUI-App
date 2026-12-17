@@ -11,7 +11,7 @@ struct PaymentMethodsLink: View {
                 .environment(vm)
                 .environment(dashboardVM)
         } label: {
-            Label("Payment methods", systemImage: "creditcard")
+            Label("Payment methods", systemImage: "creditcard.fill")
         }
     }
 }
