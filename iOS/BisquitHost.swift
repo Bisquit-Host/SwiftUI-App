@@ -46,6 +46,9 @@ struct BisquitHost: App {
     var body: some Scene {
         WindowGroup {
             AppContainer()
+                .task {
+                    await store.observeStorefront()
+                }
 #if canImport(CoreSpotlight)
                 .onContinueUserActivity(CSSearchableItemActionType, perform: handleSpotlightActivity)
 #endif
