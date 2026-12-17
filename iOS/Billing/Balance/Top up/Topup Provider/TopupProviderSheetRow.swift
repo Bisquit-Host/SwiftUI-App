@@ -7,9 +7,9 @@ struct TopupProviderSheetRow: View {
     
     private var paymentSystems: [String] {
         switch provider.method?.lowercased() {
-        case "card":      ["Bank cards"]
-        case "stripe":    ["Bank cards", "Bank transfers", "Klarna", "iDeal"]
-        case "app_store": ["In-app purchases"]
+        case "card":      [String(localized: "Bank cards")]
+        case "stripe":    [String(localized: "Bank cards"), String(localized: "Bank transfers"), "Klarna", "iDeal"]
+        case "app_store": [String(localized: "In-app purchases")]
         default:          []
         }
     }
