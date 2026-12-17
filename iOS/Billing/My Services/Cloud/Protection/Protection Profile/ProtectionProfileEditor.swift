@@ -59,24 +59,14 @@ struct ProtectionProfileEditor: View {
                 
                 if showPortFields {
                     if singlePort {
-                        TextField("Port (1–65535)", text: $minPortText)
-                            .keyboardType(.numberPad)
-                            .textInputAutocapitalization(.never)
-                            .limitInputLength($minPortText, length: 5)
+                        PortField("Port (1–65535)", text: $minPortText)
                             .onChange(of: minPortText) { _, newValue in
                                 maxPortText = newValue
                             }
                     } else {
                         HStack(spacing: 10) {
-                            TextField("Min port (1–65535)", text: $minPortText)
-                                .keyboardType(.numberPad)
-                                .textInputAutocapitalization(.never)
-                                .limitInputLength($minPortText, length: 5)
-                            
-                            TextField("Max port (1–65535)", text: $maxPortText)
-                                .keyboardType(.numberPad)
-                                .textInputAutocapitalization(.never)
-                                .limitInputLength($maxPortText, length: 5)
+                            PortField("Min port (1–65535)", text: $minPortText)
+                            PortField("Max port (1–65535)", text: $maxPortText)
                         }
                     }
                 } else {
@@ -223,6 +213,36 @@ struct ProtectionProfileEditor: View {
             protocolSelection = first.`protocol`
             applyDefaultPortsIfNeeded(for: first.`protocol`)
         }
+    }
+}
+
+private struct PortField: View {
+    private let title: LocalizedStringKey
+    @Binding private var text: String
+    
+    init(_ title: LocalizedStringKey, text: Binding<String>) {
+        self.title = title
+        _text = text
+    }
+    
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(title)
+                .caption()
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+            
+            TextField(title, text: $text)
+                .keyboardType(.numberPad)
+                .textInputAutocapitalization(.never)
+                .monospacedDigit()
+                .limitInputLength($text, length: 5)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 10)
+                .background(.fill.tertiary, in: .rect(cornerRadius: 12))
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 
