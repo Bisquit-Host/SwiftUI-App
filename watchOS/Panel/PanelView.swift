@@ -106,8 +106,6 @@ struct PanelView: View {
         .task {
             await vm.fetchServerDetails()
             
-            await vm.connectConsole()
-            
             if !System.lowPowerMode {
                 await fileVM.fetchFiles()
             }
@@ -117,9 +115,6 @@ struct PanelView: View {
             await allocationVM.fetchAllocations()
             await startupVM.fetchStartupVariables()
             await subdomainVM.fetchSubdomains()
-        }
-        .onDisappear {
-            vm.disconnectWebSocket()
         }
     }
 }

@@ -73,7 +73,7 @@
       "kind": "remote",
       "repository": "https://github.com/Bisquit-Host/Calagopus-Swift",
       "version": {
-        "revision": "0ec1597fb13c554b9918b72833052964e4a130de",
+        "revision": "dced4f2a0667ada3f5bc26cca8bcc9d563a39d5a",
       },
     }, {
       "kind": "remote",
@@ -852,6 +852,10 @@
         }, {
           "package": "Calagopus-Swift",
           "product-name": "Calagopus",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "Device",
+          "product-name": "Device",
           "build-phase": { "build-phase": "frameworks" },
         }, {
           "package": "Kingfisher",

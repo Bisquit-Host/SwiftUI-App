@@ -60,15 +60,10 @@ struct BackupTab: View {
             await vm.fetchBackups()
             await vm.fetchBackupGroupsIfNeeded()
         }
-        .alert("Backup name", isPresented: $vm.alertCreateBackup) {
-            TextField("Backup at \(vm.dateAndTime)", text: $vm.textCreateBackup)
-                .textInputAutocapitalization(.never)
-            
+        .alert("Create backup?", isPresented: $vm.alertCreateBackup) {
             AsyncButton("Create", role: .confirm, action: vm.createBackup)
             
-            Button("Cancel", role: .cancel) {
-                vm.textCreateBackup = ""
-            }
+            Button("Cancel", role: .cancel) {}
         }
         .alert("Rename backup", isPresented: $vm.alertRenameBackup) {
             TextField("Backup name", text: $vm.textRenameBackup)
