@@ -36,7 +36,7 @@ struct UploadMenu: View {
             
             Divider()
             
-            AsyncButton("Directory", systemImage: "folder.badge.plus") {
+            AsyncButton("New Folder", systemImage: "folder.badge.plus") {
                 await Task.yield()
                 alertNewFolder = true
             }

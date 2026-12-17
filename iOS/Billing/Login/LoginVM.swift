@@ -336,8 +336,8 @@ final class LoginVM {
             let payload = try PasskeyCredentialFormatter.assertionPayload(assertion)
             
             return try await sessionVerifyPasskeyLoginAPI(sessionId: session.sessionId, credential: payload)
-        } catch let error as ASAuthorizationError where error.code == .canceled {
-            SystemAlert.error("Passkey sign-in canceled")
+        } catch ASAuthorizationError.canceled {
+            Logger().info("Passkey sign-in canceled by user")
             return nil
         } catch {
             Logger().error("Passkey login failed: \(error.localizedDescription)")
@@ -385,8 +385,8 @@ final class LoginVM {
                     SystemAlert.error(title, subtitle: subtitle)
                 }
             )
-        } catch let error as ASAuthorizationError where error.code == .canceled {
-            SystemAlert.error("Sign in with Apple was cancelled")
+        } catch ASAuthorizationError.canceled {
+            Logger().info("Sign in with Apple canceled by user")
             return nil
         } catch {
             Logger().error("Sign in with Apple failed: \(error.localizedDescription)")
