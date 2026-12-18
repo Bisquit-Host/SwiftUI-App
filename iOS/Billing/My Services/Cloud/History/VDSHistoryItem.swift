@@ -14,7 +14,7 @@ struct VDSHistoryItem: View {
                 .foregroundStyle(item.state.color)
             
             VStack(alignment: .leading, spacing: 4) {
-                Text(item.type)
+                Text(item.localizedType)
                     .subheadline(.semibold)
                 
                 Text(item.state.localized)

@@ -3,6 +3,7 @@ import ScrechKit
 struct MyServiceCard: View {
     @State private var cardVM = MyServiceCardVM()
     @Environment(DashboardVM.self) private var vm
+    @Environment(NavState.self) private var nav
     @Environment(\.accessibilityDifferentiateWithoutColor) private var differentiateWithoutColor
     
     private let service: BillingMyService
@@ -65,6 +66,15 @@ struct MyServiceCard: View {
         .buttonStyle(.plain)
         .accessibilityIdentifier("serviceCard")
         .contextMenu {
+            if service.isPanelService {
+                Button("Open in the panel", systemImage: "externaldrive") {
+                    Task {
+                        await openInPanel()
+                    }
+                }
+                .disabled(cardVM.isOpeningPanel)
+            }
+            
             Button("Rename", systemImage: "pencil") {
                 cardVM.prepareRename(for: service)
                 alertRename = true
@@ -92,5 +102,11 @@ struct MyServiceCard: View {
             
             Button("Cancel", role: .cancel) {}
         }
+    }
+    
+    private func openInPanel() async {
+        guard let serverID = await cardVM.panelServerID(for: service) else { return }
+        
+        nav.navigate(.toPanel(serverID))
     }
 }

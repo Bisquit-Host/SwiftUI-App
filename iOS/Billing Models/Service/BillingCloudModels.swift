@@ -165,10 +165,10 @@ nonisolated enum CloudServiceHistoryItemState: String, Decodable, Sendable {
     
     var localized: LocalizedStringKey {
         switch self {
-        case .complete: "Complete"
+        case .complete: "Completed"
         case .failed: "Failed"
         case .deferred: "Deferred"
-        case .running: "Running"
+        case .running: "In progress"
         }
     }
 }

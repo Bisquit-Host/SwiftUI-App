@@ -5,9 +5,23 @@ import BisquitoNet
 final class MyServiceCardVM {
     var newName = ""
     private(set) var isRenaming = false
+    private(set) var isOpeningPanel = false
 
     func prepareRename(for service: BillingMyService) {
         newName = service.name
+    }
+
+    func panelServerID(for service: BillingMyService) async -> String? {
+        guard !isOpeningPanel else { return nil }
+
+        isOpeningPanel = true
+        defer { isOpeningPanel = false }
+
+        return switch service {
+        case .cloud: nil
+        case .game: await GameServiceDetailsVM().panelServerID(service.id)
+        case .bot: await BotServiceDetailsVM().panelServerID(service.id)
+        }
     }
 
     func rename(service: BillingMyService) async {

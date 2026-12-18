@@ -48,7 +48,7 @@ private struct DaySection {
     let items: [CloudServiceHistoryItem]
     
     var title: String {
-        guard day != .distantPast else { return "Unknown" }
+        guard day != .distantPast else { return String(localized: "Unknown") }
         return day.formatted(date: .abbreviated, time: .omitted)
     }
 }

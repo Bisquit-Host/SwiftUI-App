@@ -2,6 +2,7 @@ import SwiftUI
 
 struct Intro: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dismiss) private var dismiss
     
     @State private var activeCard: IntroCard?
     @State private var scrollPosition = ScrollPosition()
@@ -9,7 +10,6 @@ struct Intro: View {
     @State private var initialAnimation = false
     @State private var titleProgress = 0.0
     @State private var scrollPhase: ScrollPhase = .idle
-    @State private var fullScreenCover = false
     
     private let cards = [
         IntroCard(.intro1),
@@ -78,7 +78,7 @@ struct Intro: View {
                 }
                 
                 Button {
-                    fullScreenCover = true
+                    dismiss()
                 } label: {
                     Text("Get Started")
                         .semibold()
