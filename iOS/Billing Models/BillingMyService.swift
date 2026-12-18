@@ -11,6 +11,13 @@ enum BillingMyService: Identifiable {
         }
     }
 
+    var isPanelService: Bool {
+        switch self {
+        case .cloud: false
+        case .game, .bot: true
+        }
+    }
+
     var listID: String {
         switch self {
         case .cloud(let service): "cloud-\(service.id)"

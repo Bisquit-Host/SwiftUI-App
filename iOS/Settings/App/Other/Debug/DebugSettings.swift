@@ -6,6 +6,7 @@ struct DebugSettings: View {
     @State private var confetti = ConfettiVM()
     
     @State private var updateSheet = false
+    @State private var introCover = false
     @State private var twoFASheet: DebugTwoFASheet?
     
     var body: some View {
@@ -39,6 +40,12 @@ struct DebugSettings: View {
             Section("Updates") {
                 Button("Present update sheet", systemImage: "arrow.down.circle") {
                     updateSheet = true
+                }
+            }
+            
+            Section("Intro") {
+                Button("Present intro", systemImage: "sparkles") {
+                    introCover = true
                 }
             }
             
@@ -88,6 +95,9 @@ struct DebugSettings: View {
         }
         .fullScreenCover($updateSheet) {
             UpdateSheet()
+        }
+        .fullScreenCover($introCover) {
+            Intro()
         }
     }
 }
