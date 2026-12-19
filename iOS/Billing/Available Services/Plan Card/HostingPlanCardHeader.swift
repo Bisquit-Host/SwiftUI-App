@@ -2,30 +2,24 @@ import ScrechKit
 
 struct HostingPlanCardHeader: View {
     private let plan: BillingHostingPlan
-    private let category: BillingHostingCategory
     private let isAvailable: Bool
 
-    init(_ plan: BillingHostingPlan, in category: BillingHostingCategory, isAvailable: Bool) {
+    init(_ plan: BillingHostingPlan, isAvailable: Bool) {
         self.plan = plan
-        self.category = category
         self.isAvailable = isAvailable
     }
 
     var body: some View {
-        HStack(spacing: 12) {
-            HostingPlanCardIcon(category)
-                .saturation(isAvailable ? 1 : 0)
-                .opacity(isAvailable ? 1 : 0.5)
-
+        HStack(alignment: .firstTextBaseline) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(plan.name)
-                    .headline()
+                    .title3(.bold)
                     .foregroundStyle(isAvailable ? .primary : .secondary)
                     .lineLimit(2)
 
                 if let cpuName = plan.cpuName, !cpuName.isEmpty {
                     Text(cpuName)
-                        .caption()
+                        .subheadline()
                         .secondary()
                         .lineLimit(1)
                 }

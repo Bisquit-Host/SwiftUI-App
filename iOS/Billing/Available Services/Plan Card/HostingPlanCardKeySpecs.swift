@@ -2,24 +2,29 @@ import ScrechKit
 
 struct HostingPlanCardKeySpecs: View {
     private let plan: BillingHostingPlan
-    private let category: BillingHostingCategory
 
-    init(_ plan: BillingHostingPlan, in category: BillingHostingCategory) {
+    init(_ plan: BillingHostingPlan) {
         self.plan = plan
-        self.category = category
     }
 
     var body: some View {
         let ram = formatMegaBytes(plan.memory, countStyle: .binary)
         let disk = formatMegaBytes(plan.disk, countStyle: .binary)
 
-        HStack(spacing: 8) {
-            HostingPlanCardKeySpec("cpu", value: plan.cpu.clean, label: Text(verbatim: "vCPU"), in: category)
+        HStack(spacing: 0) {
+            HostingPlanCardKeySpec(plan.cpu.clean, label: Text(verbatim: "vCPU"))
 
-            HostingPlanCardKeySpec("memorychip", value: ram, label: label("RAM", type: plan.memoryType), in: category)
+            Divider()
 
-            HostingPlanCardKeySpec("internaldrive", value: disk, label: label("Disk", type: plan.diskType), in: category)
+            HostingPlanCardKeySpec(ram, label: label("RAM", type: plan.memoryType))
+
+            Divider()
+
+            HostingPlanCardKeySpec(disk, label: label("Disk", type: plan.diskType))
         }
+        .fixedSize(horizontal: false, vertical: true)
+        .padding(.vertical, 12)
+        .background(.fill.quaternary, in: .rect(cornerRadius: 16))
     }
 
     private func label(_ title: LocalizedStringKey, type: String?) -> Text {

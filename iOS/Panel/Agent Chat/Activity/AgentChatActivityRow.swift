@@ -2,13 +2,22 @@ import ScrechKit
 
 struct AgentChatActivityRow: View {
     let activity: AgentChatActivity
+    var isInProgress = false
     
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 10) {
-            Circle()
-                .fill(activity.status.color)
-                .frame(width: 7, height: 7)
-                .alignmentGuide(.firstTextBaseline) { $0[VerticalAlignment.center] + 4 }
+            Group {
+                if isInProgress {
+                    ProgressView()
+                        .controlSize(.mini)
+                } else {
+                    Circle()
+                        .fill(activity.status.color)
+                        .frame(width: 7, height: 7)
+                }
+            }
+            .frame(width: 14, height: 14)
+            .alignmentGuide(.firstTextBaseline) { $0[VerticalAlignment.center] + 4 }
             
             VStack(alignment: .leading, spacing: 2) {
                 HStack(alignment: .firstTextBaseline) {
