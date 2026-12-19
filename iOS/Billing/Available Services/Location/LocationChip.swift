@@ -24,7 +24,7 @@ struct LocationChip: View {
 
                 VStack(alignment: .leading, spacing: 0) {
                     Text(location.name)
-                        .footnote()
+                        .subheadline(isSelected ? .semibold : .regular)
                         .foregroundStyle(isSelected ? .primary : .secondary)
 
                     if isSoldOut {
@@ -35,15 +35,13 @@ struct LocationChip: View {
                 }
             }
             .padding(.vertical, 8)
-            .padding(.horizontal, 12)
-            .background {
-                RoundedRectangle(cornerRadius: 12)
-                    .fill(isSelected ? Color.accentColor.opacity(0.12) : Color(.systemBackground).opacity(0.6))
-            }
+            .padding(.horizontal, 14)
+            .background(.fill.secondary.opacity(isSelected ? 1 : 0), in: .capsule)
             .overlay {
-                RoundedRectangle(cornerRadius: 12)
-                    .stroke(isSelected ? Color.accentColor.opacity(0.4) : .primary.opacity(0.05), lineWidth: 1)
+                Capsule()
+                    .strokeBorder(.primary.opacity(isSelected ? 0 : 0.1), lineWidth: 1)
             }
+            .contentShape(.capsule)
         }
         .buttonStyle(.plain)
     }

@@ -2,42 +2,33 @@ import ScrechKit
 
 struct HostingPlanCardSpecList: View {
     private let plan: BillingHostingPlan
-    private let category: BillingHostingCategory
 
-    init(_ plan: BillingHostingPlan, in category: BillingHostingCategory) {
+    init(_ plan: BillingHostingPlan) {
         self.plan = plan
-        self.category = category
     }
 
     var body: some View {
-        if !specs.isEmpty {
-            FlowLayout(horizontalSpacing: 6, verticalSpacing: 6) {
-                ForEach(specs.enumerated(), id: \.offset) {
-                    HostingPlanCardSpecCard($0.element, in: category)
-                }
+        VStack(spacing: 8) {
+            if let network = plan.networkDescription {
+                HostingPlanCardSpecRow("Network", value: network)
+            }
+
+            if let databases = plan.databases {
+                HostingPlanCardSpecRow("Databases", value: count(databases))
+            }
+
+            if let backups = plan.backups {
+                HostingPlanCardSpecRow("Backups", value: count(backups))
+            }
+
+            if let allocations = plan.allocations {
+                HostingPlanCardSpecRow("Ports", value: count(allocations))
             }
         }
+        .padding(.horizontal, 4)
     }
 
-    private var specs: [(icon: String, text: String)] {
-        var items: [(String, String)] = []
-
-        if let network = plan.networkDescription {
-            items.append(("network", network))
-        }
-
-        if let databases = plan.databases {
-            items.append(("externaldrive.fill", "\(databases) DB's"))
-        }
-
-        if let backups = plan.backups {
-            items.append(("clock.arrow.circlepath", "\(backups) backups"))
-        }
-
-        if let allocations = plan.allocations {
-            items.append(("number", "\(allocations) ports"))
-        }
-
-        return items
+    private func count(_ value: Int) -> String {
+        value > 0 ? value.formatted() : "—"
     }
 }

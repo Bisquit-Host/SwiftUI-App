@@ -1,37 +1,30 @@
 import ScrechKit
 
 struct HostingPlanCardKeySpec: View {
-    private let icon, value: String
+    private let value: String
     private let label: Text
-    private let category: BillingHostingCategory
 
-    init(_ icon: String, value: String, label: Text, in category: BillingHostingCategory) {
-        self.icon = icon
+    init(_ value: String, label: Text) {
         self.value = value
         self.label = label
-        self.category = category
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Image(systemName: icon)
-                .footnote(.semibold)
-                .foregroundStyle(category.tint)
-
+        VStack(spacing: 2) {
             Text(value)
-                .headline()
+                .title3(.semibold)
                 .monospacedDigit()
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
 
             label
-                .caption2()
+                .caption()
                 .secondary()
                 .lineLimit(1)
+                .minimumScaleFactor(0.8)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(10)
-        .background(.fill.quaternary, in: .rect(cornerRadius: 14))
+        .frame(maxWidth: .infinity)
+        .padding(.horizontal, 4)
         .accessibilityElement(children: .combine)
     }
 }

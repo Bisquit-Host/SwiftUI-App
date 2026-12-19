@@ -23,13 +23,8 @@ struct AgentChatActivityGroupView: View {
                 Button {
                     toggle()
                 } label: {
-                    HStack(alignment: .firstTextBaseline) {
-                        AgentChatActivityRow(activity: latest)
-                        
-                        ProgressView()
-                            .controlSize(.mini)
-                    }
-                    .contentShape(.rect)
+                    AgentChatActivityRow(activity: latest, isInProgress: true)
+                        .contentShape(.rect)
                 }
                 .buttonStyle(.plain)
                 .id(latest.id)

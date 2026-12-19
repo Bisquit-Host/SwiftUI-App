@@ -20,7 +20,7 @@ struct HostingPlanCardPrice: View {
         HStack(alignment: .center, spacing: 12) {
             VStack(alignment: .leading, spacing: 0) {
                 Text(price)
-                    .title2(.bold)
+                    .title(.bold)
                     .monospacedDigit()
                     .foregroundStyle(isAvailable ? .primary : .secondary)
                     .contentTransition(.numericText())
@@ -36,7 +36,8 @@ struct HostingPlanCardPrice: View {
                 Button("Buy", systemImage: "cart.fill") {
                     onPurchase?()
                 }
-                .subheadline(.semibold)
+                .bold()
+                .controlSize(.large)
 #if !os(visionOS)
                 .buttonStyle(.glassProminent)
 #else
