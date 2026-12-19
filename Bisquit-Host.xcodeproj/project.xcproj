@@ -37,7 +37,7 @@
       "kind": "remote",
       "repository": "https://github.com/onevcat/Kingfisher",
       "version": {
-        "up-to-next-major-version": "8.16.0",
+        "up-to-next-major-version": "8.17.2",
       },
     }, {
       "kind": "remote",
