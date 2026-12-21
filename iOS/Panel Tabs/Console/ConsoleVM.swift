@@ -14,7 +14,6 @@ final class ConsoleVM {
     var commandHistoryLoading = false
     var command = ""
     var fontSize = 10.0
-    var lastMessageIndex = 0
     
     func sendCommand() async {
         await CalagopusNet.sendCommand(id, command: command)

@@ -45,11 +45,16 @@ struct HomeView: View {
             }
             .withNavDestinations()
             .toolbar {
-                if showsBillingToolbar, let user = dashboardVM.user {
+                if showsBillingToolbar, let balance = dashboardVM.balance {
                     ToolbarItem(placement: .topBarLeading) {
-                        BillingDashboardBalance(user) {
+                        BillingDashboardBalance(balance) {
                             preselectedTopupProviderID = nil
                             sheetTopup = true
+                            
+                            // The cached balance is tappable before the user is loaded
+                            if dashboardVM.user == nil {
+                                refreshBillingUser()
+                            }
                         }
                     }
                 }
@@ -138,7 +143,7 @@ struct HomeView: View {
     
     private func loadBillingUser() async {
         guard showsBillingToolbar else {
-            dashboardVM.user = nil
+            dashboardVM.reset()
             return
         }
         

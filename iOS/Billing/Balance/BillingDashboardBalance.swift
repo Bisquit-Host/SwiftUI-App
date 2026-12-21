@@ -9,9 +9,9 @@ struct BillingDashboardBalance: View {
     private let currency: BillingCurrency
     private let topupAction: () -> Void
     
-    init(_ user: BillingUser, topupAction: @escaping () -> Void) {
-        self.balance = user.totalBalance
-        self.currency = user.currency
+    init(_ balance: BillingBalance, topupAction: @escaping () -> Void) {
+        self.balance = balance.amount
+        self.currency = balance.currency
         self.topupAction = topupAction
     }
     
@@ -44,7 +44,7 @@ struct BillingDashboardBalance: View {
 }
 
 #Preview {
-    BillingDashboardBalance(.preview) {}
+    BillingDashboardBalance(BillingBalance(amount: 120_000, currency: .EUR)) {}
         .darkSchemePreferred()
         .environmentObject(ValueStore())
 }

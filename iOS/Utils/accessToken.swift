@@ -3,6 +3,7 @@ import Calagopus
 nonisolated private let billingSessionTokenKey = "session_token"
 nonisolated private let legacyAccessTokenKey = "access_token"
 nonisolated let billingServicesCacheKey = "billing_services_cache"
+nonisolated let billingBalanceCacheKey = "billing_balance_cache"
 
 nonisolated func accessToken() -> String? {
     if let sessionToken = Keychain.load(key: billingSessionTokenKey), !sessionToken.isEmpty {
@@ -22,8 +23,7 @@ nonisolated func saveBillingSessionToken(_ token: String) {
     PanelSessionStore.delete()
 #endif
     
-    // Cached services belong to the previous session
-    UserDefaults.standard.removeObject(forKey: billingServicesCacheKey)
+    clearBillingCache()
     
     Keychain.save(token, forKey: billingSessionTokenKey)
     Keychain.delete(key: legacyAccessTokenKey)
@@ -46,11 +46,17 @@ nonisolated func deleteBillingSessionToken() -> Bool {
     let deletedSessionToken = Keychain.delete(key: billingSessionTokenKey)
     let deletedLegacyToken = Keychain.delete(key: legacyAccessTokenKey)
     
-    UserDefaults.standard.removeObject(forKey: billingServicesCacheKey)
+    clearBillingCache()
     
 #if os(iOS) || os(visionOS) || os(watchOS)
     deletePanelSession()
 #endif
     
     return deletedSessionToken || deletedLegacyToken
+}
+
+/// Cached billing data belongs to the session it was loaded with
+nonisolated private func clearBillingCache() {
+    UserDefaults.standard.removeObject(forKey: billingServicesCacheKey)
+    UserDefaults.standard.removeObject(forKey: billingBalanceCacheKey)
 }

@@ -12,7 +12,6 @@ struct Console: View {
         vm = ConsoleVM(id)
     }
     
-    @State private var lastMessageIndex = 0
     @State private var fontDesign: Font.Design = .monospaced
     
     //    private let fontSizes = [8, 10, 12, 14]
@@ -26,40 +25,18 @@ struct Console: View {
     var body: some View {
         VStack {
             ScrollView {
-                ScrollViewReader { proxy in
-                    VStack(alignment: .leading) {
-                        ForEach(panelVM.searchedMessages.indices, id: \.self) { index in
-                            Text(panelVM.searchedMessages[index])
-                                .fontDesign(fontDesign)
-                                .fontSize(vm.fontSize)
-                                .multilineTextAlignment(.leading)
-                                .task {
-                                    if index == panelVM.searchedMessages.count - 1 {
-                                        lastMessageIndex = index
-                                    }
-                                }
-                        }
-                    }
-                    .padding(.bottom, 10)
-                    .textSelection(.enabled)
-                    .task {
-                        try? await Task.sleep(for: .seconds(1))
-
-                        if let _ = panelVM.searchedMessages.last {
-                            withAnimation {
-                                proxy.scrollTo(panelVM.searchedMessages.count - 1, anchor: .bottom)
-                            }
-                        }
-                    }
-                    .onChange(of: panelVM.searchedMessages) {
-                        if lastMessageIndex == panelVM.searchedMessages.count - 2 {
-                            withAnimation {
-                                proxy.scrollTo(panelVM.searchedMessages.count - 1, anchor: .bottom)
-                            }
-                        }
+                VStack(alignment: .leading) {
+                    ForEach(panelVM.searchedMessages.indices, id: \.self) {
+                        Text(panelVM.searchedMessages[$0])
+                            .fontDesign(fontDesign)
+                            .fontSize(vm.fontSize)
+                            .multilineTextAlignment(.leading)
                     }
                 }
+                .padding(.bottom, 10)
+                .textSelection(.enabled)
             }
+            .consoleAutoScroll()
             .scrollIndicators(.never)
             .toolbar {
                 Button("Open in a separate window", systemImage: "macwindow.on.rectangle") {

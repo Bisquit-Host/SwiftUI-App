@@ -27,10 +27,17 @@ struct HomeTabView: View {
                         NavigationStack {
                             Dashboard()
                                 .toolbar {
-                                    if let user = dashboardVM.user {
+                                    if let balance = dashboardVM.balance {
                                         ToolbarItem(placement: .topBarLeading) {
-                                            BillingDashboardBalance(user) {
+                                            BillingDashboardBalance(balance) {
                                                 sheetTopup = true
+                                                
+                                                // The cached balance is tappable before the user is loaded
+                                                if dashboardVM.user == nil {
+                                                    Task {
+                                                        await dashboardVM.fetchUserInfo()
+                                                    }
+                                                }
                                             }
                                         }
                                     }
@@ -71,6 +78,11 @@ struct HomeTabView: View {
                         .navigationTitle("Finance stuff")
                         .navigationBarTitleDisplayMode(.inline)
                 }
+            }
+        }
+        .onChange(of: store.accessToken) { _, accessToken in
+            if accessToken?.isEmpty ?? true {
+                dashboardVM.reset()
             }
         }
         .animation(.default, value: dashboardVM.user)

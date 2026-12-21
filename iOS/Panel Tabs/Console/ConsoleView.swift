@@ -6,44 +6,15 @@ struct ConsoleView: View {
     
     var body: some View {
         ScrollView {
-            ScrollViewReader { proxy in
-                VStack(alignment: .leading) {
-                    ForEach(panelVM.searchedMessages.indices, id: \.self) { index in
-                        let message = panelVM.searchedMessages[index]
-                        
-                        ConsoleMessage(message, index: index)
-                    }
-                }
-                .padding(.bottom, 10)
-                .textSelection(.enabled)
-                .task {
-                    try? await Task.sleep(for: .seconds(1))
-                    
-                    if let _ = panelVM.searchedMessages.last {
-                        withAnimation {
-                            proxy.scrollTo(panelVM.searchedMessages.count - 1, anchor: .bottom)
-                        }
-                    }
-                }
-                .onChange(of: panelVM.isConsoleLoading) { _, isLoading in
-                    guard !isLoading, panelVM.searchedMessages.isEmpty == false else { return }
-                    
-                    var transaction = Transaction()
-                    transaction.disablesAnimations = true
-                    
-                    withTransaction(transaction) {
-                        proxy.scrollTo(panelVM.searchedMessages.count - 1, anchor: .bottom)
-                    }
-                }
-                .onChange(of: panelVM.searchedMessages) {
-                    if vm.lastMessageIndex == panelVM.searchedMessages.count - 2 {
-                        withAnimation {
-                            proxy.scrollTo(panelVM.searchedMessages.count - 1, anchor: .bottom)
-                        }
-                    }
+            VStack(alignment: .leading) {
+                ForEach(panelVM.searchedMessages.indices, id: \.self) {
+                    ConsoleMessage(panelVM.searchedMessages[$0])
                 }
             }
+            .padding(.bottom, 10)
+            .textSelection(.enabled)
         }
+        .consoleAutoScroll()
         .environment(vm)
         .environment(panelVM)
         .ignoresSafeArea(.keyboard)
