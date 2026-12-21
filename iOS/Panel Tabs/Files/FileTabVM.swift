@@ -33,6 +33,7 @@ final class FileTabVM: ObservableObject {
     @Published var searchField = ""
     @Published var newFileName = ""
     @Published var deleteSuccessHapticTrigger = false
+    @Published var moveSuccessHapticTrigger = false
     
     var fileCount: Int {
         filteredFiles.count
@@ -291,6 +292,25 @@ final class FileTabVM: ObservableObject {
         } catch {
             SystemAlert.error(error)
             
+        }
+    }
+    
+    @discardableResult
+    func moveFiles(_ names: [String], from source: String, to target: String) async -> Bool {
+        do {
+            let moved = try await CalagopusNet.client().moveFiles(server: id, names: names, from: source, to: target)
+            
+            guard moved > 0 else {
+                SystemAlert.error(FileMoveError.nothingMoved)
+                return false
+            }
+            
+            await fetchFiles(source)
+            moveSuccessHapticTrigger.toggle()
+            return true
+        } catch {
+            SystemAlert.error(error)
+            return false
         }
     }
     

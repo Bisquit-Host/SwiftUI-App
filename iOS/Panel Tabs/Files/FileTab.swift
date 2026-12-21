@@ -41,6 +41,7 @@ struct FileTab: View {
         .panelContentMargins()
         .animation(.easeOut, value: vm.filteredFiles.count)
         .hapticOn(vm.deleteSuccessHapticTrigger, as: .success)
+        .hapticOn(vm.moveSuccessHapticTrigger, as: .success)
         .environmentObject(vm)
         .safariCover($vm.showSafari, url: vm.downloadURL)
         .overlay {

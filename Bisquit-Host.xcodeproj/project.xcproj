@@ -73,7 +73,7 @@
       "kind": "remote",
       "repository": "https://github.com/Bisquit-Host/Calagopus-Swift",
       "version": {
-        "revision": "dced4f2a0667ada3f5bc26cca8bcc9d563a39d5a",
+        "revision": "58553bf03c247e0f281d3b28ffa062f732f2daba",
       },
     }, {
       "kind": "remote",
@@ -208,6 +208,7 @@
             "Panel Tabs/Files/FileIcon.swift",
             "Panel Tabs/Files/FileShareCache.swift",
             "Panel Tabs/Files/FileTabVM.swift",
+            "Panel Tabs/Files/Move/FileMoveError.swift",
             "Panel Tabs/Files/SharedFile.swift",
             "Panel Tabs/Logs/Log Card/LogCard.swift",
             "Panel Tabs/Logs/Log Card/LogCardEvent.swift",
