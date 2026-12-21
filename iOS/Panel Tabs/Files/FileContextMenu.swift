@@ -18,6 +18,7 @@ struct FileContextMenu: ViewModifier {
     @State private var alertDelete = false
     @State private var sheetPermissions = false
     @State private var sheetArchiveFormat = false
+    @State private var sheetMove = false
 #if os(iOS)
     @State private var shareURL: FileShareURL? = nil
 #endif
@@ -67,6 +68,10 @@ struct FileContextMenu: ViewModifier {
                         alertRename = true
                     }
                     
+                    Button("Move", systemImage: "arrow.right.doc.on.clipboard") {
+                        sheetMove = true
+                    }
+                    
                     Button(isArchive ? "Decompress" : "Compress", systemImage: isArchive ? "arrow.up.bin" : "archivebox", action: archive)
                     
                     if !mimeType.contains("directory") {
@@ -94,6 +99,10 @@ struct FileContextMenu: ViewModifier {
             }
             .sheet($sheetPermissions) {
                 FilePermissionsParent(file, at: path)
+            }
+            .sheet($sheetMove) {
+                FileMoveSheet(id, file: file, from: path)
+                    .environmentObject(vm)
             }
             .sheet($sheetArchiveFormat) {
                 ArchiveFormatSheet(fileName: name) {

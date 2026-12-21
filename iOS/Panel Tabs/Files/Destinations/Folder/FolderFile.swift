@@ -59,6 +59,7 @@ struct FolderFile: View {
         }
         .searchableIf(!vm.files.isEmpty/* && !alertNewFolder*/, text: $vm.searchField)
         .hapticOn(vm.deleteSuccessHapticTrigger, as: .success)
+        .hapticOn(vm.moveSuccessHapticTrigger, as: .success)
         .environmentObject(vm)
         .safariCover($vm.showSafari, url: vm.downloadURL)
         .fullScreenCover($agentChatPresented) {
