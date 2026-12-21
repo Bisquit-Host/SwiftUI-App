@@ -10,6 +10,11 @@ struct Dashboard: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
+                if vm.user?.emailVerified == false {
+                    EmailVerificationCard()
+                        .padding(.horizontal)
+                }
+                
                 DashboardMyServicesSection()
                     .environment(myServicesVM)
                 
