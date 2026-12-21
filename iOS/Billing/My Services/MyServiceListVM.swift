@@ -21,12 +21,27 @@ final class MyServiceListVM {
         isCloudLoading || isGameLoading || isBotLoading
     }
     
+    init() {
+        guard let cache = BillingServicesCache.load() else { return }
+        
+        cloudServices = cache.cloud
+        gameServices = cache.game
+        botServices = cache.bot
+    }
+    
     func loadMyServices() async {
+        guard let token = accessToken() else { return }
+        
         async let cloud: () = fetchMyCloudServices()
         async let game: () = fetchMyGameServices()
         async let bot: () = fetchMyBotServices()
         
         let _ = await (cloud, game, bot)
+        
+        // The user may have logged out or switched accounts while loading
+        guard token == accessToken() else { return }
+        
+        BillingServicesCache(cloud: cloudServices, game: gameServices, bot: botServices).save()
     }
     
     func fetchMyCloudServices() async {

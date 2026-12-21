@@ -2,6 +2,7 @@ import Calagopus
 
 nonisolated private let billingSessionTokenKey = "session_token"
 nonisolated private let legacyAccessTokenKey = "access_token"
+nonisolated let billingServicesCacheKey = "billing_services_cache"
 
 nonisolated func accessToken() -> String? {
     if let sessionToken = Keychain.load(key: billingSessionTokenKey), !sessionToken.isEmpty {
@@ -20,6 +21,9 @@ nonisolated func saveBillingSessionToken(_ token: String) {
 #if os(iOS) || os(visionOS) || os(watchOS)
     PanelSessionStore.delete()
 #endif
+    
+    // Cached services belong to the previous session
+    UserDefaults.standard.removeObject(forKey: billingServicesCacheKey)
     
     Keychain.save(token, forKey: billingSessionTokenKey)
     Keychain.delete(key: legacyAccessTokenKey)
@@ -41,6 +45,8 @@ nonisolated func saveBillingSessionToken(_ token: String) {
 nonisolated func deleteBillingSessionToken() -> Bool {
     let deletedSessionToken = Keychain.delete(key: billingSessionTokenKey)
     let deletedLegacyToken = Keychain.delete(key: legacyAccessTokenKey)
+    
+    UserDefaults.standard.removeObject(forKey: billingServicesCacheKey)
     
 #if os(iOS) || os(visionOS) || os(watchOS)
     deletePanelSession()

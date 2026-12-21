@@ -1,43 +1,37 @@
 import SwiftUI
 
 struct DashboardMyServicesSection: View {
-    @State private var servicesVM = MyServiceListVM()
-    @State private var operationsVM = SheetTopupVM()
+    @Environment(DashboardMyServicesVM.self) private var vm
     
     var body: some View {
         BillingSectionCard("My services", showsBackground: false) {
-            if (servicesVM.isLoading && servicesVM.services.isEmpty) || (operationsVM.isLoading && operationsVM.operations.isEmpty) {
+            switch vm.state {
+            case .loading:
                 ProgressView()
                     .frame(maxWidth: .infinity, alignment: .center)
                 
-            } else if servicesVM.services.isEmpty && operationsVM.operations.isEmpty {
+            case .testAccess:
                 DashboardTestAccessRequestView()
                 
-            } else if servicesVM.services.isEmpty {
+            case .empty:
                 Text("No services yet")
                     .secondary()
                     .footnote()
-            } else {
-                ForEach(servicesVM.services, id: \.listID) {
+                
+            case .loaded:
+                ForEach(vm.services, id: \.listID) {
                     MyServiceCard($0)
                 }
             }
         }
         .task {
-            await reload()
+            await vm.reload()
         }
         .task {
             for await _ in NotificationCenter.default.notifications(named: .billingMyServicesShouldRefresh) {
-                await reload()
+                await vm.reload()
             }
         }
-    }
-    
-    private func reload() async {
-        async let services: () = servicesVM.loadMyServices()
-        async let operations: () = operationsVM.fetchOperations()
-        
-        let _ = await (services, operations)
     }
 }
 
@@ -45,6 +39,7 @@ struct DashboardMyServicesSection: View {
     NavigationStack {
         DashboardMyServicesSection()
             .environment(DashboardVM())
+            .environment(DashboardMyServicesVM())
     }
     .environmentObject(ValueStore())
     .darkSchemePreferred()

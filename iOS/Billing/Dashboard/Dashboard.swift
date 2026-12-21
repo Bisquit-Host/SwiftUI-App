@@ -2,13 +2,17 @@ import ScrechKit
 
 struct Dashboard: View {
     @State private var ticketVM = TicketListVM()
+    @State private var myServicesVM = DashboardMyServicesVM()
     @Environment(DashboardVM.self) private var vm
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @EnvironmentObject private var store: ValueStore
     
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 DashboardMyServicesSection()
+                    .environment(myServicesVM)
+                
                 DashboardAvailableServices()
                 
                 DashboardActiveTicketsSection()
@@ -28,6 +32,7 @@ struct Dashboard: View {
             }
         }
         .animation(.default, value: vm.user)
+        .animation(store.bigAssAnimations && !reduceMotion ? .smooth : nil, value: myServicesVM.state)
     }
     
     private func refresh() {

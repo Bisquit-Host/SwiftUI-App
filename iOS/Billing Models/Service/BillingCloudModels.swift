@@ -1,6 +1,6 @@
 import SwiftUI
 
-nonisolated enum BillingServiceState: String, Decodable, Sendable {
+nonisolated enum BillingServiceState: String, Codable, Sendable {
     case installing = "INSTALLING",
          active = "ACTIVE",
          suspended = "SUSPENDED",
@@ -22,18 +22,18 @@ nonisolated enum BillingServiceState: String, Decodable, Sendable {
     }
 }
 
-nonisolated struct ServiceLocationSummary: Decodable, Equatable, Sendable {
+nonisolated struct ServiceLocationSummary: Codable, Equatable, Sendable {
     let name: String
     let flagUrl: String?
 }
 
-nonisolated struct ServiceSummaryPackage: Decodable, Equatable, Sendable {
+nonisolated struct ServiceSummaryPackage: Codable, Equatable, Sendable {
     let name: String
     let bonusBalanceAllowed: Bool?
     let windowsAllowed: Bool?
 }
 
-nonisolated struct CloudServiceSummary: Decodable, Identifiable, Equatable, Sendable {
+nonisolated struct CloudServiceSummary: Codable, Identifiable, Equatable, Sendable {
     let id: Int
     let name: String
     let price: Int64
