@@ -12,6 +12,7 @@ final class QuickLookFileVM {
     var fileURL: URL? = nil
     var isSensitive = false
     var metadata: [URLResourceKey: Any]? = nil
+    var provenance = ImageProvenance()
     
     @ObservationIgnored private var sharedFile: SharedFile?
     
@@ -29,6 +30,7 @@ final class QuickLookFileVM {
             
             self.sharedFile = sharedFile
             fileURL = destinationURL
+            provenance = await ImageProvenance.read(from: destinationURL)
         } catch {
             SystemAlert.error(error)
         }

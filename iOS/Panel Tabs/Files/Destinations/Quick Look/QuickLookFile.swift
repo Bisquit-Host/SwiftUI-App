@@ -31,6 +31,13 @@ struct QuickLookFile: View {
         .navigationTitle(name)
         .animation(.default, value: vm.fileURL)
         .blur(radius: vm.isSensitive ? 10 : 0)
+        .overlay(alignment: .top) {
+            if vm.provenance.hasAITag {
+                ImageProvenanceBadges(vm.provenance)
+                    .transition(.opacity)
+            }
+        }
+        .animation(.default, value: vm.provenance)
         .ignoresSafeArea(edges: .bottom)
         .sheet($sheetMetadata) {
             MetadataList(vm.metadata)
