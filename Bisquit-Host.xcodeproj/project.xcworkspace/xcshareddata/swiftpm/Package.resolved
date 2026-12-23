@@ -6,8 +6,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/sparrowcode/AlertKit",
       "state" : {
-        "revision" : "a8fad65899649cf8baaea37956b08b06546a717e",
-        "version" : "6.0.0"
+        "revision" : "da56b049ef443e0ecab6820885976518e2e21523",
+        "version" : "6.0.1"
       }
     },
     {
