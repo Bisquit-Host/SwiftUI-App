@@ -20,7 +20,9 @@ struct BillingSettings: View {
                     BillingSecuritySettings(user)
                     AuthAppsSection($user)
                 }
-
+                
+                DocumentsSection()
+                
                 AccountRemovalSection()
             }
             .transition(.opacity.combined(with: .move(edge: .top)))
