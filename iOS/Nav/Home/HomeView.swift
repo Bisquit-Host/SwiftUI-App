@@ -13,6 +13,7 @@ struct HomeView: View {
     @State private var sheetSettings = false
     @State private var sheetTopup = false
     @State private var sheetAgentChat = false
+    @State private var isTopupPending = false
     
     var body: some View {
         @Bindable var nav = nav
@@ -79,7 +80,7 @@ struct HomeView: View {
             }
         }
         .environment(dashboardVM)
-        .sheet($sheetSettings) {
+        .sheet(isPresented: $sheetSettings, onDismiss: presentPendingTopup) {
             NavigationStack {
                 SettingsView($dashboardVM.user)
                     .environment(dashboardVM)
@@ -88,7 +89,7 @@ struct HomeView: View {
             .modifier(AppearancePreferenceModifier(presentingColorScheme: colorScheme))
 #endif
         }
-        .fullScreenCover($sheetAgentChat) {
+        .fullScreenCover(isPresented: $sheetAgentChat, onDismiss: presentPendingTopup) {
             NavigationStack {
                 AgentChatView()
             }
@@ -107,7 +108,7 @@ struct HomeView: View {
         }
         .onAppIntentExecution(OpenBalanceTopupIntent.self) {
             preselectedTopupProviderID = $0.target.id
-            sheetTopup = true
+            presentTopup()
             refreshBillingUser()
         }
         .task(id: store.accessToken) {
@@ -175,8 +176,29 @@ struct HomeView: View {
         
         store.homeSelectedTab = .billing
         preselectedTopupProviderID = nil
-        sheetTopup = true
+        presentTopup()
         refreshBillingUser()
+    }
+    
+    private func presentTopup() {
+        guard sheetSettings || sheetAgentChat else {
+            sheetTopup = true
+            return
+        }
+        
+        // Only one sheet can be presented at a time, so wait for the current one to close
+        isTopupPending = true
+        sheetSettings = false
+        sheetAgentChat = false
+    }
+    
+    private func presentPendingTopup() {
+        guard isTopupPending else {
+            return
+        }
+        
+        isTopupPending = false
+        sheetTopup = true
     }
 }
 
