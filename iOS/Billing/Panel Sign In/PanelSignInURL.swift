@@ -1,7 +1,7 @@
 import Foundation
 
 nonisolated enum PanelSignInURL {
-    private static let webHosts = ["my.bisquit.host", "test-my.bisquit.host"]
+    private static let webHosts = [Brand.billingDomain, "test-" + Brand.billingDomain]
     private static let authorizationPath = "/oidc/authorize"
     private static let requestIDName = "request_id"
 
@@ -35,7 +35,7 @@ nonisolated enum PanelSignInURL {
             }
 
             return components.path == authorizationPath
-        case "bisq":
+        case Brand.urlScheme:
             return components.host?.lowercased() == "oidc" && components.path == "/authorize"
         default:
             return false

@@ -11,7 +11,7 @@ struct PowerWidgetView: View {
     
     var body: some View {
         if id.isEmpty || id.count != 8 {
-            ConfigureWidgetView("Bisquit.Host", image: Image(.defaultIcon), lastStep: "3. **Choose a server** from the list")
+            ConfigureWidgetView("\(Brand.name)", image: Image(.defaultIcon), lastStep: "3. **Choose a server** from the list")
         } else {
             VStack {
                 Text(id)

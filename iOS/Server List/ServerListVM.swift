@@ -7,7 +7,6 @@ final class ServerListVM {
     private(set) var servers: [CalagopusServer] = []
     
     // MARK: - Sheets / Alerts
-    var sheetDiscover = false
     var sheetAgentChat = false
     var showBilling = false
     
@@ -33,7 +32,7 @@ final class ServerListVM {
     
     /// Shared with the Spotlight Preview extension
     private var serverCache: UserDefaults {
-        UserDefaults(suiteName: "group.Bisquit-host") ?? .standard
+        UserDefaults(suiteName: Brand.appGroup) ?? .standard
     }
     
     /// Loads server list array from the app group

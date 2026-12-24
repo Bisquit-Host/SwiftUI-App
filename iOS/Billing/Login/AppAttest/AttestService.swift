@@ -8,7 +8,7 @@ actor AttestService {
     static let shared = AttestService()
     
     private let service = DCAppAttestService.shared
-    private let logger = Logger(subsystem: "host.bisquit.Bisquit-host", category: "AppAttest")
+    private let logger = Logger(subsystem: Brand.id, category: "AppAttest")
     private let keychain = AppAttestKeychain()
     
     private var cachedKeyID: String?

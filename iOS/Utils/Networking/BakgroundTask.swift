@@ -3,7 +3,7 @@ import BackgroundTasks
 extension BisquitHost {
     struct BackgroundTaskManager {
         static func scheduleAppRefresh(after interval: TimeInterval = 3600) {
-            let req = BGAppRefreshTaskRequest(identifier: "host.bisquit.Bisquit-Host.Background-Task")
+            let req = BGAppRefreshTaskRequest(identifier: Brand.backgroundTaskID)
             req.earliestBeginDate = .now.addingTimeInterval(interval)
             
             try? BGTaskScheduler.shared.submit(req)

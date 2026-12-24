@@ -1,0 +1,52 @@
+// Everything that makes the app Crunchy.Host
+// Keep the keys in sync with Bisquit.xcconfig
+//
+// Domains and links have no https://, because // starts a comment in xcconfig files
+// Links can be empty, the app hides what a brand doesn't have
+
+// MARK: - App
+BRAND_NAME = Crunchy.Host
+
+// Root of every bundle, iCloud, keychain and background task ID
+// Listed in the AASA files of crunchy.host and my.crunchy.host
+BRAND_ID = host.crunchy.Crunchy-host
+BRAND_APP_GROUP = group.Crunchy-host
+BRAND_BACKGROUND_TASK_ID = host.crunchy.Crunchy-host.Background-Task
+BRAND_URL_SCHEME = crunchy
+
+// Fill in once the app exists in App Store Connect, update checks are off until then
+BRAND_APP_STORE_ID =
+
+// Has to be created in App Store Connect
+BRAND_TOPUP_PRODUCT_ID = host.crunchy.topup.10eur
+
+// Billing currencies offered at sign-up, the first one is used when there is no account
+BRAND_CURRENCIES = EUR
+
+// Shows the Live Activity button in the panel, Calagopus sends their updates through push-activity.bisquit.host
+BRAND_LIVE_ACTIVITIES = NO
+
+// MARK: - Assets
+BRAND_ALTERNATE_ICONS =
+EXCLUDED_SOURCE_FILE_NAMES = */iOS/production.storekit */iOS/Assets.xcassets */iOS/Icons/* */watchOS/Assets.xcassets */visionOS/Assets.xcassets */Widgets/Assets.xcassets
+
+// MARK: - Domains
+BRAND_WEB_DOMAIN = crunchy.host
+BRAND_BILLING_DOMAIN = my.crunchy.host
+BRAND_PANEL_DOMAIN = panel.crunchy.host
+BRAND_API_DOMAIN = api.crunchy.host
+
+// MARK: - Links
+BRAND_TERMS_LINK = crunchy.host/terms
+BRAND_PRIVACY_LINK = crunchy.host/privacy
+BRAND_CONSENT_LINK =
+BRAND_WIKI_LINK = crunchy.host/docs
+BRAND_STATUS_LINK =
+BRAND_TELEGRAM_LINK =
+BRAND_DISCORD_LINK = discord.gg/kdRQgbUznJ
+BRAND_TESTFLIGHT_LINK =
+BRAND_FEEDBACK_EMAIL = info@crunchy.host
+
+// MARK: - Public keys
+BRAND_HCAPTCHA_SITE_KEY = 4a58430c-64a8-490e-85e8-c3ba962c2ce2
+BRAND_STRIPE_PUBLISHABLE_KEY = pk_live_51TUnCSDrvJsYQbBtdOFTROq6eiuGs9CNaOsq8AnftyED5Wzo14tGW4LFkrsyNT7y09PQNxzREeTVzxeRy4XUlNA500kPAEtYlF

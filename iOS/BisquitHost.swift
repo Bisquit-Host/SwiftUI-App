@@ -34,7 +34,7 @@ struct BisquitHost: App {
         FileShareCache.clearLeftovers()
 
         do {
-            try Tips.configure([.displayFrequency(.immediate), .datastoreLocation(.groupContainer(identifier: "group.Bisquit-host")), .cloudKitContainer(.automatic)])
+            try Tips.configure([.displayFrequency(.immediate), .datastoreLocation(.groupContainer(identifier: Brand.appGroup)), .cloudKitContainer(.automatic)])
         } catch {
             Logger().error("Error initializing TipKit \(error)")
         }
@@ -55,14 +55,14 @@ struct BisquitHost: App {
         }
         .environment(nav)
         .environmentObject(store)
-        .defaultAppStorage(.init(suiteName: "group.Bisquit-host")!)
+        .defaultAppStorage(.init(suiteName: Brand.appGroup)!)
 #if !os(watchOS)
         .onChange(of: phase) { _, newPhase in
             if newPhase == .background {
                 BackgroundTaskManager.scheduleAppRefresh()
             }
         }
-        .backgroundTask(.appRefresh("host.bisquit.Bisquit-Host.Background-Task")) {
+        .backgroundTask(.appRefresh(Brand.backgroundTaskID)) {
             await BackgroundTaskManager.handleAppRefresh()
         }
 #endif

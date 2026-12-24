@@ -5,7 +5,7 @@ struct ServerListUpdateButton: View {
     @Environment(\.openURL) private var openURL
     
     var body: some View {
-        if securityTasks.alertUpdate, let url = URL(string: Endpoint.updateApp) {
+        if securityTasks.alertUpdate, let url = Endpoint.updateApp.flatMap({ URL(string: $0) }) {
             Button {
                 openURL(url)
             } label: {

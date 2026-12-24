@@ -278,7 +278,7 @@ func logoutPanelSessionIfPossible() async {
         return
     }
     
-    let baseURL = credential.baseURL ?? CalagopusClient.defaultBaseURL
+    let baseURL = credential.baseURL ?? CalagopusNet.defaultBaseURL
     let client = CalagopusClient(baseURL: baseURL, session: PanelSessionURLProtocol.session)
     
     do {

@@ -6,8 +6,8 @@
 	<string>development</string>
 	<key>com.apple.developer.icloud-container-identifiers</key>
 	<array>
-		<string>iCloud.host.bisquit.Bisquit-host</string>
-		<string>iCloud.host.bisquit.Bisquit-host.tips</string>
+		<string>iCloud.$(BRAND_ID)</string>
+		<string>iCloud.$(BRAND_ID).tips</string>
 	</array>
 	<key>com.apple.developer.icloud-services</key>
 	<array>
@@ -16,18 +16,18 @@
 	</array>
 	<key>com.apple.developer.ubiquity-container-identifiers</key>
 	<array>
-		<string>iCloud.host.bisquit.Bisquit-host</string>
-		<string>iCloud.host.bisquit.Bisquit-host.tips</string>
+		<string>iCloud.$(BRAND_ID)</string>
+		<string>iCloud.$(BRAND_ID).tips</string>
 	</array>
 	<key>com.apple.developer.ubiquity-kvstore-identifier</key>
-	<string>$(TeamIdentifierPrefix)host.bisquit.Bisquit-host.KeyValueStorage</string>
+	<string>$(TeamIdentifierPrefix)$(BRAND_ID).KeyValueStorage</string>
 	<key>com.apple.security.application-groups</key>
 	<array>
-		<string>group.Bisquit-host</string>
+		<string>$(BRAND_APP_GROUP)</string>
 	</array>
 	<key>keychain-access-groups</key>
 	<array>
-		<string>$(AppIdentifierPrefix)host.bisquit.Bisquit-host.Keychain</string>
+		<string>$(AppIdentifierPrefix)$(BRAND_ID).Keychain</string>
 	</array>
 </dict>
 </plist>

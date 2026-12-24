@@ -6,7 +6,7 @@ import AuthenticationServices
 @Observable
 final class OAuthVM: NSObject {
     private static let lastOAuthProviderKey = "last_oauth_provider"
-    private static let callbackHost = "my.bisquit.host"
+    private static let callbackHost = Brand.billingDomain
 
     /// Called after a sign-in stores a new session token, set by the app container
     var onAuthTokenChanged: (() -> Void)?
@@ -226,7 +226,7 @@ final class OAuthVM: NSObject {
         startWebAuthSession(authURL, provider: provider)
     }
 
-    /// Catches the provider redirect to my.bisquit.host in-process, so it works even when the system doesn't open the universal link
+    /// Catches the provider redirect to the billing domain in-process, so it works even when the system doesn't open the universal link
     private func startWebAuthSession(_ url: URL, provider: BillingAuthProvider) {
         let session = ASWebAuthenticationSession(
             url: url,
@@ -400,7 +400,7 @@ final class OAuthVM: NSObject {
             
             let result = await sessionCompleteAppleAuthorization(
                 code: code,
-                currency: .RUB,
+                currency: .brandDefault,
                 state: appleCredential.state ?? authorization.state,
                 user: appleCredential.sessionAppleUserProfile,
                 accessToken: accessToken(),

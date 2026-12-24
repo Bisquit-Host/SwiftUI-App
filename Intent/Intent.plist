@@ -2,6 +2,13 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>BisquitoNetAPIDomain</key>
+	<string>$(BRAND_API_DOMAIN)</string>
+	<key>Brand</key>
+	<dict>
+		<key>PanelDomain</key>
+		<string>$(BRAND_PANEL_DOMAIN)</string>
+	</dict>
 	<key>EXAppExtensionAttributes</key>
 	<dict>
 		<key>EXExtensionPointIdentifier</key>

@@ -19,7 +19,7 @@ final class HostingPlanListVM {
         isLoading = true
         defer { isLoading = false }
         
-        let effectiveCurrency = currency ?? .RUB
+        let effectiveCurrency = currency ?? .brandDefault
         
         async let bot: () = fetch(.bot, currency: effectiveCurrency)
         async let game: () = fetch(.game, currency: effectiveCurrency)
@@ -28,7 +28,7 @@ final class HostingPlanListVM {
         _ = await (bot, game, cloud)
     }
     
-    func load(_ category: BillingHostingCategory, currency: BillingCurrency = .RUB) async {
+    func load(_ category: BillingHostingCategory, currency: BillingCurrency = .brandDefault) async {
         isLoading = true
         defer { isLoading = false }
         

@@ -64,7 +64,7 @@ struct Intro: View {
                         .foregroundStyle(.white.secondary)
                         .blurOpacityEffect(initialAnimation)
                     
-                    Text("Bisquit.Host")
+                    Text(Brand.name)
                         .largeTitle(.bold)
                         .foregroundStyle(.white)
                         .textRenderer(TitleTextRenderer(titleProgress))

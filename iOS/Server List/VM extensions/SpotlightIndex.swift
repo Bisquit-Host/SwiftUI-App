@@ -11,7 +11,7 @@ extension ServerListVM {
 
             return CSSearchableItem(
                 uniqueIdentifier: server.id,
-                domainIdentifier: "host.bisquit.Bisquit-Host",
+                domainIdentifier: Brand.id,
                 attributeSet: attributeSet
             )
         }

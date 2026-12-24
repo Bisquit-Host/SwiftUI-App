@@ -53,7 +53,7 @@ struct StripeCardView: View {
                     .disabled(!vm.canSave)
                 }
                 
-                Label("Stripe processes your card, Bisquit.Host never sees its number", systemImage: "lock.fill")
+                Label("Stripe processes your card, \(Brand.name) never sees its number", systemImage: "lock.fill")
                     .footnote()
                     .secondary()
             }

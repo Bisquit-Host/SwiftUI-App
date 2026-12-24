@@ -35,7 +35,7 @@ struct Provider: AppIntentTimelineProvider {
     }
     
     private func getCpu() -> Double {
-        if let storage = UserDefaults(suiteName: "group.Bisquit-host") {
+        if let storage = UserDefaults(suiteName: Brand.appGroup) {
             storage.double(forKey: "widgetCpuUsage")
         } else {
             -1
@@ -43,7 +43,7 @@ struct Provider: AppIntentTimelineProvider {
     }
     
     private func getRam() -> Double {
-        if let storage = UserDefaults(suiteName: "group.Bisquit-host") {
+        if let storage = UserDefaults(suiteName: Brand.appGroup) {
             storage.double(forKey: "widgetRamUsage")
         } else {
             -1

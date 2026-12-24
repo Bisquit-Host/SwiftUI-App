@@ -6,7 +6,7 @@ import OSLog
 @MainActor
 final class UploadContinuedTask {
     private static let progressScale: Int64 = 1000
-    private static let logger = Logger(subsystem: "host.bisquit.Bisquit-Host", category: "UploadContinuedTask")
+    private static let logger = Logger(subsystem: Brand.id, category: "UploadContinuedTask")
 
     private let totalBytes: Int64
     private let fileCount: Int

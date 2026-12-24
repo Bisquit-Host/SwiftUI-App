@@ -28,6 +28,6 @@ struct CarouselCardView: View {
 }
 
 #Preview {
-    CarouselCardView(.init(.bisquit))
+    CarouselCardView(.init(.intro1))
         .darkSchemePreferred()
 }

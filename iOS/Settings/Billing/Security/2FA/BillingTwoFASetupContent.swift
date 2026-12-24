@@ -31,7 +31,7 @@ struct BillingTwoFASetupContent: View {
                 }
                 
                 ApplePasswords2FAButton(
-                    serviceName: "bisquit.host",
+                    serviceName: Brand.webDomain,
                     accountName: setup.accountName,
                     secret: setup.secret
                 )

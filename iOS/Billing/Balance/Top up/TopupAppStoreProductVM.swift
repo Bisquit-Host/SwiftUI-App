@@ -9,7 +9,7 @@ final class TopupAppStoreProductVM {
     private(set) var isPurchasing = false
     private(set) var loadFailed = false
 
-    private let productID = "host.bisquit.topup.10eur"
+    private let productID = Brand.topupProductID
 
     func loadProduct() async {
         guard product == nil, !isLoading else { return }

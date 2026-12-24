@@ -15,7 +15,7 @@ struct TicketCardAvatar: View {
                 return url
             }
             
-            guard let baseURL = URL(string: "https://api.bisquit.host") else { return nil }
+            guard let baseURL = URL(string: Brand.apiURL) else { return nil }
             let normalizedPath = avatar.drop(while: { $0 == "/" })
             return baseURL.appending(path: String(normalizedPath))
         }

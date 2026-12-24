@@ -10,9 +10,9 @@ final class HCaptchaVM {
     
     init() {
         self.hcaptcha = try? HCaptcha(
-            apiKey: "35f8534a-b950-4dea-b304-9b00f1a0f300",
+            apiKey: Brand.hCaptchaSiteKey,
             baseURL: URL(string: "http://localhost")!,
-            host: "my.bisquit.host",
+            host: Brand.billingDomain,
             theme: "dark"
         )
     }

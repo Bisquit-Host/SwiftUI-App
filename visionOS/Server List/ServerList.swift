@@ -17,7 +17,7 @@ struct ServerList: View {
             }
         }
         .navigationTitle("Server List")
-        .safariCover($vm.showBilling, url: "https://my.bisquit.host")
+        .safariCover($vm.showBilling, url: Brand.billingURL)
         .navigationBarBackButtonHidden()
         .task {
             await vm.fetchServers(store.adminServerList)
@@ -25,16 +25,6 @@ struct ServerList: View {
         .refreshable {
             await vm.fetchServers(store.adminServerList)
             store.adminServerList.toggle()
-        }
-        .sheet($vm.sheetDiscover) {
-            Discover()
-        }
-        .toolbar {
-            ToolbarItemGroup(placement: .topBarTrailing) {
-                Button("Useful links", systemImage: "sparkles") {
-                    vm.sheetDiscover = true
-                }
-            }
         }
     }
 }

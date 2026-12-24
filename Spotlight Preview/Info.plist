@@ -2,6 +2,13 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>Brand</key>
+	<dict>
+		<key>AppGroup</key>
+		<string>$(BRAND_APP_GROUP)</string>
+		<key>Name</key>
+		<string>$(BRAND_NAME)</string>
+	</dict>
 	<key>NSExtension</key>
 	<dict>
 		<key>NSExtensionAttributes</key>

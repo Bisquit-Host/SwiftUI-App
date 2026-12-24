@@ -18,11 +18,13 @@ struct InfoTab: View {
         }
         .scrollIndicators(.never)
         .toolbar {
-            PanelToolbarItem(placement: .topBarTrailing) {
-                InfoTabLiveActivity(server)
+            if Brand.supportsLiveActivities {
+                PanelToolbarItem(placement: .topBarTrailing) {
+                    InfoTabLiveActivity(server)
+                }
+                
+                ToolbarSpacer(.fixed, placement: .topBarTrailing)
             }
-            
-            ToolbarSpacer(.fixed, placement: .topBarTrailing)
             
             PanelToolbarItem(placement: .topBarTrailing) {
                 PowerSwitchToolbar()

@@ -11,7 +11,7 @@ struct ResourcesWidgetView: View {
     var body: some View {
         Group {
             if entry.id.isEmpty {
-                ConfigureWidgetView("Bisquit.Host", image: Image(.defaultIcon), lastStep: "3. **Choose a server** from the list")
+                ConfigureWidgetView("\(Brand.name)", image: Image(.defaultIcon), lastStep: "3. **Choose a server** from the list")
             } else {
                 ResourcesConfiguredWidgetView(entry)
             }

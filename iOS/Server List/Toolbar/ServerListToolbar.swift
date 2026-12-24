@@ -20,16 +20,6 @@ struct ServerListToolbar: ViewModifier {
                     ToolbarItem(placement: .topBarTrailing) {
                         AgentChatButton(Bindable(vm).sheetAgentChat)
                     }
-                    
-                    ToolbarSpacer(.fixed, placement: .topBarTrailing)
-                }
-                
-                // Discover
-                ToolbarItem(placement: .topBarTrailing) {
-                    SFButton("sparkles") {
-                        vm.sheetDiscover = true
-                    }
-                    .tint(Color.yellow.gradient)
                 }
                 
                 if showsSettings {

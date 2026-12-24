@@ -7,7 +7,7 @@ final class SecurityTasks {
     var alertUpdate = false
     var alertTwoFA = false
     
-    private let logger = Logger(subsystem: "host.bisquit.Bisquit-host", category: "SecurityTasks")
+    private let logger = Logger(subsystem: Brand.id, category: "SecurityTasks")
     
     func startCheck() async {
         try? await Task.sleep(for: .seconds(1))
@@ -19,7 +19,9 @@ final class SecurityTasks {
     }
     
     private func checkForUpdates() async {
-        let updateChecker = AppStoreUpdateChecker(appID: 1639409934)
+        guard let appID = Brand.appStoreID else { return }
+        
+        let updateChecker = AppStoreUpdateChecker(appID: appID)
         
         guard let status = await updateChecker.checkForUpdates() else {
             alertUpdate = false

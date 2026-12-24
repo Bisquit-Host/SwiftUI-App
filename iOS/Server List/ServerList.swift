@@ -24,7 +24,7 @@ struct ServerList: View {
         .scrollIndicators(.never)
         .navigationBarTitleDisplayMode(.inline)
         .animation(.default, value: vm.servers.count)
-        .safariCover($vm.showBilling, url: "https://my.bisquit.host")
+        .safariCover($vm.showBilling, url: Brand.billingURL)
         .overlay {
             if isBoundaryDay && !reduceMotion && store.bigAssAnimations {
                 VortexView(.slowSnow.makeUniqueCopy()) {
@@ -52,11 +52,6 @@ struct ServerList: View {
         .overlay {
             if vm.filteredServers.isEmpty, !vm.searchField.isEmpty {
                 ContentUnavailableView.search(text: vm.searchField)
-            }
-        }
-        .sheet($vm.sheetDiscover) {
-            NavigationStack {
-                Discover()
             }
         }
         .fullScreenCover($vm.sheetAgentChat) {

@@ -4,9 +4,62 @@
 <dict>
 	<key>BGTaskSchedulerPermittedIdentifiers</key>
 	<array>
-		<string>host.bisquit.Bisquit-Host.Background-Task</string>
+		<string>$(BRAND_BACKGROUND_TASK_ID)</string>
 		<string>$(PRODUCT_BUNDLE_IDENTIFIER).file-upload.*</string>
 	</array>
+	<key>BisquitoNetAPIDomain</key>
+	<string>$(BRAND_API_DOMAIN)</string>
+	<key>Brand</key>
+	<dict>
+		<key>APIDomain</key>
+		<string>$(BRAND_API_DOMAIN)</string>
+		<key>AlternateIcons</key>
+		<string>$(BRAND_ALTERNATE_ICONS)</string>
+		<key>AppGroup</key>
+		<string>$(BRAND_APP_GROUP)</string>
+		<key>AppStoreID</key>
+		<string>$(BRAND_APP_STORE_ID)</string>
+		<key>BackgroundTaskID</key>
+		<string>$(BRAND_BACKGROUND_TASK_ID)</string>
+		<key>BillingDomain</key>
+		<string>$(BRAND_BILLING_DOMAIN)</string>
+		<key>ConsentLink</key>
+		<string>$(BRAND_CONSENT_LINK)</string>
+		<key>Currencies</key>
+		<string>$(BRAND_CURRENCIES)</string>
+		<key>DiscordLink</key>
+		<string>$(BRAND_DISCORD_LINK)</string>
+		<key>FeedbackEmail</key>
+		<string>$(BRAND_FEEDBACK_EMAIL)</string>
+		<key>HCaptchaSiteKey</key>
+		<string>$(BRAND_HCAPTCHA_SITE_KEY)</string>
+		<key>ID</key>
+		<string>$(BRAND_ID)</string>
+		<key>Name</key>
+		<string>$(BRAND_NAME)</string>
+		<key>PanelDomain</key>
+		<string>$(BRAND_PANEL_DOMAIN)</string>
+		<key>PrivacyLink</key>
+		<string>$(BRAND_PRIVACY_LINK)</string>
+		<key>StatusLink</key>
+		<string>$(BRAND_STATUS_LINK)</string>
+		<key>StripePublishableKey</key>
+		<string>$(BRAND_STRIPE_PUBLISHABLE_KEY)</string>
+		<key>TelegramLink</key>
+		<string>$(BRAND_TELEGRAM_LINK)</string>
+		<key>TermsLink</key>
+		<string>$(BRAND_TERMS_LINK)</string>
+		<key>TestFlightLink</key>
+		<string>$(BRAND_TESTFLIGHT_LINK)</string>
+		<key>TopupProductID</key>
+		<string>$(BRAND_TOPUP_PRODUCT_ID)</string>
+		<key>URLScheme</key>
+		<string>$(BRAND_URL_SCHEME)</string>
+		<key>WebDomain</key>
+		<string>$(BRAND_WEB_DOMAIN)</string>
+		<key>WikiLink</key>
+		<string>$(BRAND_WIKI_LINK)</string>
+	</dict>
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>
@@ -15,10 +68,10 @@
 			<key>CFBundleURLIconFile</key>
 			<string></string>
 			<key>CFBundleURLName</key>
-			<string>host.bisquit.Bisquit-Host</string>
+			<string>$(BRAND_ID)</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>bisq</string>
+				<string>$(BRAND_URL_SCHEME)</string>
 			</array>
 		</dict>
 	</array>
@@ -52,7 +105,7 @@
 			<key>UIApplicationShortcutItemTitle</key>
 			<string>Top Up Balance</string>
 			<key>UIApplicationShortcutItemType</key>
-			<string>host.bisquit.Bisquit-Host.quick-action.top-up</string>
+			<string>$(BRAND_ID).quick-action.top-up</string>
 		</dict>
 	</array>
 	<key>UIBackgroundModes</key>

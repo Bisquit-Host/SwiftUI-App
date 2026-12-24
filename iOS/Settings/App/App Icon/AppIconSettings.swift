@@ -10,7 +10,7 @@ struct AppIconSettings: View {
     var body: some View {
         BillingSectionCard("Icon") {
             LazyVGrid(columns: columns, spacing: 10) {
-                ForEach(Icon.allCases) {
+                ForEach(Icon.available) {
                     AppIconCard($0, isSelected: store.currentIcon == $0)
                 }
             }

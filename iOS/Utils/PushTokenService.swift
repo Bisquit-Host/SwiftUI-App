@@ -7,7 +7,7 @@ import Calagopus
 import Device
 
 enum PushTokenService {
-    private static let logger = Logger(subsystem: "host.bisquit.Bisquit-host", category: "PushTokenService")
+    private static let logger = Logger(subsystem: Brand.id, category: "PushTokenService")
     private static let deviceIdKey = "push_device_id"
     
     static func sendIfPossible(accessToken: String, pushToken: String?) async {

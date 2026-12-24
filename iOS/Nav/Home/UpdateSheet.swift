@@ -33,7 +33,8 @@ struct UpdateSheet: View {
                 }
                 
                 UpdateSheetButton("View in App Store") {
-                    openURL(URL(string: Endpoint.updateApp)!)
+                    guard let url = Endpoint.updateApp.flatMap({ URL(string: $0) }) else { return }
+                    openURL(url)
                 }
             }
             .padding(.horizontal, 40)
@@ -42,10 +43,10 @@ struct UpdateSheet: View {
             Spacer()
         }
         .onAppear {
-            alertUpdate = true
+            alertUpdate = Brand.appStoreID != nil
         }
 #if os(iOS) || os(visionOS)
-        .appStoreOverlay($alertUpdate, id: 1639409934)
+        .appStoreOverlay($alertUpdate, id: Brand.appStoreID ?? 0)
 #endif
         .background(UpdateSheetBackground())
     }

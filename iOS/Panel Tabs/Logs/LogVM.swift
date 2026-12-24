@@ -88,7 +88,7 @@ final class LogVM {
     }
 
     static func actorImageURL(_ image: String?) -> URL? {
-        let baseURL = (try? CalagopusNet.client())?.baseURL ?? CalagopusClient.defaultBaseURL
+        let baseURL = (try? CalagopusNet.client())?.baseURL ?? CalagopusNet.defaultBaseURL
         return actorImageURL(image, relativeTo: baseURL)
     }
 

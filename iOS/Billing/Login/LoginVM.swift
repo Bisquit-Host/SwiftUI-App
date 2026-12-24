@@ -11,7 +11,7 @@ final class LoginVM {
     var isVerifying2FA = false
     var isAttesting = false
     var shouldShowCaptcha = false
-    var selectedCurrency: BillingCurrency = Locale.current.identifier.localizedCaseInsensitiveContains("ru") ? .RUB : .EUR
+    var selectedCurrency: BillingCurrency = .signupDefault
     
     var isSignUp = false {
         didSet {

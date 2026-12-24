@@ -3,10 +3,10 @@
 <plist version="1.0">
 <dict>
 	<key>WKCompanionAppBundleIdentifier</key>
-	<string>host.bisquit.Bisquit-host</string>
+	<string>$(BRAND_ID)$(BUNDLE_ID_SUFFIX)</string>
 	<key>BGTaskSchedulerPermittedIdentifiers</key>
 	<array>
-		<string>host.bisquit.Bisquit-Host.Background-Task</string>
+		<string>$(BRAND_BACKGROUND_TASK_ID)</string>
 	</array>
 	<key>NSUserActivityTypes</key>
 	<array>
@@ -20,6 +20,37 @@
 	<array>
 		<string>remote-notification</string>
 	</array>
+	<key>BisquitoNetAPIDomain</key>
+	<string>$(BRAND_API_DOMAIN)</string>
+	<key>Brand</key>
+	<dict>
+		<key>APIDomain</key>
+		<string>$(BRAND_API_DOMAIN)</string>
+		<key>AppGroup</key>
+		<string>$(BRAND_APP_GROUP)</string>
+		<key>AppStoreID</key>
+		<string>$(BRAND_APP_STORE_ID)</string>
+		<key>BillingDomain</key>
+		<string>$(BRAND_BILLING_DOMAIN)</string>
+		<key>ConsentLink</key>
+		<string>$(BRAND_CONSENT_LINK)</string>
+		<key>ID</key>
+		<string>$(BRAND_ID)</string>
+		<key>Name</key>
+		<string>$(BRAND_NAME)</string>
+		<key>PanelDomain</key>
+		<string>$(BRAND_PANEL_DOMAIN)</string>
+		<key>PrivacyLink</key>
+		<string>$(BRAND_PRIVACY_LINK)</string>
+		<key>TermsLink</key>
+		<string>$(BRAND_TERMS_LINK)</string>
+		<key>TestFlightLink</key>
+		<string>$(BRAND_TESTFLIGHT_LINK)</string>
+		<key>WebDomain</key>
+		<string>$(BRAND_WEB_DOMAIN)</string>
+		<key>WikiLink</key>
+		<string>$(BRAND_WIKI_LINK)</string>
+	</dict>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSExceptionDomains</key>

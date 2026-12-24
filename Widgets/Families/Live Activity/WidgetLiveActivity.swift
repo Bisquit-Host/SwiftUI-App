@@ -66,7 +66,7 @@ struct WidgetLiveActivity: Widget {
                     .bold()
                     .foregroundStyle(.orange)
             }
-            .widgetURL(URL(string: "bisquit:/server/\(context.attributes.id)/info"))
+            .widgetURL(URL(string: "\(Brand.urlScheme)://server/\(context.attributes.id)/info"))
             .keylineTint(.orange)
         }
     }

@@ -6,7 +6,7 @@ struct ApplePasswords2FAButton: View {
 
     private let url: URL?
 
-    init(serviceName: String, accountName: String, secret: String, issuer: String = "bisquit.host") {
+    init(serviceName: String, accountName: String, secret: String, issuer: String = Brand.webDomain) {
         url = ApplePasswords2FAURL.make(
             serviceName: serviceName,
             accountName: accountName,

@@ -21,7 +21,7 @@ struct ServerPreviewView: View {
             ContentUnavailableView(
                 "Server not found",
                 systemImage: "server.rack",
-                description: Text("Open Bisquit.Host to refresh your servers")
+                description: Text("Open \(Brand.name) to refresh your servers")
             )
         }
     }

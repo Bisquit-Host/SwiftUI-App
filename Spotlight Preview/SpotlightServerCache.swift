@@ -2,7 +2,7 @@ import Calagopus
 import OSLog
 
 enum SpotlightServerCache {
-    private static let suiteName = "group.Bisquit-host"
+    private static let suiteName = Brand.appGroup
     private static let key = "servers"
     
     static func server(id: String) -> CalagopusServer? {

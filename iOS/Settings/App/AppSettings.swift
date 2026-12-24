@@ -4,7 +4,9 @@ struct AppSettings: View {
     var body: some View {
         ScrollView {
 #if !os(visionOS)
-            AppIconSettings()
+            if Icon.available.count > 1 {
+                AppIconSettings()
+            }
 #endif
             CacheSettings()
             OtherAppSettings()

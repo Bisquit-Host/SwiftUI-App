@@ -7,12 +7,12 @@ final class HCaptchaVM: NSObject, ObservableObject {
     @Published var isLoading = true
     @Published var errorMessage: String?
     
-    private let siteKey = "35f8534a-b950-4dea-b304-9b00f1a0f300"
+    private let siteKey = Brand.hCaptchaSiteKey
     
     func configure(_ webView: WKWebView) {
         webView.navigationDelegate = self
         webView.configuration.userContentController.add(self, name: "captcha")
-        webView.loadHTMLString(html, baseURL: URL(string: "https://my.bisquit.host"))
+        webView.loadHTMLString(html, baseURL: URL(string: Brand.billingURL))
     }
     
     private var html: String {

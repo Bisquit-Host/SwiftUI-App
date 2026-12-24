@@ -7,6 +7,19 @@
 		<key>NSExtensionPointIdentifier</key>
 		<string>com.apple.widgetkit-extension</string>
 	</dict>
+	<key>BisquitoNetAPIDomain</key>
+	<string>$(BRAND_API_DOMAIN)</string>
+	<key>Brand</key>
+	<dict>
+		<key>AppGroup</key>
+		<string>$(BRAND_APP_GROUP)</string>
+		<key>Name</key>
+		<string>$(BRAND_NAME)</string>
+		<key>PanelDomain</key>
+		<string>$(BRAND_PANEL_DOMAIN)</string>
+		<key>URLScheme</key>
+		<string>$(BRAND_URL_SCHEME)</string>
+	</dict>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSExceptionDomains</key>

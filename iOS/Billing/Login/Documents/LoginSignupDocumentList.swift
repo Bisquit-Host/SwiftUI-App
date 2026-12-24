@@ -11,9 +11,8 @@ struct LoginSignupDocumentList: View {
     
     private let documents: [(title: String, url: String)] = [
         ("Terms of Service", Endpoint.bisquitTerms),
-        ("Privacy Policy", Endpoint.bisquitPrivacy),
-        ("Data Processing Consent", Endpoint.bisquitConsent)
-    ]
+        ("Privacy Policy", Endpoint.bisquitPrivacy)
+    ] + (Endpoint.bisquitConsent.map { [("Data Processing Consent", $0)] } ?? [])
     
     var body: some View {
         VStack(alignment: .leading) {

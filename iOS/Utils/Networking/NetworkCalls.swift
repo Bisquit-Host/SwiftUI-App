@@ -2,6 +2,8 @@ import ScrechKit
 import Calagopus
 
 final class CalagopusNet {
+    nonisolated static let defaultBaseURL = URL(string: Brand.panelURL)!
+    
     static func powerSignal(_ id: String, do signal: CalagopusServerPowerAction) async {
         do {
             try await client().power(server: id, action: signal)
@@ -31,17 +33,17 @@ final class CalagopusNet {
 #if os(iOS) || os(visionOS) || os(watchOS)
         if let credential = PanelSessionStore.load(), credential.isUsable {
             return CalagopusClient(
-                baseURL: credential.baseURL ?? CalagopusClient.defaultBaseURL,
+                baseURL: credential.baseURL ?? defaultBaseURL,
                 session: PanelSessionURLProtocol.session
             )
         }
         
         if accessToken() != nil {
-            return CalagopusClient(session: PanelSessionURLProtocol.session)
+            return CalagopusClient(baseURL: defaultBaseURL, session: PanelSessionURLProtocol.session)
         }
 #endif
         
-        return CalagopusClient()
+        return CalagopusClient(baseURL: defaultBaseURL)
     }
 }
 

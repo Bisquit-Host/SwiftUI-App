@@ -1,7 +1,7 @@
 import UIKit
 
 enum HomeScreenQuickAction {
-    static let topupType = "host.bisquit.Bisquit-Host.quick-action.top-up"
+    static let topupType = Brand.id + ".quick-action.top-up"
     static let topupNotification = Notification.Name("HomeScreenQuickAction.topup")
     
     static func isTopup(_ shortcutItem: UIApplicationShortcutItem) -> Bool {

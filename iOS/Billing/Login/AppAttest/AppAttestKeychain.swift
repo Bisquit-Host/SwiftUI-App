@@ -2,7 +2,7 @@ import Foundation
 import Security
 
 nonisolated struct AppAttestKeychain {
-    private let service = "host.bisquit.Bisquit-host.app-attest"
+    private let service = Brand.id + ".app-attest"
     private let account: String
     
     init(

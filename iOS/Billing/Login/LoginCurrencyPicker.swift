@@ -13,7 +13,7 @@ struct LoginCurrencyPicker: View {
             Spacer(minLength: 100)
             
             Picker(selection: $vm.selectedCurrency) {
-                ForEach(BillingCurrency.allCases, id: \.self) {
+                ForEach(BillingCurrency.brandCases, id: \.self) {
                     Text("\($0.displaySymbol) \($0.rawValue)")
                         .tag($0)
                 }

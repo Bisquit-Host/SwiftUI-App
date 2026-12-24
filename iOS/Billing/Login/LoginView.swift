@@ -36,7 +36,10 @@ struct LoginView: View {
                 
                 if vm.isSignUp {
                     RegistrationDocumentsButton($vm.hasAcceptedDocuments, isPresented: $sheetDocuments)
-                    LoginCurrencyPicker()
+                    
+                    if BillingCurrency.brandCases.count > 1 {
+                        LoginCurrencyPicker()
+                    }
                 }
                 
                 LoginViewContinueButton(continueButtonDisabled: vm.continueButtonDisabled, isSignUp: vm.isSignUp, performVerification: performVerification)

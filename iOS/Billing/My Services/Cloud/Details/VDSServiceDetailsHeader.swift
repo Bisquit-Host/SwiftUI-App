@@ -26,6 +26,6 @@ struct VDSServiceDetailsHeader: View {
         }
         .disabled(service == nil)
         .animation(store.bigAssAnimations && !reduceMotion ? .smooth : nil, value: service != nil)
-        .safariCover($showVNC, url: service.map { "https://my.bisquit.host/cloud/\($0.id)?tab=console" } ?? "")
+        .safariCover($showVNC, url: service.map { "\(Brand.billingURL)/cloud/\($0.id)?tab=console" } ?? "")
     }
 }
